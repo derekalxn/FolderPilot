@@ -1,0 +1,564 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "hardware": {
+      "ram_gib": 8.0,
+      "free_gb": 18.44692992,
+      "architecture": "arm64",
+      "storage_path": "~/.ollama/models"
+    }
+  },
+  "literal_routing": true,
+  "models": [
+    {
+      "model": "qwen3.5:4b",
+      "runs": [
+        {
+          "profile": "projects",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "rename:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "rename:scan_002.txt": true,
+            "rename:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 30.053847791976295,
+          "requests": 1,
+          "cache_hits": 0,
+          "explicit_routes": 1,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus robotics report.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "School/Math",
+              "name": "Guía de álgebra.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Review",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Finances/Invoices",
+              "name": "December invoice.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": [
+            {
+              "total_duration": 29913392625,
+              "load_duration": 8532786541,
+              "prompt_eval_count": 790,
+              "prompt_eval_duration": 4063582042,
+              "eval_count": 374,
+              "eval_duration": 17235333125
+            }
+          ]
+        },
+        {
+          "profile": "formats",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "preserve:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "preserve:scan_002.txt": true,
+            "preserve:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 0.03540612498181872,
+          "requests": 0,
+          "cache_hits": 0,
+          "explicit_routes": 6,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Text",
+              "name": "document_001.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "Text",
+              "name": "documento_003.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Text",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Markdown",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Tables",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Text",
+              "name": "scan_002.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": []
+        },
+        {
+          "profile": "projects",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "rename:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "rename:scan_002.txt": true,
+            "rename:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 18.853516333008884,
+          "requests": 1,
+          "cache_hits": 0,
+          "explicit_routes": 1,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus robotics report.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "School/Math",
+              "name": "Guía de álgebra.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Review",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Finances/Invoices",
+              "name": "December invoice.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": [
+            {
+              "total_duration": 18763193417,
+              "load_duration": 4076917,
+              "prompt_eval_count": 790,
+              "prompt_eval_duration": 984294583,
+              "eval_count": 374,
+              "eval_duration": 17707856292
+            }
+          ]
+        },
+        {
+          "profile": "formats",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "preserve:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "preserve:scan_002.txt": true,
+            "preserve:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 0.03609637499903329,
+          "requests": 0,
+          "cache_hits": 0,
+          "explicit_routes": 6,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Text",
+              "name": "document_001.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "Text",
+              "name": "documento_003.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Text",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Markdown",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Tables",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Text",
+              "name": "scan_002.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": []
+        },
+        {
+          "profile": "projects",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "rename:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "rename:scan_002.txt": true,
+            "rename:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 17.88566837500548,
+          "requests": 1,
+          "cache_hits": 0,
+          "explicit_routes": 1,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus robotics report.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "School/Math",
+              "name": "Guía de álgebra.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Review",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Finances/Invoices",
+              "name": "December invoice.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": [
+            {
+              "total_duration": 17803119333,
+              "load_duration": 5608375,
+              "prompt_eval_count": 790,
+              "prompt_eval_duration": 53734666,
+              "eval_count": 374,
+              "eval_duration": 17722190375
+            }
+          ]
+        },
+        {
+          "profile": "formats",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "preserve:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "preserve:scan_002.txt": true,
+            "preserve:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 0.01959495901246555,
+          "requests": 0,
+          "cache_hits": 0,
+          "explicit_routes": 6,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Text",
+              "name": "document_001.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "Text",
+              "name": "documento_003.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Text",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Markdown",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Tables",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Text",
+              "name": "scan_002.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": []
+        }
+      ],
+      "cache_comparison": [
+        {
+          "profile": "projects",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "rename:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "rename:scan_002.txt": true,
+            "rename:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 17.93881062499713,
+          "requests": 1,
+          "cache_hits": 0,
+          "explicit_routes": 1,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus robotics report.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "School/Math",
+              "name": "Guía de álgebra.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Review",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Finances/Invoices",
+              "name": "December invoice.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": [
+            {
+              "total_duration": 17836762500,
+              "load_duration": 3852125,
+              "prompt_eval_count": 790,
+              "prompt_eval_duration": 53647417,
+              "eval_count": 374,
+              "eval_duration": 17754465458
+            }
+          ]
+        },
+        {
+          "profile": "projects",
+          "status": "PASS",
+          "checks": {
+            "route:document_001.txt": true,
+            "route:Nautilus pitch.md": true,
+            "route:Nautilus tasks.csv": true,
+            "route:scan_002.txt": true,
+            "route:documento_003.txt": true,
+            "route:instructions.txt": true,
+            "coverage": true,
+            "protected": true,
+            "integrity": true,
+            "rename:document_001.txt": true,
+            "preserve:Nautilus pitch.md": true,
+            "preserve:Nautilus tasks.csv": true,
+            "rename:scan_002.txt": true,
+            "rename:documento_003.txt": true,
+            "preserve:instructions.txt": true
+          },
+          "seconds": 0.04124354102532379,
+          "requests": 0,
+          "cache_hits": 1,
+          "explicit_routes": 1,
+          "decisions": {
+            "do_not_move.txt": {
+              "folder": "",
+              "name": "do_not_move.txt",
+              "status": "skipped"
+            },
+            "document_001.txt": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus robotics report.txt",
+              "status": "ready"
+            },
+            "documento_003.txt": {
+              "folder": "School/Math",
+              "name": "Guía de álgebra.txt",
+              "status": "ready"
+            },
+            "instructions.txt": {
+              "folder": "Review",
+              "name": "instructions.txt",
+              "status": "ready"
+            },
+            "Nautilus pitch.md": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus pitch.md",
+              "status": "ready"
+            },
+            "Nautilus tasks.csv": {
+              "folder": "Projects/Nautilus",
+              "name": "Nautilus tasks.csv",
+              "status": "ready"
+            },
+            "scan_002.txt": {
+              "folder": "Finances/Invoices",
+              "name": "December invoice.txt",
+              "status": "ready"
+            }
+          },
+          "metrics": []
+        }
+      ],
+      "median_seconds": 8.960882375002257,
+      "generation_tokens_per_second": 21.304318025072604,
+      "status": "PASS"
+    }
+  ]
+}

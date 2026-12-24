@@ -1,0 +1,205 @@
+"""Read-only planner, editable destinations, and explicit conflict resolution."""
+from dataclasses import dataclass, replace
+from pathlib import Path
+import stat
+import os
+from .rules import active_rules, allowed_destination
+from .organization import (CATEGORIES, EXTENSIONS, key, classify, allowed_folder_name,
+                           profile_folders, choose_route)
+
+
+def signature(s):
+    return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns)
+
+
+@dataclass(frozen=True)
+class Move:
+    source: str
+    category: str  # destination folder, kept for journal compatibility
+    name: str
+    fingerprint: tuple
+    status: str = 'ready'
+    reason: str = ''
+    classification: str = ''
+    explanation: str = ''
+    destination_identity: tuple | None = None
+    destination_chain: tuple = ()  # identities of each existing path component, None if absent
+    source_ctime_ns: int | None = None
+
+
+@dataclass(frozen=True)
+class Plan:
+    root: Path
+    identity: tuple
+    moves: tuple[Move, ...]
+    skipped: tuple[str, ...] = ()
+    mode: str = 'hybrid'
+
+
+def root_path(folder):
+    root = Path(folder).expanduser().resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError('Select a directory.')
+    if root == Path(root.anchor) or root == Path.home().resolve():
+        raise ValueError('Select a specific subfolder, not the filesystem root or home directory.')
+    return root
+
+
+def entry_index(entries):
+    index = {}
+    for p in entries:
+        index.setdefault(key(p.name), []).append(p)
+    return index
+
+
+def destination(root, name, index):
+    if not allowed_destination(name):
+        raise ValueError('Use visible relative folder names without dots or traversal.')
+    parts, chain = [], []
+    current = root
+    for part in name.split('/'):
+        matching = index.get(key(part), [])
+        if not matching:
+            parts.append(part)
+            chain.append(None)
+            index = {}
+            continue
+        if len(matching) != 1:
+            raise ValueError('Category is not a unique real directory.')
+        p = matching[0]
+        s = p.lstat()
+        if not stat.S_ISDIR(s.st_mode):
+            raise ValueError('Category is not a unique real directory.')
+        parts.append(p.name)
+        chain.append((s.st_dev, s.st_ino))
+        current = p
+        index = entry_index(current.iterdir())
+    return '/'.join(parts), chain[-1], set(index), tuple(chain)
+
+
+def preview(folder, mode='hybrid', routes=None, *, rules=(), adviser=None):
+    if mode not in ('hybrid', 'standard'):
+        raise ValueError('Choose hybrid or standard organization.')
+    routes = dict(routes or {})
+    for cat, name in routes.items():
+        if cat not in (*CATEGORIES, 'Other') or not allowed_folder_name(name):
+            raise ValueError(f'Invalid category override: {cat}={name}')
+    root = root_path(folder)
+    root_stat = root.stat()
+    personal = active_rules(rules, root)
+    entries = sorted(root.iterdir(), key=lambda p: (key(p.name), p.name))
+    index = entry_index(entries)
+    profiles = profile_folders(entries, index) if mode == 'hybrid' else []
+    targets = {}
+    moves, skipped = [], []
+    for p in entries:
+        s = p.lstat()
+        if p.name.startswith('.') or not stat.S_ISREG(s.st_mode):
+            skipped.append(p.name)
+            continue
+        cat = classify(p)
+        route = choose_route(cat, index, profiles, mode)
+        name = routes.get(cat, route.folder)
+        explanation = f'User category override: {cat}.' if cat in routes else route.explanation
+        rule = None
+        if cat not in routes:
+            rule = next((r for r in personal if r.matches(p.name, cat)), None)
+            if rule:
+                explanation = f'Personal rule: {rule.label} ({rule.kind}: {rule.pattern}).'
+                if rule.action == 'skip':
+                    moves.append(Move(p.name, '', p.name, signature(s), 'skipped',
+                                      'Excluded by personal rule.', cat, explanation))
+                    continue
+                name = rule.destination
+        proposed_name = p.name
+        if adviser is not None and rule is None and cat not in routes:
+            suggestion = adviser(root, p.name, signature(s), cat, name)
+            if suggestion is not None:
+                name, proposed_name, explanation = suggestion
+                if name is None:
+                    moves.append(Move(p.name, '', p.name, signature(s), 'skipped',
+                                      'Suggested to keep in original location.', cat, explanation))
+                    continue
+        try:
+            if key(name) not in targets:
+                targets[key(name)] = destination(root, name, index)
+            name, identity, occupied, chain = targets[key(name)]
+        except (OSError, ValueError) as exc:
+            moves.append(Move(p.name, name, p.name, signature(s), 'blocked', str(exc), cat, explanation))
+            continue
+        conflict = key(proposed_name) in occupied
+        moves.append(Move(p.name, name, proposed_name, signature(s), 'conflict' if conflict else 'ready',
+                          'Destination name already exists.' if conflict else '', cat, explanation,
+                          identity, chain, source_ctime_ns=s.st_ctime_ns))
+        occupied.add(key(proposed_name))
+    return Plan(root, (root_stat.st_dev, root_stat.st_ino), tuple(moves), tuple(skipped), mode)
+
+
+def _update(plan, index, move):
+    return replace(plan, moves=plan.moves[:index] + (move,) + plan.moves[index+1:])
+
+
+def change_destination(plan, index, folder):
+    move = plan.moves[index]
+    name, identity, occupied, chain = destination(plan.root, folder, entry_index(plan.root.iterdir()))
+    # Include reserved paths, but never treat skipped/blocked moves as active.
+    occupied.update(key(m.name) for j, m in enumerate(plan.moves) if j != index and
+                    m.status in ('ready', 'conflict') and key(m.category) == key(name))
+    conflict = key(move.name) in occupied
+    return _update(plan, index, replace(move, category=name, name=move.name,
+                   status='conflict' if conflict else 'ready',
+                   reason='Destination name already exists.' if conflict else '',
+                   explanation='Destination selected by user.', destination_identity=identity, destination_chain=chain))
+
+
+def skip_move(plan, index):
+    return _update(plan, index, replace(plan.moves[index], status='skipped', reason='Skipped by user.'))
+
+
+def resolve_conflict(plan, index, action):
+    move = plan.moves[index]
+    if move.status != 'conflict':
+        raise ValueError('Only conflicts can be resolved.')
+    if action == 'skip':
+        return skip_move(plan, index)
+    if action != 'rename':
+        raise ValueError('Choose skip or rename.')
+    name, identity, occupied, chain = destination(plan.root, move.category, entry_index(plan.root.iterdir()))
+    if (move.destination_chain and chain != move.destination_chain) or (move.destination_identity is not None and identity != move.destination_identity):
+        raise ValueError('Category changed; analyze again.')
+    occupied.update(key(m.name) for j, m in enumerate(plan.moves) if j != index and
+                    m.status in ('ready', 'conflict') and key(m.category) == key(move.category))
+    path = Path(move.name)
+    i = 1
+    while True:
+        suffix = f' ({i}){path.suffix}'
+        limit = 255 - len(os.fsencode(suffix))
+        stem = path.stem
+        while stem and len(os.fsencode(stem)) > limit:
+            stem = stem[:-1]
+        if not stem:
+            raise ValueError('Filename extension leaves no room for a conflict suffix; skip or rename manually.')
+        new_name = stem + suffix
+        if key(new_name) not in occupied:
+            break
+        i += 1
+    return _update(plan, index, replace(move, category=name, name=new_name, status='ready',
+                   reason='Keep both: approved rename.', destination_identity=identity, destination_chain=chain))
+
+
+def change_filename(plan, index, filename):
+    """Edit a proposed basename, preserving the original extension."""
+    move = plan.moves[index]
+    if move.status not in ('ready', 'conflict'):
+        raise ValueError('Select a ready or conflicting move.')
+    if (not filename or filename.startswith('.') or any(c in filename for c in '/\\:\x00') or
+            any(ord(c)<32 for c in filename) or len(filename.encode('utf-8'))>240 or
+            Path(filename).suffix != Path(move.source).suffix):
+        raise ValueError('Use a safe filename with the original extension.')
+    name, identity, occupied, chain = destination(plan.root, move.category, entry_index(plan.root.iterdir()))
+    if chain != move.destination_chain:
+        raise ValueError('Destination changed; analyze again.')
+    occupied.update(key(m.name) for j,m in enumerate(plan.moves) if j != index and m.status in ('ready','conflict') and key(m.category)==key(name))
+    conflict = key(filename) in occupied
+    return _update(plan, index, replace(move, name=filename, status='conflict' if conflict else 'ready',
+                   reason='Destination name already exists.' if conflict else 'Name selected by user.'))

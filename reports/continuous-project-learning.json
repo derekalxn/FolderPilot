@@ -1,0 +1,11 @@
+{
+  "method": "local deterministic project evidence, no inference",
+  "evidence_files": 6,
+  "project_suggestions": 2,
+  "project_files": 4,
+  "baseline_correct": 0,
+  "approved_correct": 4,
+  "unrelated_controls_unchanged": 3,
+  "unrelated_controls": 3,
+  "sha256_intact": true
+}

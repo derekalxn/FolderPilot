@@ -1,0 +1,53 @@
+{
+  "engine": "deterministic, no inference",
+  "profiles": [
+    {
+      "profile": "student",
+      "files": 128,
+      "scan_seconds": 0.01196604200231377,
+      "apply_seconds": 0.8748030410060892,
+      "undo_seconds": 0.23177416699763853,
+      "sha256_restored": true
+    },
+    {
+      "profile": "creative",
+      "files": 128,
+      "scan_seconds": 0.0056947080011013895,
+      "apply_seconds": 0.28553724999073893,
+      "undo_seconds": 11.957723375002388,
+      "sha256_restored": true
+    },
+    {
+      "profile": "developer",
+      "files": 128,
+      "scan_seconds": 0.03873862500768155,
+      "apply_seconds": 0.29735529200115707,
+      "undo_seconds": 0.20253562499419786,
+      "sha256_restored": true
+    },
+    {
+      "profile": "photographer",
+      "files": 128,
+      "scan_seconds": 0.005222915991907939,
+      "apply_seconds": 0.21899062499869615,
+      "undo_seconds": 0.18572129200038034,
+      "sha256_restored": true
+    },
+    {
+      "profile": "office",
+      "files": 128,
+      "scan_seconds": 0.005329334002453834,
+      "apply_seconds": 0.2040547910000896,
+      "undo_seconds": 0.26764795900089666,
+      "sha256_restored": true
+    },
+    {
+      "profile": "minimalist",
+      "files": 128,
+      "scan_seconds": 0.005249583002296276,
+      "apply_seconds": 0.20362191699678078,
+      "undo_seconds": 0.17844804099877365,
+      "sha256_restored": true
+    }
+  ]
+}

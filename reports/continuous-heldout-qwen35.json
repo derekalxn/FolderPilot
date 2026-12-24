@@ -1,0 +1,164 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 10,
+      "literal_routing": false,
+      "correct": 7,
+      "requests": 3,
+      "cache_hits": 0,
+      "covered": 10,
+      "names_preserved": 10,
+      "wrong": {
+        "table.csv": {
+          "expected": "Design/Brand",
+          "actual": ""
+        },
+        "scan.txt": {
+          "expected": "Office/Billing",
+          "actual": "Finances/Invoices"
+        },
+        "data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        }
+      },
+      "seconds": 50.98718937500962,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 23302488792,
+          "load_duration": 19424042,
+          "prompt_eval_count": 760,
+          "prompt_eval_duration": 5933867334,
+          "eval_count": 338,
+          "eval_duration": 16936118417
+        },
+        {
+          "total_duration": 14191837959,
+          "load_duration": 15609625,
+          "prompt_eval_count": 628,
+          "prompt_eval_duration": 2817248333,
+          "eval_count": 218,
+          "eval_duration": 11084289666
+        },
+        {
+          "total_duration": 13107648709,
+          "load_duration": 9982875,
+          "prompt_eval_count": 655,
+          "prompt_eval_duration": 2474801875,
+          "eval_count": 220,
+          "eval_duration": 10435248208
+        }
+      ],
+      "scenario": "model_only"
+    },
+    {
+      "files": 10,
+      "literal_routing": true,
+      "correct": 9,
+      "requests": 2,
+      "cache_hits": 0,
+      "covered": 10,
+      "names_preserved": 10,
+      "wrong": {
+        "data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        }
+      },
+      "seconds": 49.812964416021714,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 27970349416,
+          "load_duration": 5240625,
+          "prompt_eval_count": 949,
+          "prompt_eval_duration": 5096897542,
+          "eval_count": 416,
+          "eval_duration": 20609884583
+        },
+        {
+          "total_duration": 21021276041,
+          "load_duration": 154339916,
+          "prompt_eval_count": 817,
+          "prompt_eval_duration": 5517908624,
+          "eval_count": 283,
+          "eval_duration": 14666454000
+        }
+      ],
+      "scenario": "hybrid"
+    },
+    {
+      "files": 10,
+      "literal_routing": true,
+      "correct": 9,
+      "requests": 0,
+      "cache_hits": 2,
+      "covered": 10,
+      "names_preserved": 10,
+      "wrong": {
+        "data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        }
+      },
+      "seconds": 0.07337791699683294,
+      "integrity": true,
+      "metrics": [],
+      "scenario": "hybrid_warm"
+    },
+    {
+      "files": 10,
+      "literal_routing": true,
+      "correct": 10,
+      "requests": 0,
+      "cache_hits": 0,
+      "covered": 10,
+      "names_preserved": 10,
+      "wrong": {},
+      "seconds": 0.017908166017150506,
+      "integrity": true,
+      "metrics": [],
+      "scenario": "explicit_with_conflicting_saved_preferences"
+    },
+    {
+      "files": 50,
+      "literal_routing": true,
+      "correct": 50,
+      "requests": 0,
+      "cache_hits": 0,
+      "covered": 50,
+      "names_preserved": 50,
+      "wrong": {},
+      "seconds": 0.012174999981652945,
+      "integrity": true,
+      "metrics": [],
+      "scenario": "explicit_with_conflicting_saved_preferences"
+    },
+    {
+      "files": 100,
+      "literal_routing": true,
+      "correct": 100,
+      "requests": 0,
+      "cache_hits": 0,
+      "covered": 100,
+      "names_preserved": 100,
+      "wrong": {},
+      "seconds": 0.010794292000355199,
+      "integrity": true,
+      "metrics": [],
+      "scenario": "explicit_with_conflicting_saved_preferences"
+    }
+  ]
+}

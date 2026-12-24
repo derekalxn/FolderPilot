@@ -1,0 +1,50 @@
+{
+  "inference": "real local Ollama",
+  "model": "qwen3.5:4b",
+  "cases": [
+    {
+      "case": "receipt",
+      "expected_destination": "Finances/Receipts",
+      "destination": "Finances/Receipts",
+      "name": "Grocery_Receipt.png",
+      "reason": "AI: Image shows a grocery receipt with items like apples and bread, matching the user instruction to route receipts to Finances/Receipts.",
+      "route_correct": true,
+      "renamed": true,
+      "ai_requests": 1,
+      "seconds": 30.701118832992506,
+      "metrics": [
+        {
+          "total_duration": 29148585458,
+          "load_duration": 111115333,
+          "prompt_eval_count": 657,
+          "prompt_eval_duration": 22347232250,
+          "eval_count": 92,
+          "eval_duration": 5436135250
+        }
+      ],
+      "integrity": true
+    },
+    {
+      "case": "math",
+      "expected_destination": "School/Math",
+      "destination": "School/Math",
+      "name": "Algebra_Worksheet.png",
+      "reason": "AI: Image content shows algebra problems; user instruction directs to School/Math folder.",
+      "route_correct": true,
+      "renamed": true,
+      "ai_requests": 1,
+      "seconds": 18.927826208004262,
+      "metrics": [
+        {
+          "total_duration": 18696986708,
+          "load_duration": 18254125,
+          "prompt_eval_count": 657,
+          "prompt_eval_duration": 11794176542,
+          "eval_count": 78,
+          "eval_duration": 4384348375
+        }
+      ],
+      "integrity": true
+    }
+  ]
+}

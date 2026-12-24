@@ -1,0 +1,155 @@
+{
+  "inference": "simulated",
+  "extraction": "real bounded DOCX text parsing",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14"
+  },
+  "files": 24,
+  "repeats": 7,
+  "plans_equal": true,
+  "fixture_sha256_unchanged": true,
+  "results": {
+    "disabled": {
+      "median_seconds": 0.03667408399633132,
+      "samples": [
+        {
+          "seconds": 0.045567499997559935,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.03992691700113937,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.04574183300428558,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.03667408399633132,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.03552591700281482,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.03403720899950713,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.03116920799948275,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        }
+      ]
+    },
+    "cold": {
+      "median_seconds": 0.052417750004678965,
+      "samples": [
+        {
+          "seconds": 0.05621845900896005,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.05929800000740215,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.06421062500157859,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.05178787499608006,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.052417750004678965,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.044528208003612235,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        },
+        {
+          "seconds": 0.049684958008583635,
+          "parses": 24,
+          "model_calls": 4,
+          "response_hits": 0
+        }
+      ]
+    },
+    "warm": {
+      "median_seconds": 0.019450500010862015,
+      "samples": [
+        {
+          "seconds": 0.019336042008944787,
+          "parses": 0,
+          "model_calls": 0,
+          "response_hits": 4
+        },
+        {
+          "seconds": 0.029690416005905718,
+          "parses": 0,
+          "model_calls": 0,
+          "response_hits": 4
+        },
+        {
+          "seconds": 0.053699625001172535,
+          "parses": 0,
+          "model_calls": 0,
+          "response_hits": 4
+        },
+        {
+          "seconds": 0.02149404199735727,
+          "parses": 0,
+          "model_calls": 0,
+          "response_hits": 4
+        },
+        {
+          "seconds": 0.01766562499688007,
+          "parses": 0,
+          "model_calls": 0,
+          "response_hits": 4
+        },
+        {
+          "seconds": 0.019161167001584545,
+          "parses": 0,
+          "model_calls": 0,
+          "response_hits": 4
+        },
+        {
+          "seconds": 0.019450500010862015,
+          "parses": 0,
+          "model_calls": 0,
+          "response_hits": 4
+        }
+      ]
+    }
+  }
+}

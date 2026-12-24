@@ -1,0 +1,118 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 50,
+      "literal_routing": true,
+      "correct": 48,
+      "requests": 7,
+      "cache_hits": 0,
+      "covered": 50,
+      "names_preserved": 50,
+      "wrong": {
+        "007-summary.txt": {
+          "expected": "Work/Oriole",
+          "actual": "Personal/Journal"
+        },
+        "049-data.csv": {
+          "expected": "Home/Budget",
+          "actual": "Office/Billing"
+        }
+      },
+      "seconds": 18.784952917019837,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 2848031250,
+          "load_duration": 15583209,
+          "prompt_eval_count": 395,
+          "prompt_eval_duration": 1795609375,
+          "eval_count": 20,
+          "eval_duration": 975200208
+        },
+        {
+          "total_duration": 3343518542,
+          "load_duration": 12896042,
+          "prompt_eval_count": 408,
+          "prompt_eval_duration": 1739676084,
+          "eval_count": 29,
+          "eval_duration": 1434801583
+        },
+        {
+          "total_duration": 3201299209,
+          "load_duration": 7621959,
+          "prompt_eval_count": 405,
+          "prompt_eval_duration": 1735952208,
+          "eval_count": 29,
+          "eval_duration": 1421109166
+        },
+        {
+          "total_duration": 2227122125,
+          "load_duration": 12654167,
+          "prompt_eval_count": 409,
+          "prompt_eval_duration": 1197259167,
+          "eval_count": 20,
+          "eval_duration": 979152208
+        },
+        {
+          "total_duration": 2768577458,
+          "load_duration": 2813541,
+          "prompt_eval_count": 406,
+          "prompt_eval_duration": 1731734874,
+          "eval_count": 21,
+          "eval_duration": 1004804334
+        },
+        {
+          "total_duration": 2315142333,
+          "load_duration": 1514792,
+          "prompt_eval_count": 403,
+          "prompt_eval_duration": 1253134500,
+          "eval_count": 21,
+          "eval_duration": 1016678333
+        },
+        {
+          "total_duration": 1625903041,
+          "load_duration": 1584708,
+          "prompt_eval_count": 217,
+          "prompt_eval_duration": 1010261668,
+          "eval_count": 10,
+          "eval_duration": 570705292
+        }
+      ],
+      "scenario": "scale_cold"
+    },
+    {
+      "files": 50,
+      "literal_routing": true,
+      "correct": 48,
+      "requests": 0,
+      "cache_hits": 7,
+      "covered": 50,
+      "names_preserved": 50,
+      "wrong": {
+        "007-summary.txt": {
+          "expected": "Work/Oriole",
+          "actual": "Personal/Journal"
+        },
+        "049-data.csv": {
+          "expected": "Home/Budget",
+          "actual": "Office/Billing"
+        }
+      },
+      "seconds": 0.0461443749954924,
+      "integrity": true,
+      "metrics": [],
+      "scenario": "scale_warm"
+    }
+  ]
+}

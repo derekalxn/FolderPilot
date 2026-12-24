@@ -1,0 +1,83 @@
+{
+  "model": "qwen3.5:4b",
+  "runs": [
+    {
+      "files": 10,
+      "mode": "classic",
+      "menu_batch_size": 8,
+      "cache_enabled": true,
+      "correct": 9,
+      "requests": 2,
+      "hits": 0,
+      "covered": 10,
+      "project_routes": 0,
+      "errors": {
+        "Log_006.txt": {
+          "expected": "Arts/Music",
+          "actual": ""
+        }
+      },
+      "names_preserved": 10,
+      "seconds": 64.37993879200076,
+      "process_seconds": {
+        "content_extraction": 0.000878418970387429,
+        "filesystem_planning_including_extraction": 0.01838458198471926,
+        "cache_sqlite": 0.034084626007825136,
+        "manifest": 2.167013008147478e-06,
+        "legacy_validation": 0.008402167004533112,
+        "duplicate_scan": 0.009150541009148583
+      },
+      "integrity": true,
+      "model_metrics": [
+        {
+          "total_duration": 40983123583,
+          "load_duration": 55857625,
+          "prompt_eval_count": 1155,
+          "prompt_eval_duration": 10967204750,
+          "eval_count": 503,
+          "eval_duration": 28379008167
+        },
+        {
+          "total_duration": 22929696333,
+          "load_duration": 42266541,
+          "prompt_eval_count": 983,
+          "prompt_eval_duration": 5535834209,
+          "eval_count": 322,
+          "eval_duration": 16738251334
+        }
+      ]
+    },
+    {
+      "files": 10,
+      "mode": "classic",
+      "menu_batch_size": 8,
+      "cache_enabled": true,
+      "correct": 9,
+      "requests": 0,
+      "hits": 2,
+      "covered": 10,
+      "project_routes": 0,
+      "errors": {
+        "Log_006.txt": {
+          "expected": "Arts/Music",
+          "actual": ""
+        }
+      },
+      "names_preserved": 10,
+      "seconds": 0.04701004200614989,
+      "process_seconds": {
+        "content_extraction": 0.0009870000067166984,
+        "filesystem_planning_including_extraction": 0.0044219999690540135,
+        "cache_sqlite": 0.0005798329948447645,
+        "manifest": 1.0409567039459944e-06,
+        "legacy_validation": 0.00023895903723314404,
+        "duplicate_scan": 0.0002455000067129731
+      },
+      "integrity": true,
+      "model_metrics": []
+    }
+  ],
+  "fixtures": "held-out bilingual synthetic records",
+  "runner": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL              \nqwen3.5:4b    7f3251fa6878    4.1 GB    100% GPU     16384      mlx       4 minutes from now    \n",
+  "memory": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 9%\n"
+}

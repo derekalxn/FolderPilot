@@ -1,0 +1,56 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 10,
+      "literal_routing": true,
+      "correct": 8,
+      "requests": 2,
+      "cache_hits": 0,
+      "covered": 10,
+      "names_preserved": 10,
+      "wrong": {
+        "table.csv": {
+          "expected": "Design/Brand",
+          "actual": ""
+        },
+        "data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        }
+      },
+      "seconds": 49.03711791700334,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 31009896167,
+          "load_duration": 5770125,
+          "prompt_eval_count": 949,
+          "prompt_eval_duration": 5872330041,
+          "eval_count": 430,
+          "eval_duration": 21949389042
+        },
+        {
+          "total_duration": 17742789834,
+          "load_duration": 25429209,
+          "prompt_eval_count": 817,
+          "prompt_eval_duration": 3258063249,
+          "eval_count": 291,
+          "eval_duration": 14211620416
+        }
+      ],
+      "scenario": "temperature-02"
+    }
+  ],
+  "runner_sample": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL              \nqwen3.5:4b    7f3251fa6878    4.1 GB    100% GPU     16384      mlx       4 minutes from now    \n"
+}

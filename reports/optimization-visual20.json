@@ -1,0 +1,527 @@
+{
+  "model": "qwen3.5:4b",
+  "cases": [
+    {
+      "case": 0,
+      "kind": "receipt",
+      "filename": "IMG_0001.png",
+      "expected": "Finances/Receipts",
+      "descriptive": false,
+      "route": "Finances/Receipts",
+      "name": "Grocery_Receipt.png",
+      "reason": "AI: The image content is a grocery receipt, which matches the retail receipts rule. The filename IMG_0001.png is generic and should be renamed to reflect its factual content.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 14.634284207975725,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 14463718459,
+          "load_duration": 16242209,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 8922209833,
+          "eval_count": 103,
+          "eval_duration": 5122045375
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "kind": "receipt",
+      "filename": "IMG_0001.png",
+      "expected": "Finances/Receipts",
+      "descriptive": false,
+      "route": "Finances/Receipts",
+      "name": "RECIBO_DE_COMPRA.png",
+      "reason": "AI: The image shows a retail receipt for coffee and apples, matching the 'retail receipts' rule.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 17.065191458008485,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 16894269541,
+          "load_duration": 3880750,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 11641624708,
+          "eval_count": 89,
+          "eval_duration": 4289423875
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "kind": "scan",
+      "filename": "IMG_0001.pdf",
+      "expected": "Finances/Invoices",
+      "descriptive": false,
+      "route": "Finances/Invoices",
+      "name": "IMG_0001.pdf",
+      "reason": "AI: The excerpt explicitly states 'INVOICE' and 'Printer maintenance', which matches the destination rule for invoices.",
+      "route_correct": true,
+      "naming_check": false,
+      "requests": 1,
+      "seconds": 19.139620666974224,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 18791226708,
+          "load_duration": 7041958,
+          "prompt_eval_count": 1352,
+          "prompt_eval_duration": 12383544042,
+          "eval_count": 89,
+          "eval_duration": 4495736541
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "kind": "scan",
+      "filename": "IMG_0001.pdf",
+      "expected": "Finances/Invoices",
+      "descriptive": false,
+      "route": "Finances/Invoices",
+      "name": "IMG_0001.pdf",
+      "reason": "AI: The document is an invoice (FACTURA) for bicycle repair, which matches the 'invoices' rule.",
+      "route_correct": true,
+      "naming_check": false,
+      "requests": 1,
+      "seconds": 28.109194457996637,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 27857559375,
+          "load_duration": 7611542,
+          "prompt_eval_count": 1352,
+          "prompt_eval_duration": 18779219542,
+          "eval_count": 90,
+          "eval_duration": 5431653833
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "kind": "notes",
+      "filename": "IMG_0001.png",
+      "expected": "Study/Notes",
+      "descriptive": false,
+      "route": "Study/Notes",
+      "name": "Biology notes.png",
+      "reason": "AI: The excerpt explicitly contains 'Biology notes' and lists topics like 'Interphase' and 'Mitosis', which are clearly study materials. The filename is generic and should be renamed to reflect its content.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 28.054870334017323,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 27603944333,
+          "load_duration": 3427667,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 18755507917,
+          "eval_count": 105,
+          "eval_duration": 6519291458
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "kind": "notes",
+      "filename": "Apuntes: Fotosíntesis.png",
+      "expected": "Study/Notes",
+      "descriptive": true,
+      "route": "Study/Notes",
+      "name": "Apuntes: Fotosíntesis.png",
+      "reason": "AI: The image content explicitly states 'Apuntes: fotosíntesis' (Notes: photosynthesis) and lists key scientific terms like Chlorophyll and Oxygen, confirming it is a study note.",
+      "route_correct": true,
+      "naming_check": false,
+      "requests": 1,
+      "seconds": 20.458195791987237,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 19384305958,
+          "load_duration": 159826833,
+          "prompt_eval_count": 877,
+          "prompt_eval_duration": 9439272458,
+          "eval_count": 103,
+          "eval_duration": 6211813000
+        }
+      ]
+    },
+    {
+      "case": 6,
+      "kind": "notes",
+      "filename": "IMG_0001.png",
+      "expected": "Study/Notes",
+      "descriptive": false,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "seconds": 49.164112333004596,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 22869089875,
+          "load_duration": 18204416,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 15369982958,
+          "eval_count": 94,
+          "eval_duration": 6134561959
+        },
+        {
+          "total_duration": 25562250375,
+          "load_duration": 22249625,
+          "prompt_eval_count": 883,
+          "prompt_eval_duration": 18265616626,
+          "eval_count": 94,
+          "eval_duration": 6087912500
+        }
+      ]
+    },
+    {
+      "case": 7,
+      "kind": "math",
+      "filename": "IMG_0001.png",
+      "expected": "Study/Math",
+      "descriptive": false,
+      "route": "Study/Math",
+      "name": "IMG_0001.png",
+      "reason": "AI: The image contains mathematical equations and exercises, matching the 'mathematics exercises' category rule.",
+      "route_correct": true,
+      "naming_check": false,
+      "requests": 1,
+      "seconds": 15.972852000006242,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 15579018083,
+          "load_duration": 9642000,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 9964624750,
+          "eval_count": 84,
+          "eval_duration": 4628608875
+        }
+      ]
+    },
+    {
+      "case": 8,
+      "kind": "math",
+      "filename": "IMG_0001.png",
+      "expected": "Study/Math",
+      "descriptive": false,
+      "route": "Study/Math",
+      "name": "TRIGONOMETRIA.png",
+      "reason": "AI: The image contains text about trigonometry exercises, sine/cosine calculations, and angle determination, which matches the 'mathematics exercises' category.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 24.699323792010546,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 24389343958,
+          "load_duration": 17962833,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 16803244291,
+          "eval_count": 95,
+          "eval_duration": 5214416250
+        }
+      ]
+    },
+    {
+      "case": 9,
+      "kind": "screen",
+      "filename": "IMG_0001.png",
+      "expected": "Work/Screenshots",
+      "descriptive": false,
+      "route": "",
+      "name": "IMG_0001.png",
+      "reason": "AI: Image file with no metadata or context; cannot infer category from filename alone. Default folder Images is appropriate for unknown images.",
+      "route_correct": false,
+      "naming_check": false,
+      "requests": 2,
+      "seconds": 40.74099904100876,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 19047772458,
+          "load_duration": 35579250,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 11768406625,
+          "eval_count": 123,
+          "eval_duration": 6656746833
+        },
+        {
+          "total_duration": 21117712000,
+          "load_duration": 17531708,
+          "prompt_eval_count": 883,
+          "prompt_eval_duration": 15416414000,
+          "eval_count": 80,
+          "eval_duration": 4398464500
+        }
+      ]
+    },
+    {
+      "case": 10,
+      "kind": "screen",
+      "filename": "Calendar App  •  Weekly View.png",
+      "expected": "Work/Screenshots",
+      "descriptive": true,
+      "route": "Work/Screenshots",
+      "name": "Calendar App  •  Weekly View.png",
+      "reason": "AI: The image shows a screenshot of a calendar application interface with weekly planning details, matching the 'application screenshots' rule. Original name retained.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 23.9939848750073,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 23775107167,
+          "load_duration": 7079875,
+          "prompt_eval_count": 874,
+          "prompt_eval_duration": 17292486875,
+          "eval_count": 90,
+          "eval_duration": 5007404375
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "kind": "screen",
+      "filename": "IMG_0001.png",
+      "expected": "Work/Screenshots",
+      "descriptive": false,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "seconds": 39.471866791980574,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 17755691167,
+          "load_duration": 6043625,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 9550331292,
+          "eval_count": 153,
+          "eval_duration": 7624065000
+        },
+        {
+          "total_duration": 21168523041,
+          "load_duration": 13106958,
+          "prompt_eval_count": 883,
+          "prompt_eval_duration": 13518646375,
+          "eval_count": 109,
+          "eval_duration": 5902491500
+        }
+      ]
+    },
+    {
+      "case": 12,
+      "kind": "design",
+      "filename": "Cedar Studio brand exploration.png",
+      "expected": "Creative/Design",
+      "descriptive": true,
+      "route": "Creative/Design",
+      "name": "Cedar Studio brand exploration.png",
+      "reason": "AI: The image content explicitly states 'VISUAL IDENTITY', 'Type scale and color swatches', and 'Brand exploration' for 'Cedar Studio', which matches the rule for brand and graphic designs.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 27.94768179199309,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 27557500250,
+          "load_duration": 59487167,
+          "prompt_eval_count": 853,
+          "prompt_eval_duration": 19209291250,
+          "eval_count": 106,
+          "eval_duration": 6737702958
+        }
+      ]
+    },
+    {
+      "case": 13,
+      "kind": "design",
+      "filename": "IMG_0001.png",
+      "expected": "Creative/Design",
+      "descriptive": false,
+      "route": "Creative/Design",
+      "name": "DISEÑO_DE_ENVASE.png",
+      "reason": "AI: The image content shows 'DISEÑO DE ENVASE' (Packaging Design) with color palettes and graphic proposals, which matches the brand and graphic designs category.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 22.76668845899985,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 22155910167,
+          "load_duration": 25574292,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 14965336166,
+          "eval_count": 101,
+          "eval_duration": 5631379416
+        }
+      ]
+    },
+    {
+      "case": 14,
+      "kind": "slide",
+      "filename": "IMG_0001.png",
+      "expected": "Work/Slides",
+      "descriptive": false,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "seconds": 42.3024248330039,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 15007677750,
+          "load_duration": 12437875,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 6612673625,
+          "eval_count": 129,
+          "eval_duration": 6927440416
+        },
+        {
+          "total_duration": 26134368375,
+          "load_duration": 15122875,
+          "prompt_eval_count": 883,
+          "prompt_eval_duration": 16924167792,
+          "eval_count": 106,
+          "eval_duration": 6630839416
+        }
+      ]
+    },
+    {
+      "case": 15,
+      "kind": "slide",
+      "filename": "IMG_0001.png",
+      "expected": "Work/Slides",
+      "descriptive": false,
+      "route": "Work/Slides",
+      "name": "ENERGY_PROJECT_PRESENTATION.png",
+      "reason": "AI: The image content is a presentation slide titled 'ENERGY PROJECT PRESENTATION' with sections for results, output, and summary. This matches the rule for presentation slides.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 19.443811542005278,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 19104838792,
+          "load_duration": 52927834,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 11601591958,
+          "eval_count": 100,
+          "eval_duration": 6143701583
+        }
+      ]
+    },
+    {
+      "case": 16,
+      "kind": "mountain",
+      "filename": "IMG_0001.jpg",
+      "expected": "Media/Scenes",
+      "descriptive": false,
+      "route": "Media/Scenes",
+      "name": "IMG_0001.jpg",
+      "reason": "AI: The image depicts a stylized mountain landscape, matching the 'outdoor scene illustrations' rule.",
+      "route_correct": true,
+      "naming_check": false,
+      "requests": 1,
+      "unsupported_year": false,
+      "seconds": 24.740234458004124,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 24346606417,
+          "load_duration": 20769250,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 16378564333,
+          "eval_count": 87,
+          "eval_duration": 6443082417
+        }
+      ]
+    },
+    {
+      "case": 17,
+      "kind": "coast",
+      "filename": "IMG_0001.jpg",
+      "expected": "Media/Scenes",
+      "descriptive": false,
+      "route": "Media/Scenes",
+      "name": "IMG_0001.jpg",
+      "reason": "AI: The image depicts an outdoor beach scene with a sun and water, matching the 'outdoor scene illustrations' rule.",
+      "route_correct": true,
+      "naming_check": false,
+      "requests": 1,
+      "unsupported_year": false,
+      "seconds": 19.092648292018566,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 18626686708,
+          "load_duration": 15499125,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 7759544958,
+          "eval_count": 91,
+          "eval_duration": 5413398958
+        }
+      ]
+    },
+    {
+      "case": 18,
+      "kind": "garden",
+      "filename": "IMG_0001.jpg",
+      "expected": "Media/Scenes",
+      "descriptive": false,
+      "route": "Media/Scenes",
+      "name": "IMG_0001.jpg",
+      "reason": "AI: The image depicts a stylized outdoor scene with flowers against a sky and grass, matching the 'outdoor scene illustrations' rule.",
+      "route_correct": true,
+      "naming_check": false,
+      "requests": 1,
+      "unsupported_year": false,
+      "seconds": 20.92723129200749,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 20498039792,
+          "load_duration": 22148000,
+          "prompt_eval_count": 856,
+          "prompt_eval_duration": 13830765084,
+          "eval_count": 94,
+          "eval_duration": 5517286000
+        }
+      ]
+    },
+    {
+      "case": 19,
+      "kind": "slide",
+      "filename": "Mirador Project Update.png",
+      "expected": "Work/Slides",
+      "descriptive": true,
+      "route": "Work/Slides",
+      "name": "Mirador Project Update.png",
+      "reason": "AI: The image content displays a project update slide with structured sections (Network rollout, Configuration and milestones, Next steps), matching the presentation slides category.",
+      "route_correct": true,
+      "naming_check": true,
+      "requests": 1,
+      "seconds": 18.958867624984123,
+      "intact": true,
+      "metrics": [
+        {
+          "total_duration": 18637660250,
+          "load_duration": 34552875,
+          "prompt_eval_count": 850,
+          "prompt_eval_duration": 11868777375,
+          "eval_count": 93,
+          "eval_duration": 5463224959
+        }
+      ]
+    }
+  ],
+  "expected_cases": 20,
+  "source": "procedural images and raster-only PDFs"
+}

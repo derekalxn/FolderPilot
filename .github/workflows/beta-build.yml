@@ -1,0 +1,31 @@
+name: Beta build
+# Builds and smoke-tests the unsigned Apple Silicon ZIP for a version tag.
+# It only uploads a workflow artifact; publishing a GitHub Release stays a manual step.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.14'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r packaging/macos/requirements-build.txt
+      - run: .venv/bin/python -B -m unittest discover -s tests -q
+      - run: sh packaging/macos/build.sh
+      - run: .venv/bin/python packaging/macos/smoke.py dist/macos-*/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FolderPilot-macos-arm64
+          path: |
+            dist/macos-*/*.zip
+            dist/macos-*/*.zip.sha256
+          retention-days: 14

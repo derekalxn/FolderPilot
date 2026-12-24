@@ -1,0 +1,6 @@
+{
+  "runtime": "real local Ollama",
+  "client_cancelled": true,
+  "seconds_from_cancel": 0.0007533750031143427,
+  "fixture": "synthetic algebra text"
+}

@@ -1,0 +1,163 @@
+{
+  "model": "qwen3.5:4b",
+  "runs": [
+    {
+      "files": 100,
+      "mode": "menu",
+      "menu_batch_size": 8,
+      "cache_enabled": true,
+      "correct": 100,
+      "requests": 13,
+      "hits": 0,
+      "covered": 100,
+      "project_routes": 0,
+      "errors": {},
+      "names_preserved": 100,
+      "seconds": 57.85690554100438,
+      "process_seconds": {
+        "content_extraction": 0.004322294087614864,
+        "filesystem_planning_including_extraction": 0.06987554201623425,
+        "cache_sqlite": 0.27066295899567194,
+        "manifest": 0.0002820009249262512,
+        "compact_context": 0.00016508297994732857,
+        "compact_validation": 0.02667366896639578,
+        "duplicate_scan": 0.05041304198675789
+      },
+      "integrity": true,
+      "model_metrics": [
+        {
+          "total_duration": 3852009750,
+          "load_duration": 8563834,
+          "prompt_eval_count": 498,
+          "prompt_eval_duration": 2139374709,
+          "eval_count": 21,
+          "eval_duration": 1433329791
+        },
+        {
+          "total_duration": 4019309166,
+          "load_duration": 29413416,
+          "prompt_eval_count": 483,
+          "prompt_eval_duration": 2359803834,
+          "eval_count": 21,
+          "eval_duration": 1199396084
+        },
+        {
+          "total_duration": 3441820000,
+          "load_duration": 19869125,
+          "prompt_eval_count": 488,
+          "prompt_eval_duration": 2178802125,
+          "eval_count": 21,
+          "eval_duration": 1080904458
+        },
+        {
+          "total_duration": 4055225208,
+          "load_duration": 32733000,
+          "prompt_eval_count": 486,
+          "prompt_eval_duration": 2422857041,
+          "eval_count": 21,
+          "eval_duration": 1033932666
+        },
+        {
+          "total_duration": 3841426584,
+          "load_duration": 17235209,
+          "prompt_eval_count": 481,
+          "prompt_eval_duration": 2223233292,
+          "eval_count": 21,
+          "eval_duration": 1157551625
+        },
+        {
+          "total_duration": 3971904250,
+          "load_duration": 11528417,
+          "prompt_eval_count": 488,
+          "prompt_eval_duration": 2353952499,
+          "eval_count": 21,
+          "eval_duration": 1310359417
+        },
+        {
+          "total_duration": 3900883458,
+          "load_duration": 26584250,
+          "prompt_eval_count": 487,
+          "prompt_eval_duration": 2314854708,
+          "eval_count": 21,
+          "eval_duration": 1095885208
+        },
+        {
+          "total_duration": 3622965166,
+          "load_duration": 113112500,
+          "prompt_eval_count": 479,
+          "prompt_eval_duration": 1663029250,
+          "eval_count": 21,
+          "eval_duration": 1309020500
+        },
+        {
+          "total_duration": 3312436167,
+          "load_duration": 15956167,
+          "prompt_eval_count": 481,
+          "prompt_eval_duration": 2164887792,
+          "eval_count": 21,
+          "eval_duration": 1005467250
+        },
+        {
+          "total_duration": 6468800375,
+          "load_duration": 13856750,
+          "prompt_eval_count": 481,
+          "prompt_eval_duration": 3336420333,
+          "eval_count": 31,
+          "eval_duration": 1478082042
+        },
+        {
+          "total_duration": 5869944667,
+          "load_duration": 143343792,
+          "prompt_eval_count": 484,
+          "prompt_eval_duration": 3013682958,
+          "eval_count": 39,
+          "eval_duration": 2235107041
+        },
+        {
+          "total_duration": 5786277875,
+          "load_duration": 16551083,
+          "prompt_eval_count": 482,
+          "prompt_eval_duration": 2386169250,
+          "eval_count": 39,
+          "eval_duration": 2097036917
+        },
+        {
+          "total_duration": 2135638083,
+          "load_duration": 24524250,
+          "prompt_eval_count": 322,
+          "prompt_eval_duration": 1201058916,
+          "eval_count": 13,
+          "eval_duration": 721068417
+        }
+      ]
+    },
+    {
+      "files": 100,
+      "mode": "menu",
+      "menu_batch_size": 8,
+      "cache_enabled": true,
+      "correct": 100,
+      "requests": 0,
+      "hits": 13,
+      "covered": 100,
+      "project_routes": 0,
+      "errors": {},
+      "names_preserved": 100,
+      "seconds": 0.07529370798147283,
+      "process_seconds": {
+        "content_extraction": 0.004175793059403077,
+        "filesystem_planning_including_extraction": 0.013434166990919039,
+        "cache_sqlite": 0.0016340000147465616,
+        "manifest": 5.416499334387481e-05,
+        "compact_context": 2.77079816441983e-05,
+        "compact_validation": 8.39589920360595e-05,
+        "duplicate_scan": 0.003744458022993058
+      },
+      "integrity": true,
+      "model_metrics": []
+    }
+  ],
+  "fixtures": "held-out bilingual synthetic records",
+  "runner": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL              \nqwen3.5:4b    7f3251fa6878    4.1 GB    100% GPU     16384      mlx       4 minutes from now    \n",
+  "memory": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 10%\n"
+}

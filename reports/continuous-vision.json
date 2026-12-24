@@ -1,0 +1,94 @@
+{
+  "inference": "real local Ollama",
+  "model": "qwen3.5:4b",
+  "cases": [
+    {
+      "case": "invoice_scan",
+      "expected_destination": "Office/Invoices",
+      "destination": "Office/Invoices",
+      "name": "IMG_0001.pdf",
+      "reason": "AI: The file is an invoice for commercial maintenance, matching the 'invoices' rule.",
+      "route_correct": true,
+      "renamed": false,
+      "ai_requests": 1,
+      "seconds": 28.554591374995653,
+      "metrics": [
+        {
+          "total_duration": 27742166208,
+          "load_duration": 31471333,
+          "prompt_eval_count": 1210,
+          "prompt_eval_duration": 22214732542,
+          "eval_count": 84,
+          "eval_duration": 4729081958
+        }
+      ],
+      "integrity": true
+    },
+    {
+      "case": "class_notes",
+      "expected_destination": "Study/Biology",
+      "destination": "Study/Biology",
+      "name": "IMG_0001.png",
+      "reason": "AI: The image content explicitly states 'BIOLOGY CLASS NOTES' and covers 'Mitosis and cell division', which matches the user's instruction to place biology notes in Study/Biology.",
+      "route_correct": true,
+      "renamed": false,
+      "ai_requests": 1,
+      "seconds": 20.557422250014497,
+      "metrics": [
+        {
+          "total_duration": 19855145583,
+          "load_duration": 5266292,
+          "prompt_eval_count": 760,
+          "prompt_eval_duration": 12845717375,
+          "eval_count": 103,
+          "eval_duration": 5264193250
+        }
+      ],
+      "integrity": true
+    },
+    {
+      "case": "design",
+      "expected_destination": "Creative/Brand",
+      "destination": "Creative/Brand",
+      "name": "Moss_Studio_Brand_Identity.png",
+      "reason": "AI: The excerpt explicitly mentions 'BRAND IDENTITY' and 'Logo concept', matching the brand designs rule.",
+      "route_correct": true,
+      "renamed": true,
+      "ai_requests": 1,
+      "seconds": 30.586569041974144,
+      "metrics": [
+        {
+          "total_duration": 30137089167,
+          "load_duration": 42661417,
+          "prompt_eval_count": 760,
+          "prompt_eval_duration": 19074532542,
+          "eval_count": 90,
+          "eval_duration": 6836673709
+        }
+      ],
+      "integrity": true
+    },
+    {
+      "case": "presentation",
+      "expected_destination": "Office/Presentations",
+      "destination": "Presentations",
+      "name": "Q2_SALES_PRESENTATION.png",
+      "reason": "AI: The image content explicitly states 'Q2 SALES PRESENTATION' and lists business metrics like 'Regional targets' and 'Revenue', which matches the user instruction for sales slides to go in Office/Presentations.",
+      "route_correct": false,
+      "renamed": true,
+      "ai_requests": 1,
+      "seconds": 20.96120795898605,
+      "metrics": [
+        {
+          "total_duration": 18766040834,
+          "load_duration": 127239417,
+          "prompt_eval_count": 760,
+          "prompt_eval_duration": 9012141207,
+          "eval_count": 109,
+          "eval_duration": 8040208333
+        }
+      ],
+      "integrity": true
+    }
+  ]
+}

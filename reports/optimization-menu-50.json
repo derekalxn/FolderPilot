@@ -1,0 +1,125 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 50,
+      "literal_routing": true,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "cause": "ValueError: Incomplete classification response.",
+      "seconds": 79.16144366699154,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 12670867875,
+          "load_duration": 7634938708,
+          "prompt_eval_count": 407,
+          "prompt_eval_duration": 1808669209,
+          "eval_count": 67,
+          "eval_duration": 3165924125
+        },
+        {
+          "total_duration": 5468137208,
+          "load_duration": 13399125,
+          "prompt_eval_count": 427,
+          "prompt_eval_duration": 1818125083,
+          "eval_count": 74,
+          "eval_duration": 3481379791
+        },
+        {
+          "total_duration": 5418913250,
+          "load_duration": 11836584,
+          "prompt_eval_count": 425,
+          "prompt_eval_duration": 1828085375,
+          "eval_count": 75,
+          "eval_duration": 3527174708
+        },
+        {
+          "total_duration": 4602896750,
+          "load_duration": 9242250,
+          "prompt_eval_count": 429,
+          "prompt_eval_duration": 1268681958,
+          "eval_count": 69,
+          "eval_duration": 3285606250
+        },
+        {
+          "total_duration": 13717456542,
+          "load_duration": 1329458,
+          "prompt_eval_count": 426,
+          "prompt_eval_duration": 1806150374,
+          "eval_count": 256,
+          "eval_duration": 11873343125
+        },
+        {
+          "total_duration": 5346743125,
+          "load_duration": 11177167,
+          "prompt_eval_count": 444,
+          "prompt_eval_duration": 1818240292,
+          "eval_count": 69,
+          "eval_duration": 3419029000
+        },
+        {
+          "total_duration": 5710861583,
+          "load_duration": 25776166,
+          "prompt_eval_count": 423,
+          "prompt_eval_duration": 1804870750,
+          "eval_count": 75,
+          "eval_duration": 3618729375
+        },
+        {
+          "total_duration": 12988347791,
+          "load_duration": 15316375,
+          "prompt_eval_count": 219,
+          "prompt_eval_duration": 457504417,
+          "eval_count": 256,
+          "eval_duration": 12483832875
+        },
+        {
+          "total_duration": 12591295417,
+          "load_duration": 12135792,
+          "prompt_eval_count": 237,
+          "prompt_eval_duration": 552828041,
+          "eval_count": 256,
+          "eval_duration": 11877416583
+        }
+      ],
+      "scenario": "scale_cold"
+    },
+    {
+      "files": 50,
+      "literal_routing": true,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "cause": "ValueError: Incomplete classification response.",
+      "seconds": 25.162249167013215,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 12705035625,
+          "load_duration": 5473500,
+          "prompt_eval_count": 219,
+          "prompt_eval_duration": 1070230167,
+          "eval_count": 256,
+          "eval_duration": 11566844791
+        },
+        {
+          "total_duration": 12232704041,
+          "load_duration": 31437958,
+          "prompt_eval_count": 237,
+          "prompt_eval_duration": 176499083,
+          "eval_count": 256,
+          "eval_duration": 11995299875
+        }
+      ],
+      "scenario": "scale_warm"
+    }
+  ]
+}

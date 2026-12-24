@@ -1,0 +1,339 @@
+{
+  "model": "qwen3.5:4b",
+  "cache": false,
+  "totals": {
+    "routes": [
+      11,
+      16
+    ],
+    "names": [
+      19,
+      20
+    ],
+    "renames": [
+      6,
+      7
+    ],
+    "abstentions": [
+      4,
+      4
+    ],
+    "false_abstentions": 2,
+    "seconds": 145.82,
+    "all_hashes_unchanged": true
+  },
+  "runs": [
+    {
+      "scenario": "venue",
+      "instructions": true,
+      "rows": [
+        {
+          "file": "document_031.txt",
+          "allowed_routes": [
+            "Shows"
+          ],
+          "destination": "Volunteer Training",
+          "name": "Dome projection rehearsal.txt",
+          "status": "ready",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": true,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "notes_032.txt",
+          "allowed_routes": [
+            "Volunteer Training"
+          ],
+          "destination": "Volunteer Training",
+          "name": "Volunteer evacuation drill.txt",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": true,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "Tactile Star Map Visitor Guide.md",
+          "allowed_routes": [
+            "Accessibility"
+          ],
+          "destination": "Accessibility",
+          "name": "Tactile Star Map Visitor Guide.md",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "Caption Timing for Moonrise Show.csv",
+          "allowed_routes": [
+            "Accessibility"
+          ],
+          "destination": "Shows",
+          "name": "Caption Timing for Moonrise Show.csv",
+          "status": "ready",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "document_033.txt",
+          "allowed_routes": [],
+          "destination": null,
+          "name": "document_033.txt",
+          "status": "skipped",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": true,
+          "abstained": true
+        }
+      ],
+      "requests": 1,
+      "warnings": [],
+      "seconds": 87.123,
+      "integrity": true
+    },
+    {
+      "scenario": "workshop",
+      "instructions": true,
+      "rows": [
+        {
+          "file": "document_041.txt",
+          "allowed_routes": [
+            "Taller/Horno"
+          ],
+          "destination": "Taller/Horno",
+          "name": "Curva de cocción del gres.txt",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": true,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "scan_042.txt",
+          "allowed_routes": [
+            "Taller/Esmaltes"
+          ],
+          "destination": "Taller/Esmaltes",
+          "name": "Prueba de esmalte verde.txt",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": true,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "Conteo de Arcilla y Herramientas.csv",
+          "allowed_routes": [
+            "Taller/Inventario"
+          ],
+          "destination": "Taller/Inventario",
+          "name": "Conteo de Arcilla y Herramientas.csv",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "Registro del Ventilador del Horno.md",
+          "allowed_routes": [
+            "Taller/Horno"
+          ],
+          "destination": "Taller/Horno",
+          "name": "Registro del Ventilador del Horno.md",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "scan_045.txt",
+          "allowed_routes": [],
+          "destination": null,
+          "name": "scan_045.txt",
+          "status": "skipped",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": true,
+          "abstained": true
+        }
+      ],
+      "requests": 1,
+      "warnings": [],
+      "seconds": 22.441,
+      "integrity": true
+    },
+    {
+      "scenario": "existing_club_folders",
+      "instructions": false,
+      "rows": [
+        {
+          "file": "notes_051.txt",
+          "allowed_routes": [
+            "Trail Surveys"
+          ],
+          "destination": "Trail Surveys",
+          "name": "Creek footbridge trail survey.txt",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": true,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "Helmet Buckle Replacement.md",
+          "allowed_routes": [
+            "Equipment Repairs"
+          ],
+          "destination": null,
+          "name": "Helmet Buckle Replacement.md",
+          "status": "skipped",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": true
+        },
+        {
+          "file": "Club Board Voting Minutes.txt",
+          "allowed_routes": [
+            "Meeting Records"
+          ],
+          "destination": "Meeting Records",
+          "name": "Club Board Voting Minutes.txt",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "West Ridge Grade Measurements.csv",
+          "allowed_routes": [
+            "Trail Surveys"
+          ],
+          "destination": "Equipment Repairs",
+          "name": "West Ridge Grade Measurements.csv",
+          "status": "ready",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "notes_055.txt",
+          "allowed_routes": [],
+          "destination": null,
+          "name": "notes_055.txt",
+          "status": "skipped",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": true,
+          "abstained": true
+        }
+      ],
+      "requests": 1,
+      "warnings": [],
+      "seconds": 17.554,
+      "integrity": true
+    },
+    {
+      "scenario": "existing_print_shop_folders",
+      "instructions": false,
+      "rows": [
+        {
+          "file": "document_061.txt",
+          "allowed_routes": [
+            "Press Maintenance"
+          ],
+          "destination": "Press Maintenance",
+          "name": "roller cleaning log.txt",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": true,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "Museum Exhibit Poster Proof.md",
+          "allowed_routes": [
+            "Client Proofs"
+          ],
+          "destination": "Client Proofs",
+          "name": "Museum Exhibit Poster Proof.md",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "Uncoated Paper Sheet Counts.csv",
+          "allowed_routes": [
+            "Paper Stock"
+          ],
+          "destination": "Paper Stock",
+          "name": "Uncoated Paper Sheet Counts.csv",
+          "status": "ready",
+          "route_correct": true,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": false,
+          "abstained": false
+        },
+        {
+          "file": "scan_062.txt",
+          "allowed_routes": [
+            "Client Proofs"
+          ],
+          "destination": null,
+          "name": "scan_062.txt",
+          "status": "skipped",
+          "route_correct": false,
+          "name_correct": false,
+          "rename_expected": true,
+          "abstention_expected": false,
+          "abstained": true
+        },
+        {
+          "file": "document_065.txt",
+          "allowed_routes": [],
+          "destination": null,
+          "name": "document_065.txt",
+          "status": "skipped",
+          "route_correct": false,
+          "name_correct": true,
+          "rename_expected": false,
+          "abstention_expected": true,
+          "abstained": true
+        }
+      ],
+      "requests": 1,
+      "warnings": [],
+      "seconds": 18.702,
+      "integrity": true
+    }
+  ]
+}

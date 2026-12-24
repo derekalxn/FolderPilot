@@ -1,0 +1,85 @@
+{
+  "model": "qwen3.5:4b",
+  "runs": [
+    {
+      "files": 10,
+      "mode": "menu",
+      "menu_batch_size": 8,
+      "cache_enabled": true,
+      "correct": 9,
+      "requests": 2,
+      "hits": 0,
+      "covered": 10,
+      "project_routes": 0,
+      "errors": {
+        "Overview_000.txt": {
+          "expected": "Research/Comet",
+          "actual": ""
+        }
+      },
+      "names_preserved": 10,
+      "seconds": 7.208708582998952,
+      "process_seconds": {
+        "content_extraction": 0.0005308749678079039,
+        "filesystem_planning_including_extraction": 0.0419967090128921,
+        "cache_sqlite": 0.05096637501264922,
+        "manifest": 5.084002623334527e-06,
+        "compact_context": 1.9500002963468432e-05,
+        "compact_validation": 0.005484584020450711,
+        "duplicate_scan": 0.021818125009303913
+      },
+      "integrity": true,
+      "model_metrics": [
+        {
+          "total_duration": 3771965250,
+          "load_duration": 7154000,
+          "prompt_eval_count": 469,
+          "prompt_eval_duration": 2205505125,
+          "eval_count": 21,
+          "eval_duration": 1122284792
+        },
+        {
+          "total_duration": 2890140750,
+          "load_duration": 61349083,
+          "prompt_eval_count": 244,
+          "prompt_eval_duration": 1277676000,
+          "eval_count": 11,
+          "eval_duration": 1154667292
+        }
+      ]
+    },
+    {
+      "files": 10,
+      "mode": "menu",
+      "menu_batch_size": 8,
+      "cache_enabled": true,
+      "correct": 9,
+      "requests": 0,
+      "hits": 2,
+      "covered": 10,
+      "project_routes": 0,
+      "errors": {
+        "Overview_000.txt": {
+          "expected": "Research/Comet",
+          "actual": ""
+        }
+      },
+      "names_preserved": 10,
+      "seconds": 0.14512329100398347,
+      "process_seconds": {
+        "content_extraction": 0.0013977900671306998,
+        "filesystem_planning_including_extraction": 0.00696629099547863,
+        "cache_sqlite": 0.0007736670086160302,
+        "manifest": 9.170034900307655e-07,
+        "compact_context": 9.333016350865364e-06,
+        "compact_validation": 2.387401764281094e-05,
+        "duplicate_scan": 0.00023741699988022447
+      },
+      "integrity": true,
+      "model_metrics": []
+    }
+  ],
+  "fixtures": "held-out bilingual synthetic records",
+  "runner": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL              \nqwen3.5:4b    7f3251fa6878    4.1 GB    100% GPU     16384      mlx       4 minutes from now    \n",
+  "memory": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 10%\n"
+}

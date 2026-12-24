@@ -1,0 +1,9 @@
+{
+  "backend": "real macOS Trash via Send2Trash",
+  "journal_state": "trashed",
+  "keeper_sha256_matches": true,
+  "source_absent": true,
+  "stage_absent": true,
+  "issues": [],
+  "trash_entry_sha256_matches": true
+}

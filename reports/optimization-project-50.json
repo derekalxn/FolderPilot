@@ -1,0 +1,94 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 50,
+      "literal_routing": true,
+      "correct": 50,
+      "requests": 6,
+      "cache_hits": 0,
+      "covered": 50,
+      "project_routes": 5,
+      "names_preserved": 50,
+      "wrong": {},
+      "seconds": 22.845738332980545,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 3679840417,
+          "load_duration": 9140500,
+          "prompt_eval_count": 395,
+          "prompt_eval_duration": 1908237083,
+          "eval_count": 20,
+          "eval_duration": 1541009417
+        },
+        {
+          "total_duration": 3232715000,
+          "load_duration": 14688375,
+          "prompt_eval_count": 414,
+          "prompt_eval_duration": 1853307917,
+          "eval_count": 21,
+          "eval_duration": 1073316208
+        },
+        {
+          "total_duration": 4743917541,
+          "load_duration": 73164083,
+          "prompt_eval_count": 410,
+          "prompt_eval_duration": 2400424458,
+          "eval_count": 29,
+          "eval_duration": 1729536333
+        },
+        {
+          "total_duration": 3256710250,
+          "load_duration": 21198708,
+          "prompt_eval_count": 408,
+          "prompt_eval_duration": 1490478959,
+          "eval_count": 29,
+          "eval_duration": 1471328542
+        },
+        {
+          "total_duration": 4181145791,
+          "load_duration": 31634375,
+          "prompt_eval_count": 412,
+          "prompt_eval_duration": 1863726124,
+          "eval_count": 39,
+          "eval_duration": 1940717000
+        },
+        {
+          "total_duration": 2349367000,
+          "load_duration": 74579083,
+          "prompt_eval_count": 316,
+          "prompt_eval_duration": 1411641749,
+          "eval_count": 15,
+          "eval_duration": 774004625
+        }
+      ],
+      "scenario": "scale_cold"
+    },
+    {
+      "files": 50,
+      "literal_routing": true,
+      "correct": 50,
+      "requests": 0,
+      "cache_hits": 6,
+      "covered": 50,
+      "project_routes": 5,
+      "names_preserved": 50,
+      "wrong": {},
+      "seconds": 0.11776545798056759,
+      "integrity": true,
+      "metrics": [],
+      "scenario": "scale_warm"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+name: Verify macOS bundle
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: macos-26
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.14'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r packaging/macos/requirements-build.txt
+      - run: sh packaging/macos/build.sh
+      - run: .venv/bin/python packaging/macos/smoke.py dist/macos-*/*.zip

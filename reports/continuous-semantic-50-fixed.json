@@ -1,0 +1,174 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 50,
+      "literal_routing": true,
+      "correct": 43,
+      "requests": 9,
+      "cache_hits": 0,
+      "covered": 50,
+      "names_preserved": 50,
+      "wrong": {
+        "012-table.csv": {
+          "expected": "Design/Brand",
+          "actual": ""
+        },
+        "018-text.txt": {
+          "expected": "Personal/Journal",
+          "actual": ""
+        },
+        "019-data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        },
+        "038-text.txt": {
+          "expected": "Personal/Journal",
+          "actual": "Home/Budget"
+        },
+        "042-table.csv": {
+          "expected": "Design/Brand",
+          "actual": ""
+        },
+        "048-text.txt": {
+          "expected": "Personal/Journal",
+          "actual": ""
+        },
+        "049-data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        }
+      },
+      "seconds": 225.34566254197853,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 29051592458,
+          "load_duration": 22670667,
+          "prompt_eval_count": 1061,
+          "prompt_eval_duration": 4451151625,
+          "eval_count": 480,
+          "eval_duration": 24247602834
+        },
+        {
+          "total_duration": 27900855708,
+          "load_duration": 9979125,
+          "prompt_eval_count": 1091,
+          "prompt_eval_duration": 6681247250,
+          "eval_count": 394,
+          "eval_duration": 20296204334
+        },
+        {
+          "total_duration": 29355839375,
+          "load_duration": 15144584,
+          "prompt_eval_count": 1099,
+          "prompt_eval_duration": 12939255374,
+          "eval_count": 300,
+          "eval_duration": 15172926000
+        },
+        {
+          "total_duration": 27329856791,
+          "load_duration": 17554875,
+          "prompt_eval_count": 1110,
+          "prompt_eval_duration": 4249233584,
+          "eval_count": 457,
+          "eval_duration": 21913176083
+        },
+        {
+          "total_duration": 25973427916,
+          "load_duration": 12804875,
+          "prompt_eval_count": 1105,
+          "prompt_eval_duration": 4644591124,
+          "eval_count": 446,
+          "eval_duration": 20690387791
+        },
+        {
+          "total_duration": 19088240209,
+          "load_duration": 12493750,
+          "prompt_eval_count": 1114,
+          "prompt_eval_duration": 3613802708,
+          "eval_count": 319,
+          "eval_duration": 15224383541
+        },
+        {
+          "total_duration": 26038901833,
+          "load_duration": 11375250,
+          "prompt_eval_count": 1114,
+          "prompt_eval_duration": 5281424917,
+          "eval_count": 420,
+          "eval_duration": 19717487417
+        },
+        {
+          "total_duration": 29062826750,
+          "load_duration": 13295416,
+          "prompt_eval_count": 1099,
+          "prompt_eval_duration": 4585538458,
+          "eval_count": 519,
+          "eval_duration": 24065724292
+        },
+        {
+          "total_duration": 10474366750,
+          "load_duration": 14655958,
+          "prompt_eval_count": 783,
+          "prompt_eval_duration": 2259903209,
+          "eval_count": 173,
+          "eval_duration": 8035682708
+        }
+      ],
+      "scenario": "scale_cold"
+    },
+    {
+      "files": 50,
+      "literal_routing": true,
+      "correct": 43,
+      "requests": 0,
+      "cache_hits": 9,
+      "covered": 50,
+      "names_preserved": 50,
+      "wrong": {
+        "012-table.csv": {
+          "expected": "Design/Brand",
+          "actual": ""
+        },
+        "018-text.txt": {
+          "expected": "Personal/Journal",
+          "actual": ""
+        },
+        "019-data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        },
+        "038-text.txt": {
+          "expected": "Personal/Journal",
+          "actual": "Home/Budget"
+        },
+        "042-table.csv": {
+          "expected": "Design/Brand",
+          "actual": ""
+        },
+        "048-text.txt": {
+          "expected": "Personal/Journal",
+          "actual": ""
+        },
+        "049-data.csv": {
+          "expected": "Home/Budget",
+          "actual": ""
+        }
+      },
+      "seconds": 0.060982583003351465,
+      "integrity": true,
+      "metrics": [],
+      "scenario": "scale_warm"
+    }
+  ]
+}

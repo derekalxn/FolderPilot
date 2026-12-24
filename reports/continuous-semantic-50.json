@@ -1,0 +1,67 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 50,
+      "literal_routing": true,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "seconds": 90.95796158298617,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 52582579333,
+          "load_duration": 17102208,
+          "prompt_eval_count": 1335,
+          "prompt_eval_duration": 22196111500,
+          "eval_count": 525,
+          "eval_duration": 29318844625
+        },
+        {
+          "total_duration": 37988271834,
+          "load_duration": 9201959,
+          "prompt_eval_count": 1362,
+          "prompt_eval_duration": 17094493249,
+          "eval_count": 352,
+          "eval_duration": 19245596916
+        }
+      ],
+      "scenario": "scale_cold"
+    },
+    {
+      "files": 50,
+      "literal_routing": true,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "seconds": 54.6729942499951,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 27199766833,
+          "load_duration": 7794625,
+          "prompt_eval_count": 1335,
+          "prompt_eval_duration": 1428531500,
+          "eval_count": 525,
+          "eval_duration": 25211116833
+        },
+        {
+          "total_duration": 27113345708,
+          "load_duration": 13374083,
+          "prompt_eval_count": 1362,
+          "prompt_eval_duration": 8217511583,
+          "eval_count": 352,
+          "eval_duration": 18333785542
+        }
+      ],
+      "scenario": "scale_warm"
+    }
+  ]
+}

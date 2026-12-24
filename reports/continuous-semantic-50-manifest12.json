@@ -1,0 +1,91 @@
+{
+  "model": "qwen3.5:4b",
+  "fixture_profiles": [
+    "complex",
+    "designer",
+    "developer",
+    "entrepreneur",
+    "minimalist",
+    "office",
+    "photographer",
+    "student"
+  ],
+  "runs": [
+    {
+      "files": 50,
+      "literal_routing": true,
+      "error": "AI could not produce a complete valid plan for your instructions or saved preferences. No changes proposed; retry or edit the preferences.",
+      "cause": "ValueError: Unsafe model filename.",
+      "seconds": 203.2065559590119,
+      "integrity": true,
+      "metrics": [
+        {
+          "total_duration": 30016933083,
+          "load_duration": 15539875,
+          "prompt_eval_count": 1061,
+          "prompt_eval_duration": 6335150000,
+          "eval_count": 480,
+          "eval_duration": 23255379208
+        },
+        {
+          "total_duration": 25525131542,
+          "load_duration": 9468292,
+          "prompt_eval_count": 1091,
+          "prompt_eval_duration": 5265093126,
+          "eval_count": 394,
+          "eval_duration": 19372683625
+        },
+        {
+          "total_duration": 23987258042,
+          "load_duration": 14466000,
+          "prompt_eval_count": 1118,
+          "prompt_eval_duration": 5756252209,
+          "eval_count": 350,
+          "eval_duration": 17559934958
+        },
+        {
+          "total_duration": 21016255625,
+          "load_duration": 16600084,
+          "prompt_eval_count": 1099,
+          "prompt_eval_duration": 4886576999,
+          "eval_count": 300,
+          "eval_duration": 14987030083
+        },
+        {
+          "total_duration": 28081112125,
+          "load_duration": 13035458,
+          "prompt_eval_count": 1110,
+          "prompt_eval_duration": 4045842625,
+          "eval_count": 457,
+          "eval_duration": 22545424583
+        },
+        {
+          "total_duration": 28959879792,
+          "load_duration": 16554333,
+          "prompt_eval_count": 1105,
+          "prompt_eval_duration": 6963704208,
+          "eval_count": 446,
+          "eval_duration": 21219992167
+        },
+        {
+          "total_duration": 18481686583,
+          "load_duration": 10515000,
+          "prompt_eval_count": 1114,
+          "prompt_eval_duration": 3539570291,
+          "eval_count": 319,
+          "eval_duration": 14829299458
+        },
+        {
+          "total_duration": 26341921125,
+          "load_duration": 20972875,
+          "prompt_eval_count": 1141,
+          "prompt_eval_duration": 8148324458,
+          "eval_count": 326,
+          "eval_duration": 16883670667
+        }
+      ],
+      "scenario": "manifest-12"
+    }
+  ],
+  "runner_sample": "NAME          ID              SIZE      PROCESSOR    CONTEXT    RUNNER    UNTIL              \nqwen3.5:4b    7f3251fa6878    4.2 GB    100% GPU     16384      mlx       4 minutes from now    \n"
+}
