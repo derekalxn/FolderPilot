@@ -4,6 +4,7 @@ Model output is untrusted: no tools, commands, deletion, or direct file writes.
 """
 from dataclasses import dataclass
 from pathlib import Path
+import codecs
 import http.client
 import io
 import json
@@ -26,6 +27,7 @@ from .intelligence import (Candidate, plan_collection, SCHEMA, SYSTEM, INSTRUCTI
 
 MAX_BYTES = 4 * 1024 * 1024
 MAX_TEXT = 5000
+TEXT_READ = 65536
 TEXT_TYPES = {'.txt', '.md', '.csv', '.tsv'}
 GENERIC = re.compile(r'^(?:document|documento|file|archivo|scan|untitled|sin titulo|report|informe|notes|notas|download|descarga|img|dsc|screenshot|screen shot)(?:[\s_-]*\d+)?$', re.I)
 KEEP_NAMES = re.compile(r'\b(?:(?:keep|preserve|retain) (?:every |all |the |my )*(?:original |existing )?(?:file ?names?|names)|(?:never|do not|don.t) rename|(?:conserva|mant[eé]n|preserva) (?:todos )?(?:los )?nombres(?: originales)?|no renombres)\b', re.I)
@@ -63,7 +65,7 @@ def read_excerpt(root, name, expected, *, cache=None):
                 raise ValueError('File changed before analysis.')
             if ext not in TEXT_TYPES and before.st_size > MAX_BYTES:
                 return ''
-            data = stream.read(65536 if ext in TEXT_TYPES else MAX_BYTES + 1)
+            data = stream.read(TEXT_READ if ext in TEXT_TYPES else MAX_BYTES + 1)
             if signature(os.fstat(stream.fileno())) != expected:
                 raise ValueError('File changed during analysis.')
     finally:
@@ -73,11 +75,22 @@ def read_excerpt(root, name, expected, *, cache=None):
     return _extract_excerpt(ext, data)
 
 
+def _decode_text(data):
+    """Read UTF-8, or Windows-1252 text from older programs. Reject binary data."""
+    try:
+        # A full read may end in the middle of a character; only then ignore the tail.
+        return codecs.getincrementaldecoder('utf-8-sig')().decode(data, final=len(data) < TEXT_READ)
+    except UnicodeDecodeError:
+        if any(byte < 32 and byte not in b'\t\n\r\f' for byte in data):
+            raise
+        return data.decode('cp1252')
+
+
 def _extract_excerpt(ext, data):
     if ext in TEXT_TYPES:
         if b'\x00' in data:
             return ''
-        return data.decode('utf-8-sig')[:MAX_TEXT]
+        return _decode_text(data)[:MAX_TEXT]
     if len(data) > MAX_BYTES:
         return ''
     if ext == '.pdf':

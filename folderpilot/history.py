@@ -1,6 +1,8 @@
 """Persistent local write-ahead operation history."""
 import sqlite3
 import json
+import os
+import stat
 from pathlib import Path
 from contextlib import contextmanager
 
@@ -18,7 +20,7 @@ def check_database_location(folder, database):
 class History:
     def __init__(self, path=DEFAULT_DB):
         self.path = Path(path).expanduser().absolute()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._make_private()
         with self.connect() as db:
             db.executescript('''
             CREATE TABLE IF NOT EXISTS operations (
@@ -42,6 +44,26 @@ class History:
                 db.execute('ALTER TABLE operations ADD COLUMN moved_ctime_ns INTEGER')
             db.execute('CREATE INDEX IF NOT EXISTS operation_state ON operations(state)')
             db.execute('CREATE INDEX IF NOT EXISTS operation_batch ON operations(batch)')
+
+    def _make_private(self):
+        """Keep file names and preferences unreadable to other accounts on this computer.
+
+        SQLite gives its journal the mode of the database. An existing folder is only
+        restricted when it is FolderPilot's own, never one chosen with --db.
+        """
+        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        try:
+            os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+        except FileExistsError:
+            pass
+        own = (self.path, self.path.parent) if self.path == DEFAULT_DB else (self.path,)
+        for path in own:
+            try:
+                mode = stat.S_IMODE(path.stat().st_mode)
+                if mode & 0o077:
+                    path.chmod(mode & 0o700)
+            except OSError:
+                pass  # Some volumes have no permissions; history still has to work.
 
     @contextmanager
     def connect(self):

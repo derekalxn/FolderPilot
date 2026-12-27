@@ -5,6 +5,11 @@
 - Menus, shortcuts and confirmations that work from the keyboard. Command-Return analyzes; Command-Shift-Return applies after approval.
 - Clearer duplicate review, with the choice for each group visible in the list.
 - Undo removes the empty folders its batch created.
+- Finder tags and other metadata changes no longer block applying a plan or Undo. Edited files still do.
+- New folders that differ only in letter case are planned as one folder.
+- History and preferences are readable only by your own account on the Mac.
+- Text files with older Windows encodings, or an accent at the read limit, are analyzed.
+- An interruption before a move starts no longer stays listed for inspection.
 - Dark mode: readable primary buttons and visible check boxes. The organization mode selector shows its arrow again.
 - The app includes its license and third-party notices, and no longer bundles unused Qt modules.
 - Known limits: Apple Silicon only, not signed or notarized by Apple, and AI is optional and local through Ollama.

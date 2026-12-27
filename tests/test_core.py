@@ -113,7 +113,8 @@ class EngineTests(unittest.TestCase):
     def test_pending_not_automatically_undone(self):
         self.write('a.txt'); plan = preview(self.root)
         self.history.record('test',plan,plan.moves[0])
-        self.assertEqual(undo('test',self.history)[0]['state'],'pending')
+        # Nothing moved: the record is closed, not undone.
+        self.assertEqual(undo('test',self.history)[0]['state'],'failed')
         self.assertTrue((self.root/'a.txt').exists())
 
     def test_root_changed(self):

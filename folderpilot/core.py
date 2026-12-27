@@ -77,6 +77,26 @@ def destination(root, name, index):
     return '/'.join(parts), chain[-1], set(index), tuple(chain)
 
 
+def _align_new_folders(moves, last=None):
+    """Give new folders that differ only in letter case one spelling.
+
+    The first active move decides; an edited move (last) adopts the others' spelling.
+    """
+    moves = list(moves)
+    spelling = {}
+    for i in sorted(range(len(moves)), key=lambda i: i == last):
+        move = moves[i]
+        if move.status not in ('ready', 'conflict') or not move.destination_chain:
+            continue
+        parts, prefix = [], ()
+        for part, identity in zip(move.category.split('/'), move.destination_chain):
+            prefix += (key(part),)
+            parts.append(part if identity is not None else spelling.setdefault(prefix, part))
+        if '/'.join(parts) != move.category:
+            moves[i] = replace(move, category='/'.join(parts))
+    return tuple(moves)
+
+
 def preview(folder, mode='hybrid', routes=None, *, rules=(), adviser=None):
     if mode not in ('hybrid', 'standard'):
         raise ValueError('Choose hybrid or standard organization.')
@@ -132,11 +152,12 @@ def preview(folder, mode='hybrid', routes=None, *, rules=(), adviser=None):
                           'Destination name already exists.' if conflict else '', cat, explanation,
                           identity, chain, source_ctime_ns=s.st_ctime_ns))
         occupied.add(key(proposed_name))
-    return Plan(root, (root_stat.st_dev, root_stat.st_ino), tuple(moves), tuple(skipped), mode)
+    return Plan(root, (root_stat.st_dev, root_stat.st_ino), _align_new_folders(moves), tuple(skipped), mode)
 
 
 def _update(plan, index, move):
-    return replace(plan, moves=plan.moves[:index] + (move,) + plan.moves[index+1:])
+    moves = plan.moves[:index] + (move,) + plan.moves[index+1:]
+    return replace(plan, moves=_align_new_folders(moves, last=index))
 
 
 def change_destination(plan, index, folder):

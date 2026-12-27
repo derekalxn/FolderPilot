@@ -87,6 +87,8 @@ def _locked_root(path, identity=None):
 
 
 def _check_source(fd, name, fingerprint, ctime_ns=None):
+    """Require the same unedited file. Pass ctime_ns only where the copy may be discarded:
+    Finder tags and opening a file change it without touching the content."""
     s = os.stat(_component(name), dir_fd=fd, follow_symlinks=False)
     if (not stat.S_ISREG(s.st_mode) or signature(s) != tuple(fingerprint)
             or (ctime_ns is not None and s.st_ctime_ns != ctime_ns)):
@@ -180,11 +182,11 @@ def apply(plan, history, *, batch=None):
             try:
                 if _identity(root) != tuple(plan.identity):
                     raise ValueError('Selected folder changed; analyze again.')
-                _check_source(root, m.source, m.fingerprint, m.source_ctime_ns)
+                _check_source(root, m.source, m.fingerprint)
                 with _planned_destination(root, m, created, on_create) as dest:
                     _check_destination(dest, m.name)
                     history.prepare(row, _identity(root), _identity(dest))
-                    _check_source(root, m.source, m.fingerprint, m.source_ctime_ns)
+                    _check_source(root, m.source, m.fingerprint)
                     _rename_exclusive(root, m.source, dest, m.name)
                     renamed = True
                     moved = _check_source(dest, m.name, m.fingerprint)
@@ -213,14 +215,21 @@ def _entry_state(fd, name, fingerprint, ctime_ns=None):
 def _reconcile(root, row):
     state = row['state']
     destination_parent = _optional_identity(row, 'destination_parent')
-    if row['source_parent'] is None or destination_parent is None:
-        return None  # Legacy or unprepared record. There is no verified path pair.
     original = _original_path(row)
     fingerprint = json.loads(row['fingerprint'])
+    if row['source_parent'] is None or destination_parent is None:
+        # Legacy or unprepared record. There is no verified path pair, but a move
+        # cannot have happened while the same file is still at its original path.
+        if state == 'pending':
+            with _parent(root, original) as source:
+                if _entry_state(source, original.name, fingerprint)[0] == 'matches':
+                    return 'failed', 'Interrupted before the move started. The original is still in place.', None
+        return None
     with _parent(root, original) as source, _open_destination(root, row['category'], destination_parent) as dest:
         _check_original_parent(source, row)
         source_state, _ = _entry_state(source, original.name, fingerprint)
-        destination_state, destination_ctime = _entry_state(dest, row['name'], fingerprint, row['moved_ctime_ns'])
+        ctime = row['moved_ctime_ns'] if state == 'trash_pending' else None
+        destination_state, destination_ctime = _entry_state(dest, row['name'], fingerprint, ctime)
         paths = source_state, destination_state
         if state == 'trash_pending':
             if paths == ('absent', 'matches'):
@@ -314,14 +323,14 @@ def _undo_move(history, root, row):
         destination = _optional_identity(row, 'destination_parent')
         with _open_destination(root, row['category'], destination) as dest:
             fingerprint = json.loads(row['fingerprint'])
-            _check_source(dest, row['name'], fingerprint, row['moved_ctime_ns'])
+            _check_source(dest, row['name'], fingerprint)
             relative = _original_path(row)
             with _parent(root, relative) as original_parent:
                 _check_original_parent(original_parent, row)
                 _check_destination(original_parent, relative.name)
                 if row['source_parent'] is None or destination is None:
                     history.prepare(row['id'], _identity(original_parent), _identity(dest), state='undo_pending')
-                _check_source(dest, row['name'], fingerprint, row['moved_ctime_ns'])
+                _check_source(dest, row['name'], fingerprint)
                 _rename_exclusive(dest, row['name'], original_parent, relative.name)
                 renamed = True
                 _sync_rename(dest, original_parent)
