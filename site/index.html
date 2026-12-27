@@ -114,7 +114,6 @@ footer a{color:inherit}
   .cta .btn{flex:1 1 100%;justify-content:center}
   .note{width:100%;text-align:center}
   .window{border-radius:12px 12px 0 0}
-  .window img{aspect-ratio:4/3;object-fit:cover;object-position:left top}
   .card,.engine,.open{padding:18px}
   .list li{padding-left:24px}
   table{font-size:13px}
@@ -154,7 +153,10 @@ footer a{color:inherit}
     </div>
     <div class="window">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="assets/preview.png" width="1400" height="891" alt="FolderPilot main window in dark mode with sample files. A table lists each current file, its proposed destination and the reason, with buttons to change a destination, edit a name or apply the changes.">
+      <picture>
+        <source media="(max-width:600px)" srcset="assets/preview-mobile.png" width="1080" height="1644">
+        <img src="assets/preview.png" width="1400" height="891" alt="FolderPilot main window in dark mode with sample files. A table lists each current file and its proposed destination, with buttons to change a destination, edit a name or skip a file.">
+      </picture>
     </div>
   </div>
 </header>
