@@ -1,7 +1,7 @@
 Third-party code inside the Qt libraries bundled with FolderPilot
 
-Qt 6.12.1 for macOS arm64: QtCore, QtDBus, QtGui, QtNetwork, QtOpenGL, QtPdf,
-QtSvg, QtWidgets and their plugins.
+Qt 6.12.1 for macOS arm64: QtCore, QtDBus, QtGui, QtNetwork, QtOpenGL, QtSvg,
+QtWidgets and their plugins. QtPdf 6.140.0 and its plugin.
 
 Part 1 comes from the qt_attribution.json files and license texts in the v6.12.1
 tags of qtbase and qtimageformats (https://code.qt.io/qt/). Components used only on
@@ -9,7 +9,7 @@ other systems, or in Qt modules FolderPilot does not bundle, are left out.
 
 Part 2 covers QtPdf, which contains PDFium and code from Chromium. Its texts come
 from Qt's Chromium copy (https://github.com/qt/qtwebengine-chromium), commit
-71a2fa55e2e2f5a5d6567aac93bda8775fc7b084, used by the 6.12 branch of qtwebengine.
+e2b413ea3e2dc3c533335e12297abfda95b26cfa, used by the v6.140.0 tag of qtwebengine.
 Part 2 may list a component that this build of QtPdf leaves out.
 
 Part 1: Qt libraries and plugins

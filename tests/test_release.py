@@ -18,6 +18,16 @@ class ReleaseTests(unittest.TestCase):
                      'Qt-third-party'):
             self.assertGreater((ROOT / 'packaging/licenses' / f'{name}.txt').stat().st_size, 1000, name)
 
+    def test_notices_link_the_sources_of_the_pinned_qt(self):
+        pins = dict(re.findall(r'^(\w+)==(\S+)$', (ROOT / 'packaging/macos/requirements-build.txt').read_text(), re.M))
+        qt = pins['PySide6']
+        chromium = pins['PySide6_Pdf'].removeprefix(qt + '.')
+        rows = dict(re.findall(r'^\| \[([^]]+)\]\(https://download\.qt\.io/official_releases/\S+/\1\) .*`([0-9a-f]{64})` \|$',
+                               (ROOT / 'THIRD_PARTY_NOTICES.md').read_text(), re.M))
+        for module in ('qtbase', 'qtsvg', 'qtimageformats', 'qttranslations', 'pyside-setup'):
+            self.assertIn(f'{module}-everywhere-src-{qt}.tar.xz', rows)
+        self.assertTrue([name for name in rows if name.startswith(f'qtwebengine-everywhere-src-6.{chromium}.')])
+
     def test_public_docs_have_no_broken_local_links(self):
         for path in (*ROOT.glob('*.md'), ROOT / 'docs/GUIDE.md'):
             for link in re.findall(r'\]\((?!https?:|#|mailto:)([^)#]+)', path.read_text()):
