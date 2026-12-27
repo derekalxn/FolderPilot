@@ -28,7 +28,7 @@ You do not need these files to use FolderPilot. They are the complete source cod
 | [qtwebengine-everywhere-src-6.140.0.tar.xz](https://download.qt.io/official_releases/qtwebengine/6.140/6.140.0/src/qtwebengine-everywhere-src-6.140.0.tar.xz) | QtPdf and its plugin, including PDFium | 582 MB | `82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3` |
 | [pyside-setup-everywhere-src-6.12.1.tar.xz](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz) | PySide6 and shiboken6 | 18 MB | `0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300` |
 
-If a link stops working, open an issue in the [FolderPilot repository](https://github.com/derekalxn/FolderPilot/issues) and we will provide the same source another way.
+If a link stops working, open an issue in the [FolderPilot repository](https://github.com/folderpilot/FolderPilot/issues) and we will provide the same source another way.
 
 Qt itself includes third-party code, such as FreeType, HarfBuzz, libpng and PDFium. `Qt-third-party.txt`, next to the other license texts, lists the parts relevant to this app with their licenses. Qt Virtual Keyboard, which is not offered under the LGPL, is excluded from the app.
 

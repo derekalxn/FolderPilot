@@ -78,7 +78,7 @@ Use indigo for the logo and the main action, and let white and greys do the rest
 
 ## Website usage
 
-Files live in `site/assets` in the public repository.
+Files live in `assets` in the [website repository](https://github.com/folderpilot/folderpilot.github.io).
 
 | Place | Version | File |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ Files live in `site/assets` in the public repository.
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="https://derekalxn.github.io/FolderPilot/assets/social-card.png">
+<meta property="og:image" content="https://folderpilot.github.io/assets/social-card.png">
 ```
 
 The `og:image` tag needs the site's full address. Change it if the site moves.
