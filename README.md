@@ -6,7 +6,7 @@ FolderPilot is a local-first Mac app that organizes, renames and finds duplicate
 
 ![FolderPilot preview with sample files, suggested destinations, and duplicate review](docs/organization-preview.png)
 
-> **Beta `0.1.0b2`.** Start with copies or sample files, not your only copy of something important. It has been tested on one Apple Silicon Mac.
+> **Beta `0.1.0b2`.** Start with copies or sample files, not your only copy of something important. It has been tested on two Apple Silicon Macs.
 
 ## What it does
 

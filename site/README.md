@@ -10,15 +10,16 @@ python3 -m http.server --directory site 8000
 
 Then open http://localhost:8000.
 
-## Before publishing
+## Publishing
 
-- The download and GitHub links point to `github.com/derekalxn/FolderPilot`. They only work for visitors once this repository is public and the `0.1.0b2` release is published.
+The `Website` workflow publishes this folder to https://derekalxn.github.io/FolderPilot/ when it changes on `main`. It needs a public repository with Settings → Pages → Source set to GitHub Actions.
+
+- The download link needs a published `0.1.0b2` release.
 - `assets/preview.png` is a resized copy of `docs/organization-preview.png`. Update both together if the main window changes.
-- To host on Netlify, use `site` as the publish directory with no build command. Nothing is deployed automatically from this branch.
 
 ## Logo files
 
 - `assets/logo.svg`: favicon and source of the icon.
 - `assets/favicon-32.png`: PNG favicon for browsers without SVG icons.
 - `assets/apple-touch-icon.png`: 180 × 180, full square (iOS rounds the corners).
-- `assets/social-card.png`: 1200 × 630 image for link previews. Add the `og:image` tag with the full address once the site has a domain; link previews need an absolute URL.
+- `assets/social-card.png`: 1200 × 630 image for link previews. The `og:image` tags use the full address; change them if the site moves.

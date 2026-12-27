@@ -24,7 +24,7 @@ The mark alone (no square) uses viewBox `6 8 52 48`.
 
 ## Versions
 
-Each comes as SVG and PNG in the `brand/` folder of the `claude/beta-landing-page` branch.
+Each comes as SVG and PNG in the `brand/` folder.
 
 | File | Looks like | Use it for |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Use indigo for the logo and the main action, and let white and greys do the rest
 
 ## Website usage
 
-Files live in `site/assets` on the `claude/beta-landing-page` branch.
+Files live in `site/assets` in the public repository.
 
 | Place | Version | File |
 | --- | --- | --- |
@@ -91,10 +91,10 @@ Files live in `site/assets` on the `claude/beta-landing-page` branch.
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="https://YOUR-DOMAIN/assets/social-card.png">
+<meta property="og:image" content="https://derekalxn.github.io/FolderPilot/assets/social-card.png">
 ```
 
-The `og:image` tag needs the site's full address, so add it once the site has a domain.
+The `og:image` tag needs the site's full address. Change it if the site moves.
 
 ## App icon
 

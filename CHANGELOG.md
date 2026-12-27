@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0b2 — First public beta (not released yet)
+## 0.1.0b2 — First public beta
 
 - Google Gemini with your own API key follows the instructions you type. Setup includes steps to get the key, and requires confirming that you are 18 or older and accept the risks.
 - File type filter by category or extension.
