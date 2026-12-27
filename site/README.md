@@ -1,6 +1,6 @@
 # FolderPilot beta landing page
 
-A single static page for the beta: `index.html` plus `assets/`. No build step and no dependencies besides the Inter font from Google Fonts.
+Two static pages for the beta: `index.html` (landing) and `download.html` (install steps), sharing `style.css`, plus `assets/`. No build step and no dependencies besides the Inter font from Google Fonts.
 
 ## Preview locally
 
