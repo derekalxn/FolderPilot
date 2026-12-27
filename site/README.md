@@ -12,7 +12,7 @@ Then open http://localhost:8000.
 
 ## Before publishing
 
-- The download and GitHub links point to `github.com/derekalxn/FolderPilot`. They only work for visitors once this repository is public and the `0.1.0b1` release is published.
+- The download and GitHub links point to `github.com/derekalxn/FolderPilot`. They only work for visitors once this repository is public and the `0.1.0b2` release is published.
 - `assets/preview.png` is a resized copy of `docs/organization-preview.png`. Update both together if the main window changes.
 - To host on Netlify, use `site` as the publish directory with no build command. Nothing is deployed automatically from this branch.
 

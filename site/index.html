@@ -36,7 +36,7 @@
 <header class="band hero" id="top">
   <div class="wrap">
     <div>
-      <span class="tag">Beta 0.1.0b1 · Apple Silicon · macOS 14 or later</span>
+      <span class="tag">Beta 0.1.0b2 · Apple Silicon · macOS 14 or later</span>
       <h1>Your files. Understood.</h1>
       <p class="sub">FolderPilot looks at a messy folder and proposes where each file should go, a clearer name, and which copies are exact duplicates. You review the whole plan, approve it once, and can undo eligible moves.</p>
       <div class="cta">
@@ -49,7 +49,7 @@
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <picture>
         <source media="(max-width:600px)" srcset="assets/preview-mobile.png" width="1080" height="1644">
-        <img src="assets/preview.png" width="1400" height="891" alt="FolderPilot main window in dark mode with sample files. A table lists each current file and its proposed destination, with buttons to change a destination, edit a name or skip a file.">
+        <img src="assets/preview.png" width="1400" height="891" alt="FolderPilot main window in dark mode with sample files. Above, a file type filter and a folder to send files to. A table lists each current file and its proposed destination, with buttons to change a destination, edit a name or skip a file.">
       </picture>
     </div>
   </div>
@@ -61,9 +61,9 @@
     <h2>Nothing moves until you say so</h2>
     <p class="lede">FolderPilot proposes. A separate safety engine checks every move before it runs, and never overwrites or permanently deletes a file.</p>
     <div class="steps">
-      <div class="step"><b>Choose a folder</b><h3>See a plan first</h3><p>Pick a folder and click Organize my files. You can add a note such as "group by project, keep names".</p></div>
-      <div class="step"><b>Review</b><h3>See every change first</h3><p>Each file shows its proposed destination, its new name and why. Change a destination, edit a name or skip a file.</p></div>
-      <div class="step"><b>Approve</b><h3>Apply once, undo later</h3><p>One approval applies the plan. History / Undo puts eligible moves back where they were.</p></div>
+      <div class="step"><b>Choose a folder</b><h3>See a plan first</h3><p>Pick a folder and click Organize my files. To give instructions such as "group by project, keep names", set up AI first.</p></div>
+      <div class="step"><b>Review</b><h3>See every change first</h3><p>Each file shows its proposed destination, its new name and why. Risky moves stay in place until you allow them. Change a destination, edit a name or skip a file.</p></div>
+      <div class="step"><b>Approve</b><h3>Apply once, undo later</h3><p>One approval applies the plan. History / Undo puts eligible moves back where they were, with their original dates.</p></div>
     </div>
   </div>
 </section>
@@ -71,11 +71,11 @@
 <section class="band alt">
   <div class="wrap">
     <h2>What it does</h2>
-    <p class="lede">The basics work fully offline with built-in heuristics. AI is optional and runs on your Mac.</p>
+    <p class="lede">The basics work fully offline with built-in heuristics. AI is optional: a model on your Mac, or Google Gemini with your own key.</p>
     <div class="feat">
       <div class="card">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8"/></svg>
-        <h3>Organize and rename</h3><p>Routes files into folders you already use or sensible new ones, and suggests descriptive names from their content.</p>
+        <h3>Organize and rename</h3><p>Routes files into folders you already use or sensible new ones, and suggests descriptive names from their content. Filter by file type and pick the folder yourself if you prefer.</p>
       </div>
       <div class="card">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
@@ -92,6 +92,7 @@
     </div>
     <div class="engines">
       <div class="engine"><h3>Local AI with Ollama <span>· optional and free</span></h3><p>Connect a model such as Qwen3.5 running on your own Mac for smarter destinations and names. Guided setup inside the app; the model is a separate download you authorize.</p></div>
+      <div class="engine"><h3>Google Gemini <span>· optional, your own key</span></h3><p>Follows the instructions you type. It runs on Google's servers, so names of files and folders leave your Mac. You must be 18 or older and you use your key at your own risk.</p></div>
       <div class="engine"><h3>Works from the keyboard <span>· menus and shortcuts</span></h3><p>Command-Return analyzes the folder. Command-Shift-Return applies the plan once you approve it.</p></div>
     </div>
   </div>
@@ -99,17 +100,19 @@
 
 <section class="band" id="privacy">
   <div class="wrap">
-    <h2>Your files stay on your Mac</h2>
-    <p class="lede">FolderPilot never uploads files. Here is exactly what each engine can see. Turn off the cloud features in Ollama to keep everything local.</p>
+    <h2>You decide what leaves your Mac</h2>
+    <p class="lede">FolderPilot never uploads whole files, and without AI it sends nothing. This is what each engine can see. To keep everything local, don't set up Gemini, and turn off the cloud features in Ollama.</p>
     <div class="scroll">
       <table class="stack">
         <thead><tr><th>Engine</th><th>What is sent</th><th>Where</th></tr></thead>
         <tbody>
           <tr><td>Local heuristics</td><td>Nothing</td><td>Nowhere. This is the default.</td></tr>
           <tr><td>Ollama</td><td>File and folder names, your instructions and preferences, short text excerpts, and small image previews only if you opt in</td><td>The Ollama service on your own Mac</td></tr>
+          <tr><td>Google Gemini</td><td>File and folder names, your instructions and preferences. Short text excerpts only if you choose them. Never images or whole files</td><td>Google's servers, only after you add your key and accept</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="lede" style="margin-top:20px">With a free Gemini key, Google may use what you send to improve its products, and people may review it. Don't use it with personal or confidential information. In the European Economic Area, Switzerland and the United Kingdom, Google requires a key with billing. Your key is kept in the macOS Keychain. <a href="https://github.com/derekalxn/FolderPilot/blob/main/PRIVACY.md">Read the privacy page</a>.</p>
     <div class="pills"><span>No analytics or telemetry</span><span>No FolderPilot account</span><span>Clear AI notes and cache any time</span></div>
   </div>
 </section>
@@ -129,8 +132,8 @@
     <div class="open">
       <h3>Opening it the first time</h3>
       <ol>
-        <li>Download the ZIP from the Releases page on GitHub and open it.</li>
-        <li>Move FolderPilot to Applications and open it. macOS blocks it the first time because the beta is not signed by Apple.</li>
+        <li>Download the disk image (.dmg) from the Releases page on GitHub and open it.</li>
+        <li>Drag FolderPilot to Applications and open it from there. macOS blocks it the first time because the beta is not signed by Apple.</li>
         <li>Go to System Settings → Privacy &amp; Security, find the FolderPilot message and choose Open Anyway.</li>
       </ol>
       <p>You only do this once per version. Only download the app from the FolderPilot repository.</p>

@@ -36,7 +36,7 @@
 <header class="band hero short">
   <div class="wrap">
     <div>
-      <span class="tag">Beta 0.1.0b1 · Apple Silicon · macOS 14 or later</span>
+      <span class="tag">Beta 0.1.0b2 · Apple Silicon · macOS 14 or later</span>
       <h1>Install FolderPilot</h1>
       <p class="sub">Five steps. The download comes from FolderPilot's GitHub page, and macOS asks you to allow the app once because this beta is not signed by Apple.</p>
     </div>
@@ -56,8 +56,8 @@
     <ol class="install">
       <li>
         <div>
-          <h3>Download the ZIP</h3>
-          <p>On the Releases page, find FolderPilot 0.1.0b1 and click the ZIP file under Assets. It goes to your Downloads folder.</p>
+          <h3>Download the disk image</h3>
+          <p>On the Releases page, find FolderPilot 0.1.0b2 and click the file ending in .dmg under Assets. It goes to your Downloads folder.</p>
           <a class="btn primary" href="https://github.com/derekalxn/FolderPilot/releases">Go to the download on GitHub</a>
           <p class="warn">Only download FolderPilot from this page. Copies from other sites may not be the real app.</p>
           <p>FolderPilot is free under the MIT License. The app also includes Qt and other open-source components under their own licenses, listed in the <a href="https://github.com/derekalxn/FolderPilot/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
@@ -65,14 +65,14 @@
       </li>
       <li>
         <div>
-          <h3>Open the ZIP</h3>
-          <p>In Finder, open Downloads and double-click the ZIP. macOS extracts the FolderPilot app next to it.</p>
+          <h3>Open the disk image</h3>
+          <p>In Finder, open Downloads and double-click the .dmg file. A window opens with FolderPilot and a link to Applications.</p>
         </div>
       </li>
       <li>
         <div>
           <h3>Move it to Applications</h3>
-          <p>Drag FolderPilot into the Applications folder in the Finder sidebar. Then double-click it to open it.</p>
+          <p>Drag FolderPilot onto the Applications link in that window. Then eject the disk image, open your Applications folder and double-click FolderPilot.</p>
         </div>
       </li>
       <li>
@@ -110,8 +110,8 @@
       </details>
       <details>
         <summary>I want to confirm the file is the real one</summary>
-        <p>If the release includes a .sha256 file next to the ZIP, open it to see the checksum. Then open Terminal, run the line below, and check that both match.</p>
-        <pre><code>shasum -a 256 ~/Downloads/FolderPilot*.zip</code></pre>
+        <p>If the release includes a .dmg.sha256 file, open it to see the checksum. Then open Terminal, run the line below, and check that both match.</p>
+        <pre><code>shasum -a 256 ~/Downloads/FolderPilot*.dmg</code></pre>
       </details>
       <details>
         <summary>It still won't open</summary>

@@ -96,6 +96,6 @@ Files live in `site/assets` on the `claude/beta-landing-page` branch.
 
 The `og:image` tag needs the site's full address, so add it once the site has a domain.
 
-## Open item
+## App icon
 
-The macOS app icon still needs to be updated to the new logo in the app's code (`packaging/macos`).
+The macOS icon is `packaging/macos/FolderPilot.icns`, made from `folderpilot/assets/logo.svg` with `packaging/macos/make_icon.py`.
