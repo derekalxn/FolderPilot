@@ -22,10 +22,13 @@ jobs:
       - run: .venv/bin/python -B -m unittest discover -s tests -q
       - run: sh packaging/macos/build.sh
       - run: .venv/bin/python packaging/macos/smoke.py dist/macos-*/*.zip
+      - run: .venv/bin/python packaging/macos/smoke.py dist/macos-*/*.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: FolderPilot-macos-arm64
           path: |
             dist/macos-*/*.zip
             dist/macos-*/*.zip.sha256
+            dist/macos-*/*.dmg
+            dist/macos-*/*.dmg.sha256
           retention-days: 14

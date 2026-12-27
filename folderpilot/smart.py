@@ -2,7 +2,7 @@
 
 Model output is untrusted: no tools, commands, deletion, or direct file writes.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 import codecs
 import http.client
@@ -19,7 +19,8 @@ from xml.etree import ElementTree
 from .core import preview, signature
 from .rules import allowed_destination
 from .duplicates import scan_duplicates, ScanCancelled
-from .organization import label_key
+from .organization import label_key, folder_tree
+from .filetypes import matches, normalize_types
 from .memory import PersonalContext
 from .route_menu import compile_menu, project_from_title
 from .directives import compile_routes, ground_destination
@@ -242,11 +243,22 @@ class Ollama:
         return json.loads(response['response'])
 
 
-def smart_preview(folder, *, rules=(), model=None, instructions='', personal_context=None, cancelled=lambda:False, cache=None, literal_routing=True, compact_menu=True, menu_batch_size=8, project_titles=True):
+def _duplicates_of_types(report, types):
+    """Keep the review to the files the user is looking at."""
+    groups = []
+    for group in report.groups:
+        kept = [(path, mark) for path, mark in zip(group.files, group.fingerprints) if matches(path.name, types)]
+        if len(kept) > 1:
+            groups.append(replace(group, files=tuple(path for path, _ in kept),
+                                  fingerprints=tuple(mark for _, mark in kept)))
+    return replace(report, groups=tuple(groups))
+
+
+def smart_preview(folder, *, rules=(), model=None, instructions='', personal_context=None, cancelled=lambda:False, cache=None, literal_routing=True, compact_menu=True, menu_batch_size=8, project_titles=True, types=()):
     if len(instructions) > INSTRUCTION_LIMIT:
         raise ValueError('Instructions exceed 2000 characters.')
     if instructions.strip() and model is None:
-        raise ValueError('Natural-language instructions require an enabled local model.')
+        raise ValueError('Natural-language instructions require an AI engine.')
     if personal_context is not None and not isinstance(personal_context, PersonalContext):
         raise ValueError('Invalid personal context.')
     warnings = []
@@ -254,7 +266,7 @@ def smart_preview(folder, *, rules=(), model=None, instructions='', personal_con
     if cache is not None:
         cache.check_scope(folder)
     if personal_context and model is None:
-        warnings.append('Saved AI preferences not used: enable a local AI model to use them. Personal rules still apply.')
+        warnings.append('Saved AI preferences not used: turn on AI to use them. Personal rules still apply.')
     ai_count = 0
     candidates = []
     # The legacy single-file adviser remains for existing adapter integrations.
@@ -347,14 +359,13 @@ def smart_preview(folder, *, rules=(), model=None, instructions='', personal_con
                     raise ValueError('AI could not follow your instructions; retry or clear them.') from exc
                 warnings.append(f'{name}: AI unavailable or invalid ({type(exc).__name__}); using local heuristic.')
         return route, new_name, source
-    plan = preview(folder, rules=rules, adviser=advise)
+    plan = preview(folder, rules=rules, adviser=advise, types=types)
     covered = len(exact) + (ai_count if not batch_mode else 0)
     if batch_mode and candidates:
         def snapshot(p):
             return (p.identity, tuple((m.source, m.fingerprint) for m in p.moves), p.skipped)
         baseline = snapshot(plan)
-        folders = [p.name for p in sorted(plan.root.iterdir())
-                   if allowed_destination(p.name) and not p.is_symlink() and p.is_dir()][:60]
+        folders = list(folder_tree(plan.root, limit=60))
         suggestions, issues = plan_collection(model, candidates, folders,
             [c.name for c in candidates], instructions, safe_name, cancelled, personal_context,
             cache=cache, namespace=(str(plan.root), plan.identity), stats=stats,
@@ -392,7 +403,7 @@ def smart_preview(folder, *, rules=(), model=None, instructions='', personal_con
                 return folder_name, file_name, reason
             source = 'Content heuristic' if (c.folder,c.proposed_name)!=(fallback,name) else 'Hybrid fallback'
             return c.folder, c.proposed_name, source
-        plan = preview(folder, rules=rules, adviser=use_suggestion)
+        plan = preview(folder, rules=rules, adviser=use_suggestion, types=types)
         if snapshot(plan) != baseline:
             raise ValueError('Files changed during AI analysis; analyze again.')
     if cancelled():
@@ -400,5 +411,7 @@ def smart_preview(folder, *, rules=(), model=None, instructions='', personal_con
     duplicates = scan_duplicates(plan.root, recursive=False, cancelled=cancelled)
     if duplicates.identity != plan.identity:
         raise ValueError('Selected folder changed between analysis steps; analyze again.')
+    if types:
+        duplicates = _duplicates_of_types(duplicates, normalize_types(types))
     warnings.extend(duplicates.issues)
     return SmartReport(plan, duplicates, tuple(warnings), ai_count, stats['hits'], stats['requests'], len(exact) - len(project_matches), covered, len(project_matches))

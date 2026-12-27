@@ -10,7 +10,7 @@ import subprocess
 SERVICE = 'FolderPilot.GeminiAPIKey'
 ACCOUNT = 'default'
 SECURITY = '/usr/bin/security'
-_KEY = re.compile(r'[A-Za-z0-9_-]{20,200}')
+_KEY = re.compile(r'[A-Za-z0-9_.-]{20,400}')  # standard and newer authorization keys
 
 
 class KeyStoreUnavailable(RuntimeError):

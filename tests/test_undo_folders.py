@@ -42,6 +42,18 @@ class UndoFolderTests(unittest.TestCase):
         self.assertEqual((self.root / 'notes.txt').read_text(), 'synthetic notes')
         self.assertEqual(set(self.states().values()), {'removed'})
 
+    def test_undoing_an_older_batch_first_explains_the_order(self):
+        self.apply_to('School', batch='older')
+        inner = change_destination(preview(self.root / 'School'), 0, 'Math')
+        execution.apply(inner, self.history, batch='newer')
+        row = execution.undo('older', self.history)[0]
+        self.assertEqual(row['state'], 'undo_failed')
+        self.assertIn('undo that batch first', row['detail'])
+        self.assertTrue((self.root / 'School/Math/notes.txt').exists())
+        execution.undo('newer', self.history)
+        self.assertEqual(execution.undo('older', self.history)[0]['state'], 'undone')
+        self.assertEqual((self.root / 'notes.txt').read_text(), 'synthetic notes')
+
     def test_existing_empty_folders_are_never_removed(self):
         (self.root / 'School').mkdir()
         (self.root / 'Unrelated').mkdir()

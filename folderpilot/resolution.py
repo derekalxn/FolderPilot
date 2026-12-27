@@ -10,6 +10,7 @@ import stat
 import uuid
 
 from .core import Move, Plan
+from .dates import read_added, write_added
 from .history import check_database_location
 from .duplicates import Candidate, _hash, _parent, _still_current
 from .execution import (_directory, _locked_root, _identity, _check_destination,
@@ -117,10 +118,12 @@ def resolve(report, decisions, history, *, confirmed=False, trash_backend=None, 
                         _verify(root, candidate, group.sha256)
                         with _parent(root, candidate.path) as parent:
                             _check_destination(dest, name)
-                            history.prepare(row, _identity(parent), stage_identity)
+                            added = read_added(parent, candidate.path.name)
+                            history.prepare(row, _identity(parent), stage_identity, added=added)
                             _check_source(parent, candidate.path.name, move.fingerprint, candidate.fingerprint[-1])
                             _rename_exclusive(parent, candidate.path.name, dest, name)
                             renamed = True
+                            write_added(dest, name, added)
                             moved = _check_source(dest, name, move.fingerprint)
                             _sync_rename(parent, dest)
                     except (OSError, ValueError) as exc:

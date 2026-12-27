@@ -1,8 +1,9 @@
-"""Extract a locally built ZIP and launch the app with a disposable database."""
+"""Copy the app out of a locally built ZIP or disk image and launch it with a disposable database."""
 import argparse
 from contextlib import closing
 from pathlib import Path
 import os
+import plistlib
 import signal
 import sqlite3
 import subprocess
@@ -51,17 +52,37 @@ def check_launch_services(bundle, env, database):
                 continue
 
 
+def unpack(archive, root):
+    if archive.suffix != '.dmg':
+        subprocess.run(['/usr/bin/ditto', '-x', '-k', archive, root], check=True, timeout=60)
+        return
+    mount = root / 'mount'
+    mount.mkdir()
+    subprocess.run(['/usr/bin/hdiutil', 'attach', '-quiet', '-readonly', '-nobrowse', '-noautoopen',
+                    '-mountpoint', mount, archive], check=True, timeout=60)
+    try:
+        assert os.readlink(mount / 'Applications') == '/Applications', 'Missing link to Applications'
+        assert (mount / '.VolumeIcon.icns').is_file(), 'Missing disk image icon'
+        subprocess.run(['/usr/bin/ditto', mount / 'FolderPilot.app', root / 'FolderPilot.app'], check=True, timeout=60)
+    finally:
+        subprocess.run(['/usr/bin/hdiutil', 'detach', '-quiet', mount], check=True, timeout=30)
+
+
 def smoke(archive, *, launch_services=False):
     with tempfile.TemporaryDirectory(prefix='folderpilot-bundle-') as directory:
         root = Path(directory).resolve()
-        subprocess.run(['/usr/bin/ditto', '-x', '-k', archive, root], check=True, timeout=60)
+        unpack(archive, root)
         bundle = root / 'FolderPilot.app'
         subprocess.run(['/usr/bin/codesign', '--verify', '--deep', '--strict', bundle], check=True, timeout=30)
         for name in ('LICENSE', 'THIRD_PARTY_NOTICES.md', 'lgpl-3.0.txt', 'gpl-3.0.txt',
-                     'Qt-third-party.txt'):
+                     'Qt-third-party.txt', 'Inter.txt'):
             assert (bundle / 'Contents/Resources/licenses' / name).is_file(), f'Missing {name}'
-        for name in ('check.svg', 'chevron.svg'):
+        for name in ('check.svg', 'chevron.svg', 'logo.svg', 'logo-dark.svg',
+                     *(f'fonts/Inter-{weight}.ttf' for weight in ('Regular', 'Medium', 'SemiBold', 'ExtraBold'))):
             assert list(bundle.rglob(f'folderpilot/assets/{name}')), f'Missing {name}'
+        with (bundle / 'Contents/Info.plist').open('rb') as stream:
+            icon = bundle / 'Contents/Resources' / plistlib.load(stream)['CFBundleIconFile']
+        assert icon.read_bytes() == (Path(__file__).parent / 'FolderPilot.icns').read_bytes(), 'Wrong app icon'
         assert not [p for p in bundle.rglob('*') if 'virtualkeyboard' in p.name.lower()], 'GPL-only Qt module bundled'
         executable = bundle / 'Contents/MacOS/FolderPilot'
         home = root / 'clean-home'

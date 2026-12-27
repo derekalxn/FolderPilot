@@ -22,6 +22,7 @@ HOST = 'generativelanguage.googleapis.com'
 API = '/v1beta/models/'
 DEFAULT_MODEL = 'gemini-3.8-flash'
 MAX_RESPONSE = 1024 * 1024
+MAX_OUTPUT = 8192  # the model's reasoning counts toward this limit, so a tight one cuts the answer
 _MODEL = re.compile(r'[a-z0-9][a-z0-9.-]{1,79}')
 # Fields the planner fills with file contents. Removed unless the user opted in.
 CONTENT_FIELDS = ('excerpt_untrusted', 'evidence')
@@ -50,6 +51,8 @@ class GeminiSettings:
     model: str = DEFAULT_MODEL
     scope: str = 'names'
     consented_at: str = ''
+    adult_confirmed: bool = False  # Google requires users of the API to be 18 or older
+    always: bool = False  # also analyze with Gemini when there are no instructions
 
     def __post_init__(self):
         validate_model(self.model)
@@ -57,6 +60,8 @@ class GeminiSettings:
             raise ValueError('Unknown Gemini data scope.')
         if self.enabled and not self.consented_at:
             raise ValueError('Gemini needs your consent before it can be enabled.')
+        if self.enabled and not self.adult_confirmed:
+            raise ValueError('Confirm that you are 18 or older before enabling Gemini.')
 
 
 class GeminiSettingsStore:
@@ -68,6 +73,11 @@ class GeminiSettingsStore:
             db.execute('''CREATE TABLE IF NOT EXISTS gemini_setup (
                 id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL, model TEXT NOT NULL,
                 scope TEXT NOT NULL, consented_at TEXT NOT NULL)''')
+            db.execute('BEGIN IMMEDIATE')  # serialize first-open migrations across windows
+            columns = {row['name'] for row in db.execute('PRAGMA table_info(gemini_setup)')}
+            for column in ('adult_confirmed', 'always'):
+                if column not in columns:
+                    db.execute(f'ALTER TABLE gemini_setup ADD COLUMN {column} INTEGER NOT NULL DEFAULT 0')
 
     def load(self):
         with self.db.connect() as db:
@@ -75,7 +85,8 @@ class GeminiSettingsStore:
         if not row:
             return GeminiSettings()
         try:
-            return GeminiSettings(bool(row['enabled']), row['model'], row['scope'], row['consented_at'])
+            return GeminiSettings(bool(row['enabled']), row['model'], row['scope'], row['consented_at'],
+                                  bool(row['adult_confirmed']), bool(row['always']))
         except ValueError:
             return GeminiSettings()
 
@@ -83,10 +94,13 @@ class GeminiSettingsStore:
         if not isinstance(settings, GeminiSettings):
             raise ValueError('Invalid Gemini settings.')
         with self.db.connect() as db:
-            db.execute('''INSERT INTO gemini_setup VALUES (1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+            db.execute('''INSERT INTO gemini_setup
+                (id, enabled, model, scope, consented_at, adult_confirmed, always) VALUES (1,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
                 enabled=excluded.enabled, model=excluded.model, scope=excluded.scope,
-                consented_at=excluded.consented_at''',
-                       (int(settings.enabled), settings.model, settings.scope, settings.consented_at))
+                consented_at=excluded.consented_at, adult_confirmed=excluded.adult_confirmed,
+                always=excluded.always''',
+                       (int(settings.enabled), settings.model, settings.scope, settings.consented_at,
+                        int(settings.adult_confirmed), int(settings.always)))
 
     @staticmethod
     def consent_now():
@@ -122,7 +136,8 @@ def _error_for(status, body):
     except (ValueError, AttributeError):
         pass
     if status in (400, 401, 403) and ('API_KEY' in body or detail in ('UNAUTHENTICATED', 'PERMISSION_DENIED')):
-        return GeminiError('Google rejected the API key. Check it in Gemini settings or create a new one in Google AI Studio.')
+        return GeminiError('Google rejected the API key. A new key can take a minute to work. '
+                           'If it still fails, create another one in Google AI Studio.')
     if status == 404:
         return GeminiError('That Gemini model is not available for this key. Choose another model in Gemini settings.')
     if status == 429:
@@ -266,7 +281,7 @@ class Gemini:
     def suggest_batch(self, context, *, images=()):
         if images:
             raise GeminiError('Images are never sent to Gemini.')
-        return self._generate(SYSTEM, context, SCHEMA, 2048)
+        return self._generate(SYSTEM, context, SCHEMA, MAX_OUTPUT)
 
     def classify_menu(self, context, schema):
-        return self._generate(MENU_SYSTEM, context, schema, 256)
+        return self._generate(MENU_SYSTEM, context, schema, MAX_OUTPUT)

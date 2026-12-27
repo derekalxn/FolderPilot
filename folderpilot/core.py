@@ -3,9 +3,11 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 import stat
 import os
+from .filetypes import matches, normalize_types
+from .risk import assess
 from .rules import active_rules, allowed_destination
 from .organization import (CATEGORIES, EXTENSIONS, key, classify, allowed_folder_name,
-                           profile_folders, choose_route)
+                           profile_folders, profile_subfolders, choose_route, choose_subfolder)
 
 
 def signature(s):
@@ -25,6 +27,13 @@ class Move:
     destination_identity: tuple | None = None
     destination_chain: tuple = ()  # identities of each existing path component, None if absent
     source_ctime_ns: int | None = None
+    risk: str = ''  # why moving this file could break something
+    risk_allowed: bool = False
+
+    @property
+    def held(self):
+        """A risky move waits for the user and is never executed until allowed."""
+        return bool(self.risk) and not self.risk_allowed
 
 
 @dataclass(frozen=True)
@@ -34,6 +43,7 @@ class Plan:
     moves: tuple[Move, ...]
     skipped: tuple[str, ...] = ()
     mode: str = 'hybrid'
+    filtered: int = 0  # regular files left out by the file type filter
 
 
 def root_path(folder):
@@ -97,9 +107,10 @@ def _align_new_folders(moves, last=None):
     return tuple(moves)
 
 
-def preview(folder, mode='hybrid', routes=None, *, rules=(), adviser=None):
+def preview(folder, mode='hybrid', routes=None, *, rules=(), adviser=None, types=()):
     if mode not in ('hybrid', 'standard'):
         raise ValueError('Choose hybrid or standard organization.')
+    types = normalize_types(types)
     routes = dict(routes or {})
     for cat, name in routes.items():
         if cat not in (*CATEGORIES, 'Other') or not allowed_folder_name(name):
@@ -110,15 +121,23 @@ def preview(folder, mode='hybrid', routes=None, *, rules=(), adviser=None):
     entries = sorted(root.iterdir(), key=lambda p: (key(p.name), p.name))
     index = entry_index(entries)
     profiles = profile_folders(entries, index) if mode == 'hybrid' else []
+    # A filtered plan focuses on one kind of file, so it also considers nested folders.
+    subfolders = profile_subfolders(root) if types and mode == 'hybrid' else []
+    risks = assess(root, entries)
     targets = {}
-    moves, skipped = [], []
+    moves, skipped, filtered = [], [], 0
     for p in entries:
         s = p.lstat()
         if p.name.startswith('.') or not stat.S_ISREG(s.st_mode):
             skipped.append(p.name)
             continue
+        if not matches(p.name, types):
+            filtered += 1
+            continue
         cat = classify(p)
         route = choose_route(cat, index, profiles, mode)
+        if subfolders and key(route.folder) not in index:
+            route = choose_subfolder(cat, subfolders) or route
         name = routes.get(cat, route.folder)
         explanation = f'User category override: {cat}.' if cat in routes else route.explanation
         rule = None
@@ -150,9 +169,10 @@ def preview(folder, mode='hybrid', routes=None, *, rules=(), adviser=None):
         conflict = key(proposed_name) in occupied
         moves.append(Move(p.name, name, proposed_name, signature(s), 'conflict' if conflict else 'ready',
                           'Destination name already exists.' if conflict else '', cat, explanation,
-                          identity, chain, source_ctime_ns=s.st_ctime_ns))
+                          identity, chain, source_ctime_ns=s.st_ctime_ns,
+                          risk=risks.get(p.name, '')))
         occupied.add(key(proposed_name))
-    return Plan(root, (root_stat.st_dev, root_stat.st_ino), _align_new_folders(moves), tuple(skipped), mode)
+    return Plan(root, (root_stat.st_dev, root_stat.st_ino), _align_new_folders(moves), tuple(skipped), mode, filtered)
 
 
 def _update(plan, index, move):
@@ -171,6 +191,29 @@ def change_destination(plan, index, folder):
                    status='conflict' if conflict else 'ready',
                    reason='Destination name already exists.' if conflict else '',
                    explanation='Destination selected by user.', destination_identity=identity, destination_chain=chain))
+
+
+def send_all(plan, folder):
+    """Send every active file of the plan to one folder, new or existing at any depth."""
+    name, identity, occupied, chain = destination(plan.root, folder, entry_index(plan.root.iterdir()))
+    moves = []
+    for move in plan.moves:
+        if move.status in ('ready', 'conflict', 'blocked'):
+            conflict = key(move.name) in occupied
+            occupied.add(key(move.name))
+            move = replace(move, category=name, status='conflict' if conflict else 'ready',
+                           reason='Destination name already exists.' if conflict else '',
+                           explanation='Destination selected by user.',
+                           destination_identity=identity, destination_chain=chain)
+        moves.append(move)
+    return replace(plan, moves=_align_new_folders(moves))
+
+
+def allow_risk(plan, sources):
+    """Record the user's choice: risky files named in sources may move; the rest stay."""
+    sources = set(sources)
+    return replace(plan, moves=tuple(replace(m, risk_allowed=m.source in sources) if m.risk else m
+                                     for m in plan.moves))
 
 
 def skip_move(plan, index):

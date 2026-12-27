@@ -112,6 +112,8 @@ class GuiAccessibilityTests(unittest.TestCase):
         gui.enable_keyboard_navigation(self.app)
         self.window.show()
         self.window.activateWindow()
+        # Focus is only drawn in the active window, and macOS may activate it a moment later.
+        self.assertTrue(QTest.qWaitForWindowActive(self.window, 5000))
         for button in (self.window.choose, self.window.smart_button, self.window.settings_button):
             self.window.instructions.setFocus()
             self.app.processEvents()

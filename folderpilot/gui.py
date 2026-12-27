@@ -1,15 +1,21 @@
 """Initial PySide6 desktop interface; delegates all moves to the engine."""
+from collections import Counter
+from dataclasses import replace
+from pathlib import Path
 import sqlite3
 from threading import Event
-from PySide6.QtCore import QThread, Qt, QTimer
-from PySide6.QtGui import QAction, QKeySequence
+from PySide6.QtCore import QEvent, QSize, QThread, Qt, QTimer
+from PySide6.QtGui import QAction, QIcon, QKeySequence, QPalette
 from PySide6.QtWidgets import (QApplication, QMenuBar, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QFileDialog, QTableWidget, QTableWidgetItem, QHeaderView,
     QAbstractItemView, QMessageBox, QInputDialog, QComboBox, QCheckBox, QDialog, QProgressBar, QLineEdit, QGroupBox, QPlainTextEdit,
     QStackedWidget, QToolButton, QMenu, QFrame, QStyle)
-from .core import preview, resolve_conflict, change_destination, skip_move, root_path
+from .core import allow_risk, preview, resolve_conflict, change_destination, send_all, skip_move, root_path
 from .execution import apply, recover, undo
+from .filetypes import NAMES
 from .history import History, check_database_location
+from .organization import classify, folder_tree
+from .risk_gui import RiskDialog
 from .dialogs import confirm
 from .duplicate_gui import DuplicateDialog
 from .labels import count, folder_summary, local_time
@@ -21,22 +27,20 @@ from .smart import smart_preview, Ollama, safe_name
 from .memory import MemoryStore, PersonalContext, NOTE_LIMIT
 from .analysis_cache import AnalysisCache
 from .learning import LearningStore
-from .gemini import Gemini, GeminiSettings, GeminiSettingsStore
+from .gemini import Gemini, GeminiSettingsStore
 from .keystore import default_keystore, KeyStoreUnavailable
-from .theme import apply_theme
-
-# Gemini is unfinished: tested only with mocks. Keep it out of the interface until a later release.
-GEMINI_AVAILABLE = False
+from .theme import apply_theme, ASSETS
 
 STATUS_LABELS = {'ready': 'Ready', 'conflict': 'Conflict', 'blocked': 'Blocked', 'skipped': 'Skipped'}
 
 
 class SmartWorker(QThread):
-    def __init__(self, folder, rules, model, instructions, parent=None, personal_context=None, cache=None):
+    def __init__(self, folder, rules, model, instructions, parent=None, personal_context=None, cache=None, types=()):
         super().__init__(parent)
         self.folder, self.rules, self.model, self.instructions = folder, rules, model, instructions
         self.personal_context = personal_context
         self.cache = cache
+        self.types = types
         self.cancelled = Event()
         self.report = None
         self.error = None
@@ -44,7 +48,7 @@ class SmartWorker(QThread):
     def run(self):
         try:
             self.report = smart_preview(self.folder, rules=self.rules, model=self.model,
-                                        instructions=self.instructions, personal_context=self.personal_context, cancelled=self.cancelled.is_set, cache=self.cache)
+                                        instructions=self.instructions, personal_context=self.personal_context, cancelled=self.cancelled.is_set, cache=self.cache, types=self.types)
         except Exception as exc:
             self.error = str(exc)
 
@@ -131,21 +135,22 @@ class Window(QWidget):
         self.resize(1100, 740)
         self.keystore = default_keystore()
         self.gemini_store = GeminiSettingsStore(db)
-        gemini_enabled = GEMINI_AVAILABLE and self.gemini_store.load().enabled
         apply_theme(QApplication.instance())
         self.setObjectName('appRoot')
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 16, 24, 16)
+        layout.setContentsMargins(24, 16, 24, 14)
         layout.setSpacing(10)
 
         # Header: identity on the left, which engine will analyze on the right.
         header = QHBoxLayout()
         identity = QHBoxLayout(); identity.setSpacing(12)
+        self.logo = QLabel()
+        self.update_logo()
         title = QLabel('FolderPilot')
         title.setObjectName('title')
         tagline = QLabel('Your files. Understood.')
         tagline.setObjectName('tagline')
-        identity.addWidget(title); identity.addWidget(tagline, alignment=Qt.AlignmentFlag.AlignBottom)
+        identity.addWidget(self.logo); identity.addWidget(title); identity.addWidget(tagline, alignment=Qt.AlignmentFlag.AlignBottom)
         header.addLayout(identity)
         header.addStretch()
         self.engine_label = QLabel()
@@ -176,7 +181,7 @@ class Window(QWidget):
         # Step 2: optional instructions and the one primary action.
         ask = QHBoxLayout()
         self.instructions = QLineEdit()
-        self.instructions.setPlaceholderText('Optional: tell AI how you like things, e.g. "group by project, keep names"')
+        self.instructions.setPlaceholderText('Optional: tell AI (Gemini) how you like things, e.g. "group by project, keep names"')
         self.instructions.setMaxLength(2000)
         self.instructions.setAccessibleName('Instructions for AI')
         self.instructions.returnPressed.connect(self.organize_smart)
@@ -187,6 +192,27 @@ class Window(QWidget):
         self.smart_button.clicked.connect(self.organize_smart)
         ask.addWidget(self.smart_button)
         card_layout.addLayout(ask)
+
+        # Which files to plan, and an optional existing folder for all of them.
+        scope = QHBoxLayout()
+        self.type_filter = QComboBox()
+        self.type_filter.setAccessibleName('File type')
+        self.type_filter.setToolTip('Plan only one kind of file. The rest stay where they are.')
+        self.send_to = QComboBox()
+        self.send_to.setAccessibleName('Send to folder')
+        self.send_to.setToolTip('Choose a file type first. Then send those files to any folder or subfolder that already exists.')
+        for text, combo, stretch in (('File type', self.type_filter, 0), ('Send to', self.send_to, 1)):
+            combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            combo.setMinimumContentsLength(16)
+            label = QLabel(text)
+            label.setBuddy(combo)
+            scope.addWidget(label)
+            scope.addWidget(combo, stretch)
+        card_layout.addLayout(scope)
+        self.choices_root = None
+        self.load_choices()
+        self.type_filter.activated.connect(self.type_changed)
+        self.send_to.activated.connect(self.send_to_changed)
 
         # Analysis summary and follow-up actions that only appear when relevant.
         summary = QHBoxLayout()
@@ -202,6 +228,10 @@ class Window(QWidget):
         self.review_duplicates.setEnabled(False)
         self.review_duplicates.clicked.connect(self.review_smart_duplicates)
         summary.addWidget(self.review_duplicates)
+        self.review_risks = QPushButton('Review risky moves\u2026')
+        self.review_risks.clicked.connect(self.review_risky_moves)
+        self.review_risks.hide()
+        summary.addWidget(self.review_risks)
         card_layout.addLayout(summary)
         layout.addWidget(card)
 
@@ -209,7 +239,7 @@ class Window(QWidget):
         tools = QHBoxLayout()
         self.setup_button = QPushButton('Set up local AI…')
         self.setup_button.clicked.connect(self.setup_ai)
-        self.gemini_button = QPushButton('Gemini (cloud)…')
+        self.gemini_button = QPushButton('Set up Gemini…')
         self.gemini_button.setToolTip('Optional. Uses your own Google API key, stored in your Mac Keychain.')
         self.gemini_button.clicked.connect(self.setup_gemini)
         self.memory_button = QPushButton('My preferences…')
@@ -221,24 +251,22 @@ class Window(QWidget):
         for button in (self.setup_button, self.gemini_button, self.memory_button, self.show_history, self.settings_button):
             button.setObjectName('ghost')
             tools.addWidget(button)
-        self.gemini_button.setVisible(GEMINI_AVAILABLE)
         tools.addStretch()
         layout.addLayout(tools)
 
-        self.ai_settings = QGroupBox('Optional AI')
+        self.ai_settings = QGroupBox('Use AI for every analysis')
         self.ai_settings.setCheckable(True)
-        self.ai_settings.setChecked(bool(self.memory.model()) or gemini_enabled)
+        self.ai_settings.setToolTip('When this is off, AI is used only if you type instructions, and Gemini follows them.')
+        self.ai_settings.setChecked(bool(self.memory.model()) or self.gemini_store.load().always)
         ai_layout = QVBoxLayout(self.ai_settings)
         ai_layout.setContentsMargins(0, 0, 0, 0)  # the theme already pads group boxes
         self.ai_engine = QComboBox()
         self.ai_engine.addItem('Local model on this Mac (Ollama)', 'ollama')
-        if GEMINI_AVAILABLE:
-            self.ai_engine.addItem('Google Gemini (cloud, your API key)', 'gemini')
+        self.ai_engine.addItem('Google Gemini (cloud, your API key)', 'gemini')
         self.ai_engine.setAccessibleName('AI engine')
-        if gemini_enabled and not self.memory.model():
-            self.ai_engine.setCurrentIndex(1)
+        # Gemini is the default engine. A saved local model is the user's own earlier choice.
+        self.ai_engine.setCurrentIndex(self.ai_engine.findData('ollama' if self.memory.model() else 'gemini'))
         ai_layout.addWidget(self.ai_engine)
-        self.ai_engine.setVisible(GEMINI_AVAILABLE)  # one engine needs no selector
         self.ollama_panel = QWidget()
         ollama_layout = QVBoxLayout(self.ollama_panel); ollama_layout.setContentsMargins(0, 0, 0, 0)
         self.ai_note = QLabel('Install a local Ollama model, disable cloud in Ollama, and enable only if\n'
@@ -320,7 +348,7 @@ class Window(QWidget):
         header_view.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         header_view.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
         self.table.setColumnWidth(0, 220)
-        self.table.setColumnWidth(3, 200)
+        self.table.setColumnWidth(3, 260)
         self.table.setColumnWidth(4, 140)
         # Long paths keep their start and end visible; full text stays in the tooltip.
         self.table.setTextElideMode(Qt.TextElideMode.ElideMiddle)
@@ -383,11 +411,23 @@ class Window(QWidget):
             label.setMinimumHeight(2 * label.fontMetrics().lineSpacing())
         self.build_menus()
         self.instructions.textChanged.connect(self.invalidate_smart)
+        self.instructions.textChanged.connect(self.show_engine)
         self.ai_settings.toggled.connect(self.invalidate_smart)
         self.ai_settings.toggled.connect(self.update_engine)
         self.model_name.textChanged.connect(self.invalidate_smart)
         self.update_engine()
         self.refresh()
+
+    def update_logo(self):
+        dark = QApplication.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        name = 'logo-dark.svg' if dark else 'logo.svg'
+        self.logo.setPixmap(QIcon(f'{ASSETS}/{name}').pixmap(QSize(28, 28), self.devicePixelRatio()))
+
+    def changeEvent(self, event):
+        # apply_theme sets a new palette when macOS switches between light and dark.
+        if event.type() == QEvent.Type.PaletteChange and hasattr(self, 'logo'):
+            self.update_logo()
+        super().changeEvent(event)
 
     def build_menus(self):
         """Mirror the main commands in menus, most with a shortcut.
@@ -400,7 +440,7 @@ class Window(QWidget):
         for title, entries in (
             ('File', ((self.choose, 'Ctrl+O'), (self.smart_button, 'Ctrl+Return'),
                       (self.show_history, 'Ctrl+Y'), (self.settings_button, 'Ctrl+,'))),
-            ('Plan', ((self.review_duplicates, 'Ctrl+D'), (self.redirect, 'Ctrl+L'), (self.rename, 'Ctrl+E'),
+            ('Plan', ((self.review_duplicates, 'Ctrl+D'), (self.review_risks, 'Ctrl+R'), (self.redirect, 'Ctrl+L'), (self.rename, 'Ctrl+E'),
                       (self.remember, None), (self.skip, 'Ctrl+K'), (self.resolve, None),
                       (self.resolve_all, None), (self.execute, 'Ctrl+Shift+Return'))),
         ):
@@ -438,9 +478,10 @@ class Window(QWidget):
 
     def engine(self):
         """The engine the next analysis will use: None, 'ollama' or 'gemini'."""
-        if not self.ai_settings.isChecked():
-            return None
-        return self.ai_engine.currentData()
+        if self.ai_settings.isChecked():
+            return self.ai_engine.currentData()
+        # Instructions need a language model. Gemini is the default one.
+        return 'gemini' if self.instructions.text().strip() else None
 
     def update_engine(self, *_):
         engine = self.ai_engine.currentData()
@@ -452,6 +493,11 @@ class Window(QWidget):
             self.gemini_status.setText(f'Ready: {settings.model}, sends {sent}. Key in your Mac Keychain.')
         else:
             self.gemini_status.setText('Not set up. Add your API key and review what is sent to Google.')
+        self.gemini_button.setText('Gemini settings…' if settings.enabled else 'Set up Gemini…')
+        self.show_engine()
+        self.invalidate_smart()
+
+    def show_engine(self, *_):
         current = self.engine()
         if current == 'gemini':
             self.engine_label.setText('AI: Google Gemini (cloud)')
@@ -459,7 +505,6 @@ class Window(QWidget):
             self.engine_label.setText('AI: local model on this Mac')
         else:
             self.engine_label.setText('AI off · local heuristics')
-        self.invalidate_smart()
 
     def setup_gemini(self):
         from .gemini_gui import GeminiDialog
@@ -467,22 +512,22 @@ class Window(QWidget):
         dialog.exec()
         if dialog.saved:
             self.ai_engine.setCurrentIndex(self.ai_engine.findData('gemini'))
-            self.ai_settings.setChecked(True)
-            self.smart_summary.setText('Gemini is ready. Review all proposed changes before applying.')
         self.update_engine()
+        if dialog.saved:
+            self.smart_summary.setText('Gemini is ready. It runs when you type instructions. Review every plan before applying.')
+        return dialog.saved
 
     def gemini_model(self):
-        if not GEMINI_AVAILABLE:
-            raise ValueError('Gemini is not available in this version.')
+        """The adapter for this analysis, or None when the user still has to set it up."""
         settings = self.gemini_store.load()
         if not settings.enabled:
-            raise ValueError('Set up Gemini first: add your API key and confirm what is sent to Google.')
+            return None
         try:
             key = self.keystore.get()
         except KeyStoreUnavailable as exc:
             raise ValueError(str(exc)) from None
         if not key:
-            raise ValueError('No Gemini API key is saved. Open Gemini settings to add one.')
+            return None
         return Gemini(key, settings.model, scope=settings.scope)
 
     def setup_ai(self):
@@ -492,6 +537,7 @@ class Window(QWidget):
             try:
                 self.memory.save_model(dialog.selected_model)
                 self.model_name.setText(dialog.selected_model)
+                self.ai_engine.setCurrentIndex(self.ai_engine.findData('ollama'))
                 self.ai_settings.setChecked(True)
                 self.invalidate_smart()
                 self.smart_summary.setText('Local AI passed the synthetic setup check. Ready to analyze; review all proposed changes.')
@@ -501,25 +547,26 @@ class Window(QWidget):
 
     def save_ai_choice(self):
         try:
-            if self.engine() == 'gemini':
-                if not self.gemini_store.load().enabled:
+            if self.ai_settings.isChecked() and self.ai_engine.currentData() == 'gemini':
+                settings = self.gemini_store.load()
+                if not settings.enabled:
                     raise ValueError('Set up Gemini first.')
+                self.gemini_store.save(replace(settings, always=True))
                 self.memory.save_model('')
-                self.smart_summary.setText('Gemini will be used in future sessions. No files changed.')
+                self.smart_summary.setText('Gemini will be used for every analysis. No files changed.')
                 return
-            settings = self.gemini_store.load()
-            if GEMINI_AVAILABLE and settings.enabled:
-                # Choosing local AI or no AI turns Gemini off; the key stays in Keychain.
-                self.gemini_store.save(GeminiSettings(False, settings.model, settings.scope, settings.consented_at))
-                self.update_engine()
             model = self.model_name.text().strip() if self.ai_settings.isChecked() else ''
             if self.ai_settings.isChecked() and not model:
                 raise ValueError('Enter an installed local model name first.')
             if model and not confirm(self, 'Remember local AI consent',
                     'Enable this local model in future sessions? Filenames, excerpts and saved preferences will be sent to your local Ollama service when you analyze. Disable Ollama cloud features first.'):
                 return
+            settings = self.gemini_store.load()
+            if settings.always:
+                self.gemini_store.save(replace(settings, always=False))
             self.memory.save_model(model)
-            self.smart_summary.setText('AI choice saved. No files changed.')
+            self.smart_summary.setText('AI choice saved. No files changed.' if model else
+                                       'AI is off unless you type instructions. Gemini follows them. No files changed.')
         except Exception as exc:
             self.error(exc)
 
@@ -528,7 +575,7 @@ class Window(QWidget):
             context = self.memory.context(self.selected_root)
             dialog = QDialog(self); dialog.setWindowTitle('Personal AI memory'); dialog.resize(620, 480)
             layout = QVBoxLayout(dialog)
-            intro = QLabel('Describe how you like your files organized. Only what you explicitly save is remembered. Local AI uses these notes during analysis; saved rules still take precedence.')
+            intro = QLabel('Describe how you like your files organized. Only what you explicitly save is remembered. The AI you use reads these notes during analysis, so Gemini sends them to Google; saved rules still take precedence.')
             intro.setWordWrap(True); layout.addWidget(intro)
             layout.addWidget(QLabel('All folders'))
             global_note = QPlainTextEdit(context.global_preferences); global_note.setPlaceholderText('e.g. Group school documents by subject. Keep descriptive filenames.'); layout.addWidget(global_note)
@@ -617,17 +664,21 @@ class Window(QWidget):
             check_database_location(folder, self.history.path)
             self.selected_root = str(folder)
             self.show_path(folder)
+            self.load_choices()
             model = None
             instructions = self.instructions.text()
             engine = self.engine()
             if engine == 'gemini':
                 model = self.gemini_model()
+                if model is None and self.setup_gemini():
+                    model = self.gemini_model()
+                if model is None:
+                    self.smart_summary.setText('Nothing was analyzed or sent. Set up Gemini, turn on a local model in '
+                                               'Settings, or clear the instructions.')
+                    return
             elif engine == 'ollama':
                 model = Ollama(self.model_name.text().strip(), vision=self.vision_enabled.isChecked())
-            elif instructions.strip():
-                self.ai_settings.show()
-                raise ValueError('Turn on local AI in Settings to use instructions, or clear the instruction field.')
-            worker = SmartWorker(folder, self.rules.list() if self.use_rules.isChecked() else (), model, instructions, personal_context=self.memory.context(str(folder)), cache=self.cache if self.learning.enabled('cache') else None)
+            worker = SmartWorker(folder, self.rules.list() if self.use_rules.isChecked() else (), model, instructions, personal_context=self.memory.context(str(folder)), cache=self.cache if self.learning.enabled('cache') else None, types=self.types())
             progress = SmartProgress(worker, self)
             QTimer.singleShot(0, worker.start)
             progress.exec()
@@ -642,7 +693,7 @@ class Window(QWidget):
             self.smart_report = worker.report
             self.duplicate_decisions = tuple(Decision() for _ in worker.report.duplicates.groups)
             self.review_duplicates.setEnabled(bool(worker.report.duplicates.groups))
-            self.plan = worker.report.plan
+            self.plan = self.directed(worker.report.plan)
             self.selected_root = str(self.plan.root)
             self.show_path(self.plan.root)
             renamed = sum(m.source != m.name and m.status in ('ready','conflict') for m in self.plan.moves)
@@ -708,6 +759,12 @@ class Window(QWidget):
                 self.plan = preview(folder, self.mode.currentData(), rules=self.rules.list() if self.use_rules.isChecked() else ())
                 self.selected_root = str(self.plan.root)
                 self.show_path(self.plan.root)
+                kept = self.types()
+                self.load_choices()
+                if kept:  # the new folder may have none of that type, so start from every file
+                    self.type_filter.setCurrentIndex(0)
+                    self.send_to.setCurrentIndex(0)
+                    self.send_to.setEnabled(False)
             except (OSError, ValueError, sqlite3.Error) as exc:
                 self.plan = None
                 self.selected_root = None
@@ -748,19 +805,109 @@ class Window(QWidget):
         self.review_duplicates.setEnabled(False)
         self.smart_summary.setText('Preview refreshed. Select Organize my files to regenerate smart suggestions.')
         try:
-            self.plan = preview(root, self.mode.currentData(), rules=self.rules.list() if self.use_rules.isChecked() else ())
+            self.plan = self.directed(preview(root, self.mode.currentData(), types=self.types(),
+                                              rules=self.rules.list() if self.use_rules.isChecked() else ()))
         except (OSError, ValueError, sqlite3.Error) as exc:
             self.plan = None
             self.error(exc)
         self.refresh()
+
+    def types(self):
+        value = self.type_filter.currentData()
+        return (value,) if value else ()
+
+    def load_choices(self):
+        """List the file types and existing folders of the selected folder, keeping the current choice."""
+        root = Path(self.selected_root) if self.selected_root else None
+        chosen, folder = self.type_filter.currentData(), self.send_to.currentData()
+        if root != self.choices_root:
+            folder = None
+        self.choices_root = root
+        categories, extensions = Counter(), Counter()
+        folders = ()
+        if root is not None:
+            try:
+                for path in root.iterdir():
+                    if not path.name.startswith('.') and not path.is_symlink() and path.is_file():
+                        categories[classify(path)] += 1
+                        if path.suffix[1:].isalnum():
+                            extensions[path.suffix.lower()] += 1
+                folders = folder_tree(root)
+            except OSError:
+                pass  # the analysis itself reports an unreadable folder
+        self.type_filter.clear()
+        self.type_filter.addItem('All types', '')
+        for name in NAMES:
+            if root is None or categories[name] or name == chosen:
+                self.type_filter.addItem(f'{name} ({categories[name]})' if root else name, name)
+        if chosen and chosen.startswith('.'):
+            extensions.setdefault(chosen, 0)
+        for name in sorted(extensions):
+            self.type_filter.addItem(f'{name} ({extensions[name]})', name)
+        self.type_filter.setCurrentIndex(max(0, self.type_filter.findData(chosen)))
+        self.send_to.clear()
+        self.send_to.addItem('Suggested folders', '')
+        for name in folders:
+            self.send_to.addItem(name, name)
+        self.send_to.setCurrentIndex(max(0, self.send_to.findData(folder)))
+        self.send_to.setEnabled(bool(self.types()))
+
+    def directed(self, plan):
+        """Apply the chosen existing folder to a fresh plan."""
+        folder = self.send_to.currentData()
+        return send_all(plan, folder) if folder and self.types() else plan
+
+    def refilter(self):
+        if self.smart_report is not None:
+            self.plan = None
+            self.smart_report = None
+            self.smart_summary.setText('File type or folder changed. Select Organize my files to create a fresh plan.')
+            self.refresh()
+        else:
+            self.reanalyze(0)
+
+    def type_changed(self, *_):
+        self.send_to.setEnabled(bool(self.types()))
+        if not self.types():
+            self.send_to.setCurrentIndex(0)
+        self.refilter()
+
+    def send_to_changed(self, *_):
+        folder = self.send_to.currentData()
+        if not folder or self.plan is None:
+            self.refilter()
+            return
+        try:
+            self.plan = send_all(self.plan, folder)
+            self.refresh()
+        except (OSError, ValueError) as exc:
+            self.error(exc)
+
+    def risky_moves(self, dispositions):
+        return [m for m in (self.plan.moves if self.plan else ())
+                if m.risk and m.status in ('ready', 'conflict') and m.source not in dispositions]
+
+    def review_risky_moves(self):
+        dispositions = (duplicate_actions(self.smart_report.duplicates, self.duplicate_decisions)
+                        if self.smart_report else {})
+        moves = self.risky_moves(dispositions)
+        if not moves:
+            return
+        dialog = RiskDialog(moves, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.plan = allow_risk(self.plan, dialog.allowed())
+            self.refresh()
 
     def redirect_selected(self):
         i = self.table.currentRow()
         if self.selected_move() is None:
             self.error('Select a file outside the staged duplicate groups.')
             return
-        name, ok = QInputDialog.getText(self, 'Change destination',
-            'Relative folder path (e.g. Projects/Nautilus):', text=self.plan.moves[i].category)
+        current = self.plan.moves[i].category
+        folders = [name for name in folder_tree(self.plan.root) if name != current]
+        name, ok = QInputDialog.getItem(self, 'Change destination',
+            'Choose an existing folder or subfolder, or type a new one (e.g. Projects/Nautilus):',
+            [current, *folders], 0, True)
         if ok:
             try:
                 self.plan = change_destination(self.plan, i, name)
@@ -769,7 +916,6 @@ class Window(QWidget):
                 self.error(exc)
 
     def rename_selected(self):
-        from pathlib import Path
         from .core import change_filename
         i = self.table.currentRow()
         if self.selected_move() is None:
@@ -812,16 +958,22 @@ class Window(QWidget):
         for i,m in enumerate(moves):
             disposition = dispositions.get(m.source)
             target = action_labels.get(disposition) or (f'{m.category}/{m.name}' if m.category else 'Keep in place')
+            held = m.held and m.status == 'ready'
             values = (m.source, target,
-                      'Duplicate choice' if disposition else STATUS_LABELS.get(m.status, m.status),
-                      'Selected during duplicate review' if disposition else m.explanation,
+                      'Duplicate choice' if disposition else 'Needs your OK' if held else STATUS_LABELS.get(m.status, m.status),
+                      'Selected during duplicate review' if disposition else m.risk if held else m.explanation,
                       '' if disposition else m.reason)
             for j, value in enumerate(values):
                 item = QTableWidgetItem(value)
                 item.setToolTip(value)
                 self.table.setItem(i,j,item)
         self.table.setColumnHidden(4, not any(m.reason and m.source not in dispositions for m in moves))
-        ready = sum(m.status == 'ready' and m.source not in dispositions for m in moves)
+        ready = sum(m.status == 'ready' and not m.held and m.source not in dispositions for m in moves)
+        risky = self.risky_moves(dispositions)
+        held = sum(m.held for m in risky)
+        self.review_risks.setText(f'Review risky moves ({len(risky)})…' if risky else 'Review risky moves…')
+        self.review_risks.setEnabled(bool(risky))
+        self.review_risks.setVisible(bool(risky))
         conflicts = sum(m.status == 'conflict' and m.source not in dispositions for m in moves)
         review = sum(action == 'Review Folder' for action in dispositions.values())
         trash = sum(action == 'Trash' for action in dispositions.values())
@@ -840,7 +992,9 @@ class Window(QWidget):
             skipped = sum(m.status == 'skipped' and m.source not in dispositions for m in moves)
             kept = sum(action == 'Retain copy' for action in dispositions.values())
             parts = [f'{ready} to organize']
-            parts += [text for number, text in ((kept, f'{count(kept, "copy", "copies")} kept in place'),
+            parts += [text for number, text in ((held, f'{held} risky, waiting for your OK'),
+                                               (self.plan.filtered, f'{self.plan.filtered} of other types left out'),
+                                               (kept, f'{count(kept, "copy", "copies")} kept in place'),
                                                (review, f'{review} to Review Folder'), (trash, f'{trash} to Trash'),
                                                (conflicts, count(conflicts, 'conflict')), (blocked, f'{blocked} blocked'),
                                                (skipped, f'{skipped} skipped'),
@@ -906,8 +1060,12 @@ class Window(QWidget):
             if duplicates:
                 approved = organization_plan(self.plan, duplicates, self.duplicate_decisions)
                 dispositions = duplicate_actions(duplicates, self.duplicate_decisions)
-            organized = sum(move.status == 'ready' for move in approved.moves)
-            renamed = sum(move.status == 'ready' and move.source != move.name for move in approved.moves)
+            organized = sum(move.status == 'ready' and not move.held for move in approved.moves)
+            held = sum(move.status == 'ready' and move.held for move in approved.moves)
+            allowed = sum(move.status == 'ready' and move.risk_allowed for move in approved.moves)
+            risky_copies = sum(move.risk != '' and dispositions.get(move.source) in ('Review Folder', 'Trash')
+                               for move in self.plan.moves)
+            renamed = sum(move.status == 'ready' and not move.held and move.source != move.name for move in approved.moves)
             review = sum(action == 'Review Folder' for action in dispositions.values())
             trash = sum(action == 'Trash' for action in dispositions.values())
             if not (organized or review or trash) or any(move.status == 'conflict' for move in approved.moves):
@@ -917,6 +1075,12 @@ class Window(QWidget):
             return
         summary = (f'Organize {count(organized, "file")} ({renamed} renamed), move {count(review, "copy", "copies")} '
                    f'to the Review Folder, and send {count(trash, "copy", "copies")} to Trash?')
+        if held:
+            summary += f'\n\n{count(held, "risky file")} will stay in place. Use Review risky moves to change that.'
+        if allowed:
+            summary += f'\n\nYou allowed {count(allowed, "risky move")}.'
+        if risky_copies:
+            summary += f'\n\nCareful: {count(risky_copies, "duplicate copy", "duplicate copies")} you chose to move could be needed by an app or project.'
         if review:
             summary += '\n\nReview Folder copies can be restored from History / Undo.'
         if trash:
@@ -1032,6 +1196,9 @@ def run(db, *, folder=None):
     if root is not None:
         check_database_location(root, db)
     app = QApplication([])
+    icon = Path(__file__).resolve().parents[1] / 'packaging/macos/FolderPilot.icns'
+    if icon.is_file():  # running from source; the packaged app brings its own icon
+        app.setWindowIcon(QIcon(str(icon)))
     enable_keyboard_navigation(app)
     window = Window(db)
     window.show()

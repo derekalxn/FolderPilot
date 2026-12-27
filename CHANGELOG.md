@@ -1,6 +1,19 @@
 # Changelog
 
-## 0.1.0b1 — First public beta (not released yet)
+## 0.1.0b2 — First public beta (not released yet)
+
+- Google Gemini with your own API key follows the instructions you type. Setup includes steps to get the key, and requires confirming that you are 18 or older and accept the risks.
+- File type filter by category or extension.
+- Send files to any existing folder or subfolder, all at once or one by one.
+- Risky moves stay in place until you allow them, with the reason for each.
+- Applying and undoing keep Finder's Date Added. macOS used to reset it on every move.
+- API keys in Google's newer format are accepted.
+- New FolderPilot icon and logo, and a disk image for installing the app.
+- Dark mode uses the dark version of the logo and the brand colours.
+- The app uses the Inter font, included with its license.
+- Undo explains when a newer batch has to be undone first.
+
+## 0.1.0b1 — Beta candidate (not released)
 
 - Menus, shortcuts and confirmations that work from the keyboard. Command-Return analyzes; Command-Shift-Return applies after approval.
 - Clearer duplicate review, with the choice for each group visible in the list.

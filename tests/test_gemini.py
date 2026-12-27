@@ -1,5 +1,6 @@
 """Gemini adapter and key storage with mocks only. No network, no real key."""
 import json
+import sqlite3
 from pathlib import Path
 import subprocess
 import tempfile
@@ -52,6 +53,7 @@ def candidate_reply(payload):
 class KeyTests(unittest.TestCase):
     def test_key_format(self):
         self.assertEqual(validate_api_key('  ' + FAKE_KEY + '\n'), FAKE_KEY)
+        self.assertEqual(validate_api_key('AQ.Fake_key-' + '0' * 80), 'AQ.Fake_key-' + '0' * 80)
         for bad in ('', 'short', FAKE_KEY + ' x', FAKE_KEY + '"', FAKE_KEY + ';rm', 12):
             with self.assertRaises(ValueError):
                 validate_api_key(bad)
@@ -102,12 +104,25 @@ class SettingsTests(unittest.TestCase):
             self.assertEqual(store.load().scope, 'names')
             with self.assertRaises(ValueError):
                 GeminiSettings(enabled=True)
-            store.save(GeminiSettings(True, DEFAULT_MODEL, 'excerpts', store.consent_now()))
+            with self.assertRaises(ValueError):
+                GeminiSettings(True, consented_at=store.consent_now())  # age not confirmed
+            store.save(GeminiSettings(True, DEFAULT_MODEL, 'excerpts', store.consent_now(), adult_confirmed=True))
             loaded = store.load()
             self.assertTrue(loaded.enabled)
             self.assertEqual(loaded.scope, 'excerpts')
             text = (Path(tmp) / 'db.sqlite3').read_bytes()
             self.assertNotIn(FAKE_KEY.encode(), text)
+
+    def test_consent_from_before_the_age_check_is_not_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'db.sqlite3'
+            db = sqlite3.connect(path)
+            db.execute('''CREATE TABLE gemini_setup (id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL,
+                model TEXT NOT NULL, scope TEXT NOT NULL, consented_at TEXT NOT NULL)''')
+            db.execute("INSERT INTO gemini_setup VALUES (1,1,?,'names','2026-12-20')", (DEFAULT_MODEL,))
+            db.commit()
+            db.close()
+            self.assertFalse(GeminiSettingsStore(path).load().enabled)
 
     def test_model_names(self):
         self.assertEqual(validate_model('models/gemini-3.8-flash'), 'gemini-3.8-flash')

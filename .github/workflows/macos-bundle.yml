@@ -17,3 +17,4 @@ jobs:
       - run: .venv/bin/python -m pip install -r packaging/macos/requirements-build.txt
       - run: sh packaging/macos/build.sh
       - run: .venv/bin/python packaging/macos/smoke.py dist/macos-*/*.zip
+      - run: .venv/bin/python packaging/macos/smoke.py dist/macos-*/*.dmg

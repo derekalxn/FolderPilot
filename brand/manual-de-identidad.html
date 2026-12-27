@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de identidad de FolderPilot</title>
+<meta name="claude:search" content="Manual de identidad visual de FolderPilot, una app de Mac para organizar archivos. Explica las siete versiones del logo de carpeta abierta, el espacio de respeto, los tamaños mínimos, los colores, la tipografía, los usos incorrectos y cómo se aplica el logo en el sitio web. Página índigo y blanca con ejemplos visuales, como una guía de marca o brand book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161618);--alt:light-dark(#f5f5f7,#1f1f22);--ink:light-dark(#1d1d1f,#f5f5f7);--muted:light-dark(#6e6e73,#9a9aa2);--line:light-dark(#e3e3e8,#34343a);--accent:#4f46e5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:auto}
+.alt{background:var(--alt)}
+h1,h2,h3{margin:0;letter-spacing:-0.02em;line-height:1.08}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:17px;line-height:1.3;letter-spacing:-0.01em}
+p{margin:0}
+.lede{color:var(--muted);max-width:64ch;font-size:17px}
+header{background:var(--accent);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+header h1{font-size:clamp(34px,5.4vw,56px)}
+header p{opacity:.9;margin-top:14px;max-width:56ch;font-size:18px}
+header .big{width:clamp(120px,18vw,200px);height:auto;filter:drop-shadow(0 18px 40px rgba(10,8,60,.35))}
+.toc{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:22px}
+.toc a{color:#fff;opacity:.85;text-decoration:none;font-weight:500;padding:6px 0}
+.toc a:hover{opacity:1;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.card .pv{height:170px;display:grid;place-items:center;padding:20px}
+.card .tx{padding:16px 18px}
+.card .tx p{color:var(--muted);font-size:15px;margin-top:4px}
+code{font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--alt);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.on-w{background:#fff}.on-i{background:#4f46e5}.on-d{background:#161618}.on-g{background:#f5f5f7}
+.pv svg.lock{width:min(100%,240px);height:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
+.rule{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rule li{padding-left:22px;position:relative}
+.rule li::before{content:"";position:absolute;left:2px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.rule b{display:block}.rule span{color:var(--muted)}
+.sizes{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-top:24px}
+.sizes figure{margin:0;text-align:center;color:var(--muted);font-size:14px}
+.sizes figure div{display:grid;place-items:end center;min-height:70px;margin-bottom:6px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px;margin-top:28px}
+.sw div{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sw i{display:block;height:90px}
+.sw p{padding:12px 14px;font-size:14px;color:var(--muted)}
+.sw p b{display:block;color:var(--ink);font-size:15px}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+.type div{border:1px solid var(--line);border-radius:14px;padding:22px}
+.type .s1{font-size:44px;font-weight:800;letter-spacing:-0.02em;line-height:1.05}
+.type .s2{font-size:20px;font-weight:500}
+.type p{color:var(--muted);margin-top:10px;font-size:15px}
+.bad .pv{position:relative}
+.bad .pv::before{content:"×";position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:#d70015;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;line-height:1}
+.scroll{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--line)}
+th{background:var(--alt);color:var(--muted);font-size:14px}
+tr:last-child td{border-bottom:0}
+pre{background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:16px 0 0}
+.copy{margin-top:10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){header .wrap{grid-template-columns:1fr}header .big{width:96px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px 3px 8.5em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--muted);font-weight:600}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Manual de identidad de FolderPilot</h1>
+      <p>Cómo usar el logo de la carpeta abierta, sus versiones, colores y letra, para que FolderPilot se vea igual en la app, el sitio y las redes.</p>
+      <nav class="toc" aria-label="Secciones">
+        <a href="#versiones">Versiones</a><a href="#espacio">Espacio y tamaño</a><a href="#color">Color</a><a href="#letra">Letra</a><a href="#incorrecto">Usos incorrectos</a><a href="#web">En el sitio web</a>
+      </nav>
+    </div>
+    <svg class="big" data-v="logo" width="200" height="200"></svg>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap two" style="margin-top:0">
+    <div>
+      <h2>Una carpeta que se abre, ya revisada</h2>
+      <p class="lede">La carpeta abierta representa los archivos que FolderPilot entiende y ordena. La palomita representa el paso más importante de la app: tú revisas el plan y lo apruebas antes de que se mueva nada. La solapa de atrás va al 55 % de opacidad para dar profundidad sin un tercer color.</p>
+    </div>
+    <ul class="rule">
+      <li><b>Nombre</b><span>Se escribe FolderPilot, en una sola palabra, con F y P mayúsculas. Nunca "Folder Pilot" ni "Folderpilot". En direcciones web y en el repositorio puede ir en minúsculas.</span></li>
+      <li><b>Lema</b><span>Your files. Understood. Siempre en inglés, con los dos puntos.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="versiones">
+  <div class="wrap">
+    <h2>Siete versiones, una para cada fondo</h2>
+    <p class="lede">Elige la versión según el fondo y el espacio. Todas vienen en SVG, que escala sin perder calidad, y en PNG.</p>
+    <div class="grid" id="versions"></div>
+  </div>
+</section>
+
+<section class="band" id="espacio">
+  <div class="wrap">
+    <h2>Deja aire alrededor y respeta el tamaño mínimo</h2>
+    <div class="two">
+      <svg viewBox="0 0 320 240" role="img" aria-label="Espacio de respeto alrededor del logo" style="width:100%;max-width:440px;height:auto">
+        <rect x="70" y="30" width="180" height="180" rx="10" fill="#4f46e5" fill-opacity=".07" stroke="#4f46e5" stroke-dasharray="6 6" stroke-width="2"/>
+        <g transform="translate(100 60) scale(1.875)"><rect width="64" height="64" rx="14" fill="#4f46e5"/><g id="clearGlyph"></g></g>
+        <line x1="70" y1="20" x2="100" y2="20" stroke="#4f46e5" stroke-width="2"/><line x1="70" y1="14" x2="70" y2="26" stroke="#4f46e5" stroke-width="2"/><line x1="100" y1="14" x2="100" y2="26" stroke="#4f46e5" stroke-width="2"/>
+        <text x="85" y="12" text-anchor="middle" fill="#4f46e5" font-family="Inter,sans-serif" font-size="13" font-weight="700">X</text>
+        <text x="160" y="232" text-anchor="middle" fill="#6e6e73" font-family="Inter,sans-serif" font-size="12">X = la cuarta parte del ancho del logo</text>
+      </svg>
+      <ul class="rule">
+        <li><b>Espacio de respeto</b><span>Deja libre alrededor del logo un margen igual a la cuarta parte de su ancho (X). Ningún texto, foto ni borde entra en ese espacio.</span></li>
+        <li><b>Ícono</b><span>Mínimo 16 px en pantalla. Desde 16 hasta 32 px usa el ícono completo, no la carpeta sola.</span></li>
+        <li><b>Logo con nombre</b><span>Mínimo 120 px de ancho. Si hay menos espacio, usa solo el ícono.</span></li>
+        <li><b>Esquinas</b><span>El cuadrado del ícono tiene esquinas redondeadas al 22 % de su lado. En iOS se entrega cuadrado y el sistema redondea.</span></li>
+      </ul>
+    </div>
+    <div class="sizes" id="sizes"></div>
+  </div>
+</section>
+
+<section class="band alt" id="color">
+  <div class="wrap">
+    <h2>El índigo manda</h2>
+    <p class="lede">Son los mismos colores de la app. Usa el índigo para el logo y la acción principal, y deja que el blanco y los grises hagan el resto.</p>
+    <div class="sw" id="swatches"></div>
+  </div>
+</section>
+
+<section class="band" id="letra">
+  <div class="wrap">
+    <h2>Una sola letra: Inter</h2>
+    <p class="lede">Inter es gratuita, de Google Fonts, y es la misma que usan la app y el sitio.</p>
+    <div class="type">
+      <div><span class="s1">FolderPilot</span><p>Inter ExtraBold (800) para el nombre y los títulos grandes. En el logo con nombre, las letras ya van convertidas a trazos.</p></div>
+      <div><span class="s2">Choose a folder, review the plan, then approve it.</span><p>Inter Regular (400) para el texto, Medium (500) y SemiBold (600) para botones y etiquetas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="incorrecto">
+  <div class="wrap">
+    <h2>Lo que no se hace con el logo</h2>
+    <p class="lede">Si una pieza necesita algo que el manual no cubre, usa la versión más sencilla que funcione en vez de modificar el logo.</p>
+    <div class="grid" id="bad"></div>
+  </div>
+</section>
+
+<section class="band" id="web">
+  <div class="wrap">
+    <h2>Así está aplicado en el sitio web</h2>
+    <p class="lede">Las dos páginas del sitio, la principal y la de instalación, ya usan el logo así. Los archivos están en la carpeta site/assets del repositorio.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Lugar</th><th>Versión</th><th>Archivo</th></tr></thead>
+        <tbody>
+          <tr><td>Menú superior</td><td>Logo claro a 28 px sobre la barra índigo, junto al nombre en Inter ExtraBold blanco</td><td>Dibujado en el HTML</td></tr>
+          <tr><td>Pestaña del navegador</td><td>Logo principal</td><td><code>logo.svg</code> y <code>favicon-32.png</code></td></tr>
+          <tr><td>Pantalla de inicio de iPhone</td><td>Logo principal sin esquinas, 180 × 180</td><td><code>apple-touch-icon.png</code></td></tr>
+          <tr><td>Vista previa al compartir el enlace</td><td>Logo con nombre y lema sobre índigo, 1200 × 630</td><td><code>social-card.png</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre id="snippet"><code>&lt;link rel="icon" href="assets/logo.svg" type="image/svg+xml"&gt;
+&lt;link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"&gt;
+&lt;link rel="apple-touch-icon" href="assets/apple-touch-icon.png"&gt;
+&lt;meta property="og:image" content="https://TU-DOMINIO/assets/social-card.png"&gt;</code></pre>
+    <button class="copy" id="copy" type="button">Copiar código</button>
+    <p class="lede" style="margin-top:16px;font-size:15px">La etiqueta og:image necesita la dirección completa del sitio, así que se agrega cuando tengas dominio. El ícono de la app de macOS se cambia aparte, en el código de FolderPilot.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:26px"><div class="wrap">FolderPilot · Manual de identidad, versión 1 · diciembre de 2026</div></footer>
+
+<template id="lockL"><svg xmlns="http://www.w3.org/2000/svg" class="lock" role="img" aria-label="FolderPilot" viewBox="0 0 469 96"><g transform="scale(2.0) translate(-6 -8)"><path d="M12 20a4 4 0 0 1 4-4h9l4 4h19a4 4 0 0 1 4 4v3H12z" fill="#4f46e5" fill-opacity="0.55"/><path d="M9 29h46l-4 18a4 4 0 0 1-4 3H16a4 4 0 0 1-4-3z" fill="#4f46e5"/><path d="M23 38l6 6 11-11" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M127.625 71.264V24.701499999999996H159.28125V33.701499999999996H138.65625V45.513999999999996H157.25V54.326499999999996H138.65625V71.264Z M181.28125 71.92025Q175.8125 71.92025 171.875 69.654625Q167.9375 67.389 165.828125 63.342124999999996Q163.71875 59.295249999999996 163.71875 53.920249999999996Q163.71875 48.513999999999996 165.828125 44.467124999999996Q167.9375 40.420249999999996 171.875 38.154624999999996Q175.8125 35.888999999999996 181.28125 35.888999999999996Q186.75 35.888999999999996 190.6875 38.154624999999996Q194.625 40.420249999999996 196.71875 44.467124999999996Q198.8125 48.513999999999996 198.8125 53.920249999999996Q198.8125 59.295249999999996 196.71875 63.342124999999996Q194.625 67.389 190.6875 69.654625Q186.75 71.92025 181.28125 71.92025ZM181.28125 63.576499999999996Q183.375 63.576499999999996 184.8125 62.357749999999996Q186.25 61.138999999999996 186.984375 58.951499999999996Q187.71875 56.763999999999996 187.71875 53.857749999999996Q187.71875 50.951499999999996 186.984375 48.779624999999996Q186.25 46.607749999999996 184.8125 45.420249999999996Q183.375 44.232749999999996 181.28125 44.232749999999996Q179.1875 44.232749999999996 177.75 45.420249999999996Q176.3125 46.607749999999996 175.578125 48.779624999999996Q174.84375 50.951499999999996 174.84375 53.857749999999996Q174.84375 56.763999999999996 175.578125 58.951499999999996Q176.3125 61.138999999999996 177.75 62.357749999999996Q179.1875 63.576499999999996 181.28125 63.576499999999996Z M215.59375 24.701499999999996V71.264H204.6875V24.701499999999996Z M235.46875 71.764Q231.59375 71.764 228.40625 69.748375Q225.21875 67.73275 223.34375 63.748374999999996Q221.46875 59.763999999999996 221.46875 53.826499999999996Q221.46875 47.701499999999996 223.421875 43.717124999999996Q225.375 39.732749999999996 228.546875 37.810874999999996Q231.71875 35.888999999999996 235.375 35.888999999999996Q238.15625 35.888999999999996 240.125 36.842124999999996Q242.09375 37.795249999999996 243.359375 39.263999999999996Q244.625 40.732749999999996 245.28125 42.326499999999996H245.53125V24.701499999999996H256.40625V71.264H245.65625V65.60775H245.28125Q244.59375 67.17025 243.296875 68.5765Q242.0 69.98275 240.078125 70.873375Q238.15625 71.764 235.46875 71.764ZM239.1875 63.263999999999996Q241.25 63.263999999999996 242.734375 62.092124999999996Q244.21875 60.920249999999996 245.0 58.795249999999996Q245.78125 56.670249999999996 245.78125 53.826499999999996Q245.78125 50.920249999999996 245.0 48.810874999999996Q244.21875 46.701499999999996 242.734375 45.560874999999996Q241.25 44.420249999999996 239.1875 44.420249999999996Q237.09375 44.420249999999996 235.640625 45.592124999999996Q234.1875 46.763999999999996 233.4375 48.873374999999996Q232.6875 50.982749999999996 232.6875 53.826499999999996Q232.6875 56.638999999999996 233.4375 58.779624999999996Q234.1875 60.920249999999996 235.640625 62.092124999999996Q237.09375 63.263999999999996 239.1875 63.263999999999996Z M279.90625 71.92025Q274.4375 71.92025 270.46875 69.748375Q266.5 67.5765 264.390625 63.545249999999996Q262.28125 59.513999999999996 262.28125 53.920249999999996Q262.28125 48.545249999999996 264.390625 44.482749999999996Q266.5 40.420249999999996 270.375 38.154624999999996Q274.25 35.888999999999996 279.5 35.888999999999996Q283.1875 35.888999999999996 286.265625 37.045249999999996Q289.34375 38.201499999999996 291.609375 40.467124999999996Q293.875 42.732749999999996 295.109375 46.045249999999996Q296.34375 49.357749999999996 296.34375 53.701499999999996V56.451499999999996H266.15625V50.107749999999996H291.15625L286.0625 51.607749999999996Q286.0625 49.170249999999996 285.328125 47.420249999999996Q284.59375 45.670249999999996 283.15625 44.732749999999996Q281.71875 43.795249999999996 279.59375 43.795249999999996Q277.46875 43.795249999999996 276.0 44.748374999999996Q274.53125 45.701499999999996 273.765625 47.404624999999996Q273.0 49.107749999999996 273.0 51.388999999999996V55.951499999999996Q273.0 58.638999999999996 273.890625 60.435874999999996Q274.78125 62.232749999999996 276.375 63.123374999999996Q277.96875 64.014 280.09375 64.014Q281.5625 64.014 282.765625 63.607749999999996Q283.96875 63.201499999999996 284.828125 62.388999999999996Q285.6875 61.576499999999996 286.125 60.420249999999996L295.84375 62.013999999999996Q294.96875 65.014 292.828125 67.248375Q290.6875 69.48275 287.421875 70.7015Q284.15625 71.92025 279.90625 71.92025Z M302.0625 71.264V36.326499999999996H312.65625V42.701499999999996H313.03125Q313.96875 39.232749999999996 316.140625 37.560874999999996Q318.3125 35.888999999999996 321.1875 35.888999999999996Q321.9375 35.888999999999996 322.765625 35.982749999999996Q323.59375 36.076499999999996 324.28125 36.263999999999996V45.763999999999996Q323.5 45.482749999999996 322.234375 45.342124999999996Q320.96875 45.201499999999996 319.96875 45.201499999999996Q317.96875 45.201499999999996 316.375 46.092124999999996Q314.78125 46.982749999999996 313.875 48.545249999999996Q312.96875 50.107749999999996 312.96875 52.201499999999996V71.264Z M328.96875 71.264V24.701499999999996H348.03125Q353.28125 24.701499999999996 357.09375 26.732749999999996Q360.90625 28.763999999999996 362.953125 32.388999999999996Q365.0 36.013999999999996 365.0 40.795249999999996Q365.0 45.607749999999996 362.90625 49.170249999999996Q360.8125 52.732749999999996 356.9375 54.732749999999996Q353.0625 56.732749999999996 347.71875 56.732749999999996H335.90625V48.013999999999996H345.71875Q348.3125 48.013999999999996 350.0625 47.107749999999996Q351.8125 46.201499999999996 352.6875 44.576499999999996Q353.5625 42.951499999999996 353.5625 40.795249999999996Q353.5625 38.607749999999996 352.6875 36.998374999999996Q351.8125 35.388999999999996 350.046875 34.513999999999996Q348.28125 33.638999999999996 345.6875 33.638999999999996H340.0V71.264Z M370.65625 71.264V36.326499999999996H381.5625V71.264ZM376.09375 32.232749999999996Q373.78125 32.232749999999996 372.125 30.685874999999996Q370.46875 29.138999999999996 370.46875 26.982749999999996Q370.46875 24.795249999999996 372.125 23.263999999999996Q373.78125 21.732749999999996 376.09375 21.732749999999996Q378.4375 21.732749999999996 380.09375 23.248374999999996Q381.75 24.763999999999996 381.75 26.982749999999996Q381.75 29.170249999999996 380.09375 30.701499999999996Q378.4375 32.232749999999996 376.09375 32.232749999999996Z M399.6875 24.701499999999996V71.264H388.78125V24.701499999999996Z M423.125 71.92025Q417.65625 71.92025 413.71875 69.654625Q409.78125 67.389 407.671875 63.342124999999996Q405.5625 59.295249999999996 405.5625 53.920249999999996Q405.5625 48.513999999999996 407.671875 44.467124999999996Q409.78125 40.420249999999996 413.71875 38.154624999999996Q417.65625 35.888999999999996 423.125 35.888999999999996Q428.59375 35.888999999999996 432.53125 38.154624999999996Q436.46875 40.420249999999996 438.5625 44.467124999999996Q440.65625 48.513999999999996 440.65625 53.920249999999996Q440.65625 59.295249999999996 438.5625 63.342124999999996Q436.46875 67.389 432.53125 69.654625Q428.59375 71.92025 423.125 71.92025ZM423.125 63.576499999999996Q425.21875 63.576499999999996 426.65625 62.357749999999996Q428.09375 61.138999999999996 428.828125 58.951499999999996Q429.5625 56.763999999999996 429.5625 53.857749999999996Q429.5625 50.951499999999996 428.828125 48.779624999999996Q428.09375 46.607749999999996 426.65625 45.420249999999996Q425.21875 44.232749999999996 423.125 44.232749999999996Q421.03125 44.232749999999996 419.59375 45.420249999999996Q418.15625 46.607749999999996 417.421875 48.779624999999996Q416.6875 50.951499999999996 416.6875 53.857749999999996Q416.6875 56.763999999999996 417.421875 58.951499999999996Q418.15625 61.138999999999996 419.59375 62.357749999999996Q421.03125 63.576499999999996 423.125 63.576499999999996Z M465.375 36.326499999999996V44.420249999999996H443.5625V36.326499999999996ZM448.1875 28.013999999999996H459.09375V60.576499999999996Q459.09375 61.951499999999996 459.75 62.623374999999996Q460.40625 63.295249999999996 461.875 63.295249999999996Q462.4375 63.295249999999996 463.453125 63.170249999999996Q464.46875 63.045249999999996 464.90625 62.920249999999996L466.3125 70.85775Q464.46875 71.389 462.75 71.5765Q461.03125 71.764 459.5 71.764Q453.9375 71.764 451.0625 69.154625Q448.1875 66.54525 448.1875 61.545249999999996Z" fill="#1d1d1f"/></svg></template>
+<template id="lockD"><svg xmlns="http://www.w3.org/2000/svg" class="lock" role="img" aria-label="FolderPilot" viewBox="0 0 469 96"><g transform="scale(2.0) translate(-6 -8)"><path d="M12 20a4 4 0 0 1 4-4h9l4 4h19a4 4 0 0 1 4 4v3H12z" fill="#ffffff" fill-opacity="0.55"/><path d="M9 29h46l-4 18a4 4 0 0 1-4 3H16a4 4 0 0 1-4-3z" fill="#ffffff"/><path d="M23 38l6 6 11-11" stroke="#1d1d1f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M127.625 71.264V24.701499999999996H159.28125V33.701499999999996H138.65625V45.513999999999996H157.25V54.326499999999996H138.65625V71.264Z M181.28125 71.92025Q175.8125 71.92025 171.875 69.654625Q167.9375 67.389 165.828125 63.342124999999996Q163.71875 59.295249999999996 163.71875 53.920249999999996Q163.71875 48.513999999999996 165.828125 44.467124999999996Q167.9375 40.420249999999996 171.875 38.154624999999996Q175.8125 35.888999999999996 181.28125 35.888999999999996Q186.75 35.888999999999996 190.6875 38.154624999999996Q194.625 40.420249999999996 196.71875 44.467124999999996Q198.8125 48.513999999999996 198.8125 53.920249999999996Q198.8125 59.295249999999996 196.71875 63.342124999999996Q194.625 67.389 190.6875 69.654625Q186.75 71.92025 181.28125 71.92025ZM181.28125 63.576499999999996Q183.375 63.576499999999996 184.8125 62.357749999999996Q186.25 61.138999999999996 186.984375 58.951499999999996Q187.71875 56.763999999999996 187.71875 53.857749999999996Q187.71875 50.951499999999996 186.984375 48.779624999999996Q186.25 46.607749999999996 184.8125 45.420249999999996Q183.375 44.232749999999996 181.28125 44.232749999999996Q179.1875 44.232749999999996 177.75 45.420249999999996Q176.3125 46.607749999999996 175.578125 48.779624999999996Q174.84375 50.951499999999996 174.84375 53.857749999999996Q174.84375 56.763999999999996 175.578125 58.951499999999996Q176.3125 61.138999999999996 177.75 62.357749999999996Q179.1875 63.576499999999996 181.28125 63.576499999999996Z M215.59375 24.701499999999996V71.264H204.6875V24.701499999999996Z M235.46875 71.764Q231.59375 71.764 228.40625 69.748375Q225.21875 67.73275 223.34375 63.748374999999996Q221.46875 59.763999999999996 221.46875 53.826499999999996Q221.46875 47.701499999999996 223.421875 43.717124999999996Q225.375 39.732749999999996 228.546875 37.810874999999996Q231.71875 35.888999999999996 235.375 35.888999999999996Q238.15625 35.888999999999996 240.125 36.842124999999996Q242.09375 37.795249999999996 243.359375 39.263999999999996Q244.625 40.732749999999996 245.28125 42.326499999999996H245.53125V24.701499999999996H256.40625V71.264H245.65625V65.60775H245.28125Q244.59375 67.17025 243.296875 68.5765Q242.0 69.98275 240.078125 70.873375Q238.15625 71.764 235.46875 71.764ZM239.1875 63.263999999999996Q241.25 63.263999999999996 242.734375 62.092124999999996Q244.21875 60.920249999999996 245.0 58.795249999999996Q245.78125 56.670249999999996 245.78125 53.826499999999996Q245.78125 50.920249999999996 245.0 48.810874999999996Q244.21875 46.701499999999996 242.734375 45.560874999999996Q241.25 44.420249999999996 239.1875 44.420249999999996Q237.09375 44.420249999999996 235.640625 45.592124999999996Q234.1875 46.763999999999996 233.4375 48.873374999999996Q232.6875 50.982749999999996 232.6875 53.826499999999996Q232.6875 56.638999999999996 233.4375 58.779624999999996Q234.1875 60.920249999999996 235.640625 62.092124999999996Q237.09375 63.263999999999996 239.1875 63.263999999999996Z M279.90625 71.92025Q274.4375 71.92025 270.46875 69.748375Q266.5 67.5765 264.390625 63.545249999999996Q262.28125 59.513999999999996 262.28125 53.920249999999996Q262.28125 48.545249999999996 264.390625 44.482749999999996Q266.5 40.420249999999996 270.375 38.154624999999996Q274.25 35.888999999999996 279.5 35.888999999999996Q283.1875 35.888999999999996 286.265625 37.045249999999996Q289.34375 38.201499999999996 291.609375 40.467124999999996Q293.875 42.732749999999996 295.109375 46.045249999999996Q296.34375 49.357749999999996 296.34375 53.701499999999996V56.451499999999996H266.15625V50.107749999999996H291.15625L286.0625 51.607749999999996Q286.0625 49.170249999999996 285.328125 47.420249999999996Q284.59375 45.670249999999996 283.15625 44.732749999999996Q281.71875 43.795249999999996 279.59375 43.795249999999996Q277.46875 43.795249999999996 276.0 44.748374999999996Q274.53125 45.701499999999996 273.765625 47.404624999999996Q273.0 49.107749999999996 273.0 51.388999999999996V55.951499999999996Q273.0 58.638999999999996 273.890625 60.435874999999996Q274.78125 62.232749999999996 276.375 63.123374999999996Q277.96875 64.014 280.09375 64.014Q281.5625 64.014 282.765625 63.607749999999996Q283.96875 63.201499999999996 284.828125 62.388999999999996Q285.6875 61.576499999999996 286.125 60.420249999999996L295.84375 62.013999999999996Q294.96875 65.014 292.828125 67.248375Q290.6875 69.48275 287.421875 70.7015Q284.15625 71.92025 279.90625 71.92025Z M302.0625 71.264V36.326499999999996H312.65625V42.701499999999996H313.03125Q313.96875 39.232749999999996 316.140625 37.560874999999996Q318.3125 35.888999999999996 321.1875 35.888999999999996Q321.9375 35.888999999999996 322.765625 35.982749999999996Q323.59375 36.076499999999996 324.28125 36.263999999999996V45.763999999999996Q323.5 45.482749999999996 322.234375 45.342124999999996Q320.96875 45.201499999999996 319.96875 45.201499999999996Q317.96875 45.201499999999996 316.375 46.092124999999996Q314.78125 46.982749999999996 313.875 48.545249999999996Q312.96875 50.107749999999996 312.96875 52.201499999999996V71.264Z M328.96875 71.264V24.701499999999996H348.03125Q353.28125 24.701499999999996 357.09375 26.732749999999996Q360.90625 28.763999999999996 362.953125 32.388999999999996Q365.0 36.013999999999996 365.0 40.795249999999996Q365.0 45.607749999999996 362.90625 49.170249999999996Q360.8125 52.732749999999996 356.9375 54.732749999999996Q353.0625 56.732749999999996 347.71875 56.732749999999996H335.90625V48.013999999999996H345.71875Q348.3125 48.013999999999996 350.0625 47.107749999999996Q351.8125 46.201499999999996 352.6875 44.576499999999996Q353.5625 42.951499999999996 353.5625 40.795249999999996Q353.5625 38.607749999999996 352.6875 36.998374999999996Q351.8125 35.388999999999996 350.046875 34.513999999999996Q348.28125 33.638999999999996 345.6875 33.638999999999996H340.0V71.264Z M370.65625 71.264V36.326499999999996H381.5625V71.264ZM376.09375 32.232749999999996Q373.78125 32.232749999999996 372.125 30.685874999999996Q370.46875 29.138999999999996 370.46875 26.982749999999996Q370.46875 24.795249999999996 372.125 23.263999999999996Q373.78125 21.732749999999996 376.09375 21.732749999999996Q378.4375 21.732749999999996 380.09375 23.248374999999996Q381.75 24.763999999999996 381.75 26.982749999999996Q381.75 29.170249999999996 380.09375 30.701499999999996Q378.4375 32.232749999999996 376.09375 32.232749999999996Z M399.6875 24.701499999999996V71.264H388.78125V24.701499999999996Z M423.125 71.92025Q417.65625 71.92025 413.71875 69.654625Q409.78125 67.389 407.671875 63.342124999999996Q405.5625 59.295249999999996 405.5625 53.920249999999996Q405.5625 48.513999999999996 407.671875 44.467124999999996Q409.78125 40.420249999999996 413.71875 38.154624999999996Q417.65625 35.888999999999996 423.125 35.888999999999996Q428.59375 35.888999999999996 432.53125 38.154624999999996Q436.46875 40.420249999999996 438.5625 44.467124999999996Q440.65625 48.513999999999996 440.65625 53.920249999999996Q440.65625 59.295249999999996 438.5625 63.342124999999996Q436.46875 67.389 432.53125 69.654625Q428.59375 71.92025 423.125 71.92025ZM423.125 63.576499999999996Q425.21875 63.576499999999996 426.65625 62.357749999999996Q428.09375 61.138999999999996 428.828125 58.951499999999996Q429.5625 56.763999999999996 429.5625 53.857749999999996Q429.5625 50.951499999999996 428.828125 48.779624999999996Q428.09375 46.607749999999996 426.65625 45.420249999999996Q425.21875 44.232749999999996 423.125 44.232749999999996Q421.03125 44.232749999999996 419.59375 45.420249999999996Q418.15625 46.607749999999996 417.421875 48.779624999999996Q416.6875 50.951499999999996 416.6875 53.857749999999996Q416.6875 56.763999999999996 417.421875 58.951499999999996Q418.15625 61.138999999999996 419.59375 62.357749999999996Q421.03125 63.576499999999996 423.125 63.576499999999996Z M465.375 36.326499999999996V44.420249999999996H443.5625V36.326499999999996ZM448.1875 28.013999999999996H459.09375V60.576499999999996Q459.09375 61.951499999999996 459.75 62.623374999999996Q460.40625 63.295249999999996 461.875 63.295249999999996Q462.4375 63.295249999999996 463.453125 63.170249999999996Q464.46875 63.045249999999996 464.90625 62.920249999999996L466.3125 70.85775Q464.46875 71.389 462.75 71.5765Q461.03125 71.764 459.5 71.764Q453.9375 71.764 451.0625 69.154625Q448.1875 66.54525 448.1875 61.545249999999996Z" fill="#ffffff"/></svg></template>
+<script>
+{
+  const I = '#4f46e5'
+  const g = (f, c) => `<path d="M12 20a4 4 0 0 1 4-4h9l4 4h19a4 4 0 0 1 4 4v3H12z" fill="${f}" fill-opacity=".55"/><path d="M9 29h46l-4 18a4 4 0 0 1-4 3H16a4 4 0 0 1-4-3z" fill="${f}"/><path d="M23 38l6 6 11-11" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+  const tile = (s, bg, f, c, extra = '') => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" ${extra} aria-hidden="true"><rect width="64" height="64" rx="14" fill="${bg}"/>${g(f, c)}</svg>`
+  const mark = (s, f, c, extra = '') => `<svg width="${s}" height="${Math.round(s * 48 / 52)}" viewBox="6 8 52 48" ${extra} aria-hidden="true">${g(f, c)}</svg>`
+  const HOLE = 'M27.59 45.41 L27.73 45.55 L27.89 45.66 L28.06 45.76 L28.23 45.85 L28.42 45.91 L28.61 45.96 L28.80 45.99 L29.00 46.00 L29.20 45.99 L29.39 45.96 L29.58 45.91 L29.77 45.85 L29.94 45.76 L30.11 45.66 L30.27 45.55 L30.41 45.41 L41.41 34.41 L41.55 34.27 L41.66 34.11 L41.76 33.94 L41.85 33.77 L41.91 33.58 L41.96 33.39 L41.99 33.20 L42.00 33.00 L41.99 32.80 L41.96 32.61 L41.91 32.42 L41.85 32.23 L41.76 32.06 L41.66 31.89 L41.55 31.73 L41.41 31.59 L41.27 31.45 L41.11 31.34 L40.94 31.24 L40.77 31.15 L40.58 31.09 L40.39 31.04 L40.20 31.01 L40.00 31.00 L39.80 31.01 L39.61 31.04 L39.42 31.09 L39.23 31.15 L39.06 31.24 L38.89 31.34 L38.73 31.45 L38.59 31.59 L29.00 41.17 L24.41 36.59 L24.27 36.45 L24.11 36.34 L23.94 36.24 L23.77 36.15 L23.58 36.09 L23.39 36.04 L23.20 36.01 L23.00 36.00 L22.80 36.01 L22.61 36.04 L22.42 36.09 L22.23 36.15 L22.06 36.24 L21.89 36.34 L21.73 36.45 L21.59 36.59 L21.45 36.73 L21.34 36.89 L21.24 37.06 L21.15 37.23 L21.09 37.42 L21.04 37.61 L21.01 37.80 L21.00 38.00 L21.01 38.20 L21.04 38.39 L21.09 38.58 L21.15 38.77 L21.24 38.94 L21.34 39.11 L21.45 39.27 L21.59 39.41 L27.59 45.41Z'
+  const monoMark = (sz, f) => `<svg width="${sz}" height="${Math.round(sz * 48 / 52)}" viewBox="6 8 52 48" aria-hidden="true"><path d="M12 20a4 4 0 0 1 4-4h9l4 4h19a4 4 0 0 1 4 4v3H12z" fill="${f}"/><path d="M9 29h46l-4 18a4 4 0 0 1-4 3H16a4 4 0 0 1-4-3z ${HOLE}" fill="${f}" fill-rule="evenodd"/></svg>`
+  const lockL = document.getElementById('lockL').innerHTML
+  const lockD = document.getElementById('lockD').innerHTML
+
+  document.querySelector('[data-v=logo]').outerHTML = tile(200, I, '#fff', I, 'class="big"')
+  document.getElementById('clearGlyph').innerHTML = g('#fff', I)
+
+  const versions = [
+    ['on-g', tile(110, I, '#fff', I), 'Logo', 'folderpilot-logo', 'Ícono principal. Úsalo en fondos claros, en el ícono de la app, el favicon y perfiles de redes.'],
+    ['on-i', tile(110, '#fff', I, '#fff'), 'Logo claro', 'folderpilot-logo-light', 'Para fondos índigo, oscuros o con foto. Es el que va en el menú del sitio.'],
+    ['on-d', tile(110, '#26254a', '#a5a1ff', '#26254a'), 'Logo oscuro', 'folderpilot-logo-dark', 'Para interfaces en modo oscuro donde el índigo brillante cansa la vista.'],
+    ['on-w', mark(120, I, '#fff'), 'Marca índigo', 'folderpilot-mark', 'Solo la carpeta, fondo transparente, sobre blanco o gris claro. Para piezas pequeñas sin cuadrado.'],
+    ['on-d', mark(120, '#fff', '#1d1d1f'), 'Marca blanca', 'folderpilot-mark-white', 'Solo la carpeta en blanco, con la solapa translúcida y la palomita negra, fondo transparente. Para fondos oscuros o índigo.'],
+    ['on-w', lockL, 'Logo con nombre, claro', 'folderpilot-lockup-light', 'Encabezados, documentos y presentaciones sobre fondo claro.'],
+    ['on-d', lockD, 'Logo con nombre, oscuro', 'folderpilot-lockup-dark', 'La marca blanca con palomita negra y el nombre en blanco, para fondos oscuros o índigo.'],
+  ]
+  document.getElementById('versions').innerHTML = versions.map(([bg, svg, name, file, use]) =>
+    `<article class="card"><div class="pv ${bg}">${svg}</div><div class="tx"><h3>${name}</h3><p>${use}</p><p><code>${file}</code></p></div></article>`).join('')
+
+  document.getElementById('sizes').innerHTML = [[16, '16 px, mínimo'], [24, '24 px'], [32, '32 px'], [64, '64 px']].map(([s, l]) =>
+    `<figure><div>${tile(s, I, '#fff', I)}</div>${l}</figure>`).join('') +
+    `<figure><div><span style="display:inline-block;width:120px">${lockL}</span></div>120 px, mínimo con nombre</figure>`
+
+  const sw = [
+    ['#4F46E5', 'Índigo', 'Logo, botones principales, barras de color'],
+    ['#4338CA', 'Índigo intenso', 'Botón al pasar el cursor'],
+    ['#7C78F0', 'Índigo noche', 'Acento en modo oscuro'],
+    ['#A5A1FF', 'Lavanda', 'Carpeta del logo oscuro'],
+    ['#26254A', 'Índigo profundo', 'Fondo del logo oscuro'],
+    ['#1D1D1F', 'Tinta', 'Texto principal'],
+    ['#6E6E73', 'Gris', 'Texto secundario'],
+    ['#F5F5F7', 'Niebla', 'Fondos claros'],
+    ['#161618', 'Noche', 'Fondos oscuros'],
+  ]
+  document.getElementById('swatches').innerHTML = sw.map(([hex, name, use]) =>
+    `<div><i style="background:${hex}"></i><p><b>${name}</b>${hex} · ${use}</p></div>`).join('')
+
+  const bad = [
+    [tile(100, I, '#fff', I, 'style="transform:scaleX(1.5)"'), 'No lo estires ni lo aplastes', 'Cambia el tamaño siempre en proporción.'],
+    [tile(100, I, '#fff', I, 'style="transform:rotate(-14deg)"'), 'No lo gires', 'El logo va siempre derecho.'],
+    [tile(100, '#16a34a', '#fff', '#16a34a'), 'No cambies sus colores', 'Usa solo las versiones de este manual.'],
+    [tile(100, '#5b54e8', '#7d77ef', '#5b54e8'), 'No lo pongas con poco contraste', 'Sobre índigo usa el logo claro o la marca blanca.'],
+    [tile(100, I, '#fff', I, 'style="filter:drop-shadow(6px 8px 6px rgba(0,0,0,.45)) saturate(1.6)"'), 'No le agregues efectos', 'Nada de sombras, brillos, contornos ni degradados.'],
+    [mark(110, I, '#fff') + '<span style="font:italic 30px Georgia,serif;color:#1d1d1f;margin-left:8px">Folder Pilot</span>', 'No cambies la letra ni el nombre', 'El nombre va en Inter ExtraBold y en una sola palabra.'],
+  ]
+  document.getElementById('bad').innerHTML = bad.map(([svg, t, d]) =>
+    `<article class="card bad"><div class="pv on-g" style="display:flex;align-items:center;justify-content:center">${svg}</div><div class="tx"><h3>${t}</h3><p>${d}</p></div></article>`).join('')
+
+  for (const c of document.querySelectorAll('.stack td')) c.dataset.l = c.closest('table').rows[0].cells[c.cellIndex]?.textContent || ''
+
+  document.getElementById('copy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(document.getElementById('snippet').innerText); e.target.textContent = 'Copiado' }
+    catch { e.target.textContent = 'No se pudo copiar' }
+  })
+}
+</script>
+</body>
+</html>

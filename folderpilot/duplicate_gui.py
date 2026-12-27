@@ -61,7 +61,7 @@ class DuplicateDialog(QDialog):
         self.resize(1050, 600)
         layout = QVBoxLayout(self)
         title = QLabel('Find exact duplicates')
-        title.setStyleSheet('font-size: 22px; font-weight: 600;')
+        title.setStyleSheet('font-size: 22px; font-weight: 800;')
         layout.addWidget(title)
         path = QLabel(str(root))
         path.setTextFormat(Qt.TextFormat.PlainText)

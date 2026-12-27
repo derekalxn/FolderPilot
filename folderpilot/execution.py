@@ -9,6 +9,7 @@ import uuid
 from contextlib import contextmanager, ExitStack
 from pathlib import Path
 from .core import signature, key
+from .dates import read_added, write_added
 from .duplicates import _parent
 from .history import check_database_location
 
@@ -152,13 +153,13 @@ def _original_path(row):
     return Path(raw)
 
 
-def _optional_identity(row, column):
+def _optional_json(row, column):
     value = row[column]
     return json.loads(value) if value is not None else None
 
 
 def _check_original_parent(fd, row):
-    identity = _optional_identity(row, 'source_parent')
+    identity = _optional_json(row, 'source_parent')
     if identity is not None and _identity(fd) != tuple(identity):
         raise ValueError('The recorded original folder changed.')
 
@@ -175,7 +176,7 @@ def apply(plan, history, *, batch=None):
 
     with _locked_root(plan.root) as root:
         for m in plan.moves:
-            if m.status != 'ready':
+            if m.status != 'ready' or m.held:
                 continue
             row = history.record(batch, plan, m)
             renamed = False
@@ -185,10 +186,12 @@ def apply(plan, history, *, batch=None):
                 _check_source(root, m.source, m.fingerprint)
                 with _planned_destination(root, m, created, on_create) as dest:
                     _check_destination(dest, m.name)
-                    history.prepare(row, _identity(root), _identity(dest))
+                    added = read_added(root, m.source)
+                    history.prepare(row, _identity(root), _identity(dest), added=added)
                     _check_source(root, m.source, m.fingerprint)
                     _rename_exclusive(root, m.source, dest, m.name)
                     renamed = True
+                    write_added(dest, m.name, added)
                     moved = _check_source(dest, m.name, m.fingerprint)
                     _sync_rename(root, dest)
             except (OSError, ValueError) as exc:
@@ -214,7 +217,7 @@ def _entry_state(fd, name, fingerprint, ctime_ns=None):
 
 def _reconcile(root, row):
     state = row['state']
-    destination_parent = _optional_identity(row, 'destination_parent')
+    destination_parent = _optional_json(row, 'destination_parent')
     original = _original_path(row)
     fingerprint = json.loads(row['fingerprint'])
     if row['source_parent'] is None or destination_parent is None:
@@ -236,11 +239,14 @@ def _reconcile(root, row):
                 return 'moved', 'Copy still in the review folder. Trash was not retried.', destination_ctime
             return 'trash_uncertain', 'Inspect the review folder and system Trash. FolderPilot cannot confirm where the copy went.', None
         if paths == ('matches', 'absent'):
+            write_added(source, original.name, _optional_json(row, 'added_time'))
             _sync_rename(dest, source)
             if state == 'pending':
                 return 'failed', 'Interrupted before the move completed. The original is still in place.', None
             return 'undone', 'Recovered an Undo that had already restored the original.', None
         if paths == ('absent', 'matches'):
+            write_added(dest, row['name'], _optional_json(row, 'added_time'))
+            _, destination_ctime = _entry_state(dest, row['name'], fingerprint)
             _sync_rename(source, dest)
             if state == 'pending':
                 return 'moved', 'Recovered a move that had already completed.', destination_ctime
@@ -320,7 +326,7 @@ def _undo_move(history, root, row):
     history.transition(row['id'], row['state'], 'undo_pending')
     renamed = False
     try:
-        destination = _optional_identity(row, 'destination_parent')
+        destination = _optional_json(row, 'destination_parent')
         with _open_destination(root, row['category'], destination) as dest:
             fingerprint = json.loads(row['fingerprint'])
             _check_source(dest, row['name'], fingerprint)
@@ -331,12 +337,16 @@ def _undo_move(history, root, row):
                 if row['source_parent'] is None or destination is None:
                     history.prepare(row['id'], _identity(original_parent), _identity(dest), state='undo_pending')
                 _check_source(dest, row['name'], fingerprint)
+                added = _optional_json(row, 'added_time') or read_added(dest, row['name'])
                 _rename_exclusive(dest, row['name'], original_parent, relative.name)
                 renamed = True
+                write_added(original_parent, relative.name, added)
                 _sync_rename(dest, original_parent)
     except (OSError, ValueError) as exc:
         if renamed:
             raise
-        history.transition(row['id'], 'undo_pending', 'undo_failed', str(exc))
+        detail = ('The file is no longer where this batch put it. If a newer batch moved it, undo that batch first.'
+                  if isinstance(exc, FileNotFoundError) else str(exc))
+        history.transition(row['id'], 'undo_pending', 'undo_failed', detail)
     else:
         history.transition(row['id'], 'undo_pending', 'undone')

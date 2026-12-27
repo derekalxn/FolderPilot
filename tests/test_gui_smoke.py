@@ -9,13 +9,15 @@ from unittest.mock import patch
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 try:
     from PySide6.QtCore import QTimer
-    from PySide6.QtWidgets import QApplication, QDialog, QInputDialog, QMessageBox
+    from PySide6.QtWidgets import QApplication, QDialog, QLabel, QInputDialog, QMessageBox
     from folderpilot.duplicate_gui import DuplicateDialog
     from folderpilot.gui import Window
 except ModuleNotFoundError as exc:
     if exc.name != 'PySide6':
         raise
     QApplication = None
+
+FAKE_KEY = 'AIzaFAKE0000000000000000000000000000000'
 
 
 @unittest.skipIf(QApplication is None, 'PySide6 not installed')
@@ -52,6 +54,7 @@ class GuiSmokeTests(unittest.TestCase):
 
         self.assertFalse(self.window.vision_enabled.isChecked())
         self.window.ai_settings.setChecked(True)
+        self.window.ai_engine.setCurrentIndex(self.window.ai_engine.findData('ollama'))
         self.window.model_name.setText('local-test')
         self.window.vision_enabled.setChecked(True)
         fallback = smart_preview(self.root)
@@ -76,69 +79,65 @@ class GuiSmokeTests(unittest.TestCase):
         self.assertIs(self.window.results.currentWidget(), self.window.table)
         self.assertEqual(self.window.engine_label.text(), 'AI off · local heuristics')
 
-    def show_gemini(self):
-        """Rebuild the window as a later release with Gemini turned on."""
-        flag = patch('folderpilot.gui.GEMINI_AVAILABLE', True)
-        flag.start()
-        self.addCleanup(flag.stop)
-        selected, path = self.window.selected_root, self.window.history.path
-        self.window.close()
-        self.window = Window(path)
-        self.addCleanup(self.window.close)
-        self.window.selected_root = selected
-
-    def test_gemini_is_hidden_and_inactive_even_if_it_was_enabled(self):
-        from folderpilot.gemini import GeminiSettings
-        store = self.window.gemini_store
-        store.save(GeminiSettings(True, 'gemini-test', 'names', store.consent_now()))
-        path = self.window.history.path
-        root = self.window.selected_root
-        self.window.close()
-        self.window = Window(path)
-        self.addCleanup(self.window.close)
-        self.window.selected_root = root
-        self.window.show()
-        self.window.settings_button.setChecked(True)
-        self.app.processEvents()
-        self.assertFalse(self.window.gemini_button.isVisible())
-        self.assertFalse(self.window.gemini_panel.isVisible())
-        self.assertEqual(self.window.ai_engine.findData('gemini'), -1)
-        self.assertFalse(self.window.ai_settings.isChecked())
-        with patch('folderpilot.gui.Gemini') as adapter:
-            self.window.organize_smart()
-            with self.assertRaises(ValueError):
-                self.window.gemini_model()
-        adapter.assert_not_called()
-        self.assertIsNotNone(self.window.plan)
-
-    def test_gemini_requires_setup_before_any_request(self):
-        self.show_gemini()
-        self.window.ai_settings.setChecked(True)
-        self.window.ai_engine.setCurrentIndex(self.window.ai_engine.findData('gemini'))
-        self.assertIn('Gemini', self.window.engine_label.text())
-        with patch('folderpilot.gui.Gemini') as adapter, patch.object(self.window, 'error') as error:
-            self.window.organize_smart()
-        adapter.assert_not_called()
-        self.assertIn('Set up Gemini', str(error.call_args[0][0]))
-        self.assertIsNone(self.window.plan)
-
-    def test_gemini_uses_keychain_key_and_saved_scope(self):
-        self.show_gemini()
+    def enable_gemini(self, **options):
         from folderpilot.gemini import GeminiSettings
         from folderpilot.keystore import MemoryKeyStore
-        from folderpilot.smart import smart_preview
-        key = 'AIzaFAKE0000000000000000000000000000000'
-        self.window.keystore = MemoryKeyStore(key)
+        self.window.keystore = MemoryKeyStore(FAKE_KEY)
         store = self.window.gemini_store
-        store.save(GeminiSettings(True, 'gemini-test', 'names', store.consent_now()))
-        self.window.ai_settings.setChecked(True)
-        self.window.ai_engine.setCurrentIndex(self.window.ai_engine.findData('gemini'))
+        store.save(GeminiSettings(True, 'gemini-test', 'names', store.consent_now(), adult_confirmed=True, **options))
+
+    def analyze_with_mock_gemini(self):
+        from folderpilot.smart import smart_preview
         fallback = smart_preview(self.root)
         with patch('folderpilot.gui.Gemini') as adapter, \
              patch('folderpilot.gui.smart_preview', return_value=fallback):
             self.window.organize_smart()
-        adapter.assert_called_once_with(key, 'gemini-test', scope='names')
+        return adapter
+
+    def test_instructions_use_gemini_by_default(self):
+        self.enable_gemini()
+        self.assertFalse(self.window.ai_settings.isChecked())
+        self.analyze_with_mock_gemini().assert_not_called()  # no instructions, nothing leaves the Mac
+        self.window.instructions.setText('Group by project')
+        self.assertIn('Google Gemini', self.window.engine_label.text())
+        self.analyze_with_mock_gemini().assert_called_once_with(FAKE_KEY, 'gemini-test', scope='names')
         self.assertIn('Google Gemini', self.window.smart_summary.text())
+        self.window.instructions.clear()
+        self.assertIn('AI off', self.window.engine_label.text())
+
+    def test_saved_local_model_still_wins_over_gemini(self):
+        self.enable_gemini()
+        self.window.memory.save_model('local-test')
+        path = self.window.history.path
+        self.window.close()
+        self.window = Window(path)
+        self.addCleanup(self.window.close)
+        self.window.instructions.setText('Group by project')
+        self.assertEqual(self.window.engine(), 'ollama')
+
+    def test_instructions_open_gemini_setup_and_cancel_sends_nothing(self):
+        from folderpilot.gemini_gui import GeminiDialog
+        self.window.instructions.setText('Group by project')
+        with patch.object(GeminiDialog, 'exec', return_value=0) as setup, \
+             patch('folderpilot.gui.Gemini') as adapter, patch.object(self.window, 'error') as error:
+            self.window.organize_smart()
+        setup.assert_called_once()
+        adapter.assert_not_called()
+        error.assert_not_called()
+        self.assertIsNone(self.window.plan)
+        self.assertIn('Nothing was analyzed or sent', self.window.smart_summary.text())
+
+    def test_always_use_gemini_is_a_saved_choice(self):
+        self.enable_gemini()
+        self.window.ai_settings.setChecked(True)
+        self.assertEqual(self.window.engine(), 'gemini')
+        self.window.save_ai_choice()
+        self.assertTrue(self.window.gemini_store.load().always)
+        path = self.window.history.path
+        self.window.close()
+        self.window = Window(path)
+        self.addCleanup(self.window.close)
+        self.assertEqual(self.window.engine(), 'gemini')
 
     def test_gemini_dialog_needs_consent_and_keeps_key_out_of_database(self):
         from folderpilot.gemini_gui import GeminiDialog
@@ -153,6 +152,8 @@ class GuiSmokeTests(unittest.TestCase):
         self.assertTrue(dialog.test.isEnabled())
         self.assertFalse(dialog.save.isEnabled())
         dialog.consent.setChecked(True)
+        self.assertFalse(dialog.save.isEnabled())  # 18 or older is a separate confirmation
+        dialog.adult.setChecked(True)
         self.assertTrue(dialog.save.isEnabled())
         self.assertTrue(dialog.scope_names.isChecked())
         dialog.save_settings()
@@ -181,6 +182,34 @@ class GuiSmokeTests(unittest.TestCase):
         dialog.test_connection()
         self.assertEqual(calls[0][1]['scope'], 'names')
         self.assertIn('No file data was sent', dialog.feedback.text())
+
+    def test_window_shows_the_logo(self):
+        logos = [label for label in self.window.findChildren(QLabel) if not label.pixmap().isNull()]
+        self.assertEqual(len(logos), 1)
+
+    def test_logo_follows_light_and_dark(self):
+        from folderpilot.theme import apply_theme
+        def square():
+            image = self.window.logo.pixmap().toImage()
+            return image.pixelColor(image.width() // 2, image.height() // 8).name()
+        try:
+            apply_theme(self.app, dark=True)
+            self.app.processEvents()
+            self.assertEqual(square(), '#26254a')
+        finally:
+            apply_theme(self.app, dark=False)
+            self.app.processEvents()
+        self.assertEqual(square(), '#4f46e5')
+
+    def test_text_uses_the_bundled_inter_weights(self):
+        from PySide6.QtGui import QRawFont
+        self.window.ensurePolished()
+        title = next(label for label in self.window.findChildren(QLabel) if label.objectName() == 'title')
+        for widget, style in ((title, 'ExtraBold'), (self.window.smart_button, 'SemiBold'),
+                              (self.window.choose, 'Medium'), (self.window.path, 'Regular')):
+            widget.ensurePolished()
+            font = QRawFont.fromFont(widget.font())
+            self.assertEqual((font.familyName(), font.styleName()), ('Inter', style))
 
     def test_theme_follows_light_and_dark(self):
         from folderpilot.theme import apply_theme, LIGHT, DARK

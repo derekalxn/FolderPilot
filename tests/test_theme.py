@@ -24,7 +24,8 @@ def contrast(first, second):
 class ThemeContrastTests(unittest.TestCase):
     def test_text_and_focus_have_enough_contrast(self):
         for name, t in (('light', LIGHT), ('dark', DARK)):
-            pairs = [(t.accent_text, t.accent, 4.5), (t.accent_text, t.accent_hover, 4.5)]
+            pairs = [(t.primary_text, t.primary, 4.5), (t.primary_text, t.primary_hover, 4.5),
+                     ('#FFFFFF', t.accent, 3)]  # check mark
             for background in (t.window, t.surface, t.surface_alt):
                 pairs += [(t.text, background, 4.5), (t.muted, background, 4.5), (t.danger, background, 4.5),
                           (t.accent, background, 3)]

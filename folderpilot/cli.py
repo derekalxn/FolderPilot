@@ -5,7 +5,7 @@ import zipfile
 import sqlite3
 from dataclasses import replace
 from pathlib import Path
-from .core import preview, resolve_conflict
+from .core import allow_risk, preview, resolve_conflict, send_all
 from .execution import apply, recover, undo
 from .labels import folder_summary
 from .history import History, DEFAULT_DB, check_database_location
@@ -77,11 +77,20 @@ def make_demo(folder, hybrid=False, duplicates=False):
                 pass
     return path
 
+def planned(args, routes):
+    plan = preview(args.folder, args.mode, routes, rules=() if args.no_rules else load_rules(args.db), types=args.type)
+    if args.to:
+        plan = send_all(plan, args.to)
+    return allow_risk(plan, [m.source for m in plan.moves] if args.allow_risky else [])
+
 def print_plan(plan):
     for m in plan.moves:
         target = f'{m.category}/{m.name}' if m.category else 'Keep in place'
-        print(f'{m.status:9} {m.source} -> {target}  {m.explanation} {m.reason}')
-    print(f'{len(plan.moves)} proposals; {len(plan.skipped)} hidden or non-regular entries ignored.')
+        print(f'{"risky" if m.held else m.status:9} {m.source} -> {target}  {m.explanation} {m.reason}')
+        if m.risk and m.status in ('ready', 'conflict'):
+            print(f'          Risk: {m.risk}' + (' It stays in place unless you allow it.' if m.held else ''))
+    print(f'{len(plan.moves)} proposals; {len(plan.skipped)} hidden or non-regular entries ignored.'
+          + (f' {plan.filtered} of other types left out.' if plan.filtered else ''))
 
 def print_history(rows):
     for r in rows:
@@ -99,10 +108,16 @@ def main():
         sub.add_argument('--mode', choices=('hybrid', 'standard'), default='hybrid')
         sub.add_argument('--route', action='append', default=[], metavar='CATEGORY=FOLDER')
         sub.add_argument('--no-rules', action='store_true', help='Ignore saved rules for this preview only')
+        sub.add_argument('--type', action='append', default=[], metavar='TYPE',
+                         help='Only this category or extension, e.g. Images or .pdf; repeatable')
+        sub.add_argument('--to', metavar='FOLDER', help='Send the listed files to this folder or subfolder')
+        sub.add_argument('--allow-risky', action='store_true', help='Also move files marked as risky')
     smart = commands.add_parser('smart', help='Smart read-only organization preview')
     smart.add_argument('folder')
     smart.add_argument('--model', help='Opt in to an installed local Ollama model; disable cloud in Ollama first')
     smart.add_argument('--instructions', default='')
+    smart.add_argument('--type', action='append', default=[], metavar='TYPE',
+                       help='Only this category or extension, e.g. Images or .pdf; repeatable')
     smart.add_argument('--cache', action='store_true', help='Opt in to persistent local validated AI batch cache')
     setup = commands.add_parser('ai-setup', help='Inspect hardware or test a local model without personal files')
     setup.add_argument('--model', choices=('qwen3.5:0.8b','qwen3.5:4b','qwen3.5:9b'))
@@ -253,13 +268,13 @@ def main():
         elif args.command == 'smart':
             from .smart import smart_preview, Ollama
             from .analysis_cache import AnalysisCache
-            report = smart_preview(args.folder, rules=load_rules(args.db), model=Ollama(args.model) if args.model else None, instructions=args.instructions, personal_context=MemoryStore(args.db).context(str(Path(args.folder).expanduser().resolve())) if Path(args.db).expanduser().exists() else None, cache=AnalysisCache(args.db) if args.cache and args.model else None)
+            report = smart_preview(args.folder, rules=load_rules(args.db), model=Ollama(args.model) if args.model else None, instructions=args.instructions, personal_context=MemoryStore(args.db).context(str(Path(args.folder).expanduser().resolve())) if Path(args.db).expanduser().exists() else None, cache=AnalysisCache(args.db) if args.cache and args.model else None, types=args.type)
             print_plan(report.plan)
             print(f'{len(report.duplicates.groups)} exact duplicate groups; {report.ai_suggestions} AI suggestions; {report.cache_hits} reused batches; {report.ai_requests} generation requests.')
             for warning in report.warnings: print(f'Warning: {warning}')
             print('Read-only preview. Use GUI to approve moves and resolve duplicates.')
         elif args.command == 'preview':
-            print_plan(preview(args.folder, args.mode, routes, rules=() if args.no_rules else load_rules(args.db)))
+            print_plan(planned(args, routes))
         elif args.command == 'gui':
             from .gui import run
             return run(args.db, folder=args.folder)
@@ -277,7 +292,7 @@ def main():
                 if folders:
                     print(folders)
         elif args.command == 'apply':
-            plan = preview(args.folder, args.mode, routes, rules=() if args.no_rules else load_rules(args.db))
+            plan = planned(args, routes)
             print_plan(plan)
             for i, move in enumerate(plan.moves):
                 if move.status == 'conflict':

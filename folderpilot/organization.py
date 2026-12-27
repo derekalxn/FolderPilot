@@ -78,6 +78,70 @@ class Route:
     explanation: str
 
 
+def _profile(path, name):
+    named = NAMED.get(label_key(path.name))
+    counts = Counter()
+    if named is None:
+        for child in path.iterdir():
+            if not child.name.startswith('.') and stat.S_ISREG(child.lstat().st_mode):
+                counts[classify(child)] += 1
+    return FolderProfile(name, named, dict(counts), sum(counts.values()))
+
+
+def folder_tree(root, limit=500, depth=6):
+    """List existing visible folders as relative paths, nearest levels first.
+
+    Skips links, dotted folders (app bundles included) and other disks: none can receive files.
+    """
+    root = Path(root)
+    device = root.lstat().st_dev
+    found, level = [], ['']
+    for _ in range(depth):
+        following = []
+        for parent in level:
+            try:
+                children = sorted((root / parent).iterdir())
+            except OSError:
+                continue  # an unreadable or changing folder is simply not offered
+            for child in children:
+                try:
+                    s = child.lstat()
+                except OSError:
+                    continue
+                if allowed_folder_name(child.name) and stat.S_ISDIR(s.st_mode) and s.st_dev == device:
+                    following.append(f'{parent}/{child.name}' if parent else child.name)
+                    if len(found) + len(following) >= limit:
+                        return tuple(found + following)
+        if not following:
+            break
+        found += following
+        level = following
+    return tuple(found)
+
+
+def profile_subfolders(root):
+    profiles = []
+    for name in folder_tree(root):
+        if '/' in name:
+            try:
+                profiles.append(_profile(Path(root) / name, name))
+            except OSError:
+                continue
+    return profiles
+
+
+def choose_subfolder(category, profiles):
+    """Pick an existing nested folder only when exactly one fits. None otherwise."""
+    named = [p for p in profiles if p.named_category == category]
+    if len(named) == 1:
+        return Route(named[0].name, f'Existing subfolder: {named[0].name}. Review destination.')
+    inferred = [p for p in profiles if p.supports(category)]
+    if not named and len(inferred) == 1:
+        p = inferred[0]
+        return Route(p.name, f'Existing subfolder with {p.counts[category]}/{p.total} files classified as {category}. Review destination.')
+    return None
+
+
 def profile_folders(entries, index):
     profiles = []
     for path in entries:
@@ -86,13 +150,7 @@ def profile_folders(entries, index):
         try:
             if not stat.S_ISDIR(path.lstat().st_mode):
                 continue
-            named = NAMED.get(label_key(path.name))
-            counts = Counter()
-            if named is None:
-                for child in path.iterdir():
-                    if not child.name.startswith('.') and stat.S_ISREG(child.lstat().st_mode):
-                        counts[classify(child)] += 1
-            profiles.append(FolderProfile(path.name, named, dict(counts), sum(counts.values())))
+            profiles.append(_profile(path, path.name))
         except OSError:
             # An unreadable or changing folder supplies no reliable evidence.
             continue

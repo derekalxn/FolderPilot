@@ -15,7 +15,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_license_texts_are_present(self):
         for name in ('lgpl-3.0', 'gpl-3.0', 'pypdf', 'Send2Trash', 'PyInstaller', 'Python-and-bundled-libraries',
-                     'Qt-third-party'):
+                     'Qt-third-party', 'Inter'):
             self.assertGreater((ROOT / 'packaging/licenses' / f'{name}.txt').stat().st_size, 1000, name)
 
     def test_notices_link_the_sources_of_the_pinned_qt(self):

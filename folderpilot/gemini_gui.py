@@ -1,20 +1,29 @@
-"""Gemini settings: API key in Keychain, data scope and explicit consent."""
+"""Gemini setup: steps to get a key, Keychain storage, data scope and explicit consent."""
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton,
-                               QRadioButton, QCheckBox, QGroupBox, QFormLayout, QSizePolicy)
+                               QRadioButton, QCheckBox, QGroupBox, QFormLayout, QSizePolicy, QScrollArea,
+                               QWidget, QFrame)
 from .dialogs import confirm
 from .gemini import Gemini, GeminiError, GeminiSettings, GeminiSettingsStore, DATA_SCOPES, validate_model
 from .keystore import KeyStoreUnavailable, default_keystore, validate_api_key
 
 KEY_PAGE = 'https://aistudio.google.com/apikey'
 TERMS_PAGE = 'https://ai.google.dev/gemini-api/terms'
+STEPS = (
+    'Choose Open Google AI Studio below and sign in with your Google account.',
+    'Accept Google\u2019s terms if it asks. For a new account, Google then creates a project and a key.',
+    'On the API Keys page, copy your key. If there is none, choose Create API key first.',
+    'Come back here, paste the key and choose Test connection. A new key can take a minute to work.',
+    'Read what is sent, check both boxes and choose Save and use Gemini.',
+    'In the main window, type your instructions and choose Organize my files.',
+)
 
 
 def _wrapped(text, *, secondary=False):
     label = QLabel(text)
     label.setWordWrap(True)
-    label.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.MinimumExpanding)
+    label.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
     label.setTextFormat(Qt.TextFormat.PlainText)
     if secondary:
         label.setObjectName('muted')
@@ -33,16 +42,35 @@ class GeminiDialog(QDialog):
         self.saved = False
         self.setWindowTitle('Google Gemini')
         self.setMinimumWidth(560)
-        layout = QVBoxLayout(self)
+        outer = QVBoxLayout(self)
+        outer.setSpacing(12)
+        content = QWidget()
+        layout = QVBoxLayout(content)
         layout.setSpacing(12)
+        layout.setContentsMargins(0, 0, 12, 0)
+        self.scroll = QScrollArea()  # the steps and terms do not fit on a small screen
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll.setWidget(content)
+        outer.addWidget(self.scroll, 1)
 
-        heading = QLabel('Use Google Gemini for smarter suggestions')
+        heading = QLabel('Use Google Gemini with your own key')
         heading.setObjectName('sectionTitle')
         layout.addWidget(heading)
         layout.addWidget(_wrapped(
-            'Gemini runs on Google\u2019s servers, not on this Mac. When you analyze a folder, FolderPilot '
-            'sends the data you choose below. Images are never sent, files are never uploaded whole, and '
+            'Gemini follows the instructions you type. It runs on Google\u2019s servers, not on this Mac, so '
+            'FolderPilot sends the data you choose below. Images are never sent, files are never uploaded whole, and '
             'nothing changes until you approve the plan.'))
+
+        steps_box = QGroupBox('How to get your key')
+        steps = QVBoxLayout(steps_box)
+        for number, text in enumerate(STEPS, 1):
+            steps.addWidget(_wrapped(f'{number}. {text}'))
+        get_key = QPushButton('Open Google AI Studio\u2026')
+        get_key.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(KEY_PAGE)))
+        steps.addWidget(get_key, alignment=Qt.AlignmentFlag.AlignLeft)
+        layout.addWidget(steps_box)
 
         key_box = QGroupBox('API key')
         key_form = QFormLayout(key_box)
@@ -53,9 +81,6 @@ class GeminiDialog(QDialog):
         key_form.addRow(self.key)
         key_form.addRow(self.key_status)
         key_buttons = QHBoxLayout()
-        get_key = QPushButton('Get a key in Google AI Studio\u2026')
-        get_key.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(KEY_PAGE)))
-        key_buttons.addWidget(get_key)
         key_buttons.addStretch()
         self.remove_key = QPushButton('Remove saved key')
         self.remove_key.clicked.connect(self.delete_key)
@@ -85,7 +110,8 @@ class GeminiDialog(QDialog):
         data_layout.addWidget(_wrapped(
             'On Google\u2019s free tier, Google may use what you send to improve its products, and people '
             'may review it. Google asks free-tier users not to send personal or confidential information. '
-            'With billing enabled on your key, Google says it does not use prompts to improve its products.',
+            'With billing enabled on your key, Google says it does not use prompts to improve its products. '
+            'In the European Economic Area, Switzerland and the United Kingdom, Google requires a key with billing.',
             secondary=True))
         terms = QPushButton('Read the Gemini API terms\u2026')
         terms.setFlat(True)
@@ -93,12 +119,23 @@ class GeminiDialog(QDialog):
         data_layout.addWidget(terms, alignment=Qt.AlignmentFlag.AlignLeft)
         layout.addWidget(data_box)
 
-        self.consent = QCheckBox('I understand that this data is sent to Google each time I analyze with Gemini.')
+        consent_box = QGroupBox('Your confirmation')
+        consent_layout = QVBoxLayout(consent_box)
+        consent_layout.addWidget(_wrapped(
+            'The key is yours and you use it at your own risk. Anyone who has it can use your quota. If you '
+            'turn on billing, Google charges you, not FolderPilot. Suggestions can be wrong, so review each plan.'))
+        self.adult = QCheckBox('I am 18 or older, as Google requires.')
+        self.adult.setChecked(self.settings.adult_confirmed)
+        consent_layout.addWidget(self.adult)
+        self.consent = QCheckBox('I accept these risks and agree to send this data to Google.')
         self.consent.setChecked(bool(self.settings.consented_at))
-        layout.addWidget(self.consent)
+        consent_layout.addWidget(self.consent)
+        layout.addWidget(consent_box)
+
+        layout.addStretch()
 
         self.feedback = _wrapped('', secondary=True)
-        layout.addWidget(self.feedback)
+        outer.addWidget(self.feedback)
 
         buttons = QHBoxLayout()
         self.test = QPushButton('Test connection')
@@ -114,12 +151,14 @@ class GeminiDialog(QDialog):
         self.save.setObjectName('primary')
         self.save.clicked.connect(self.save_settings)
         buttons.addWidget(self.save)
-        layout.addLayout(buttons)
+        outer.addLayout(buttons)
 
         self.key.textChanged.connect(self.update_state)
         self.consent.toggled.connect(self.update_state)
+        self.adult.toggled.connect(self.update_state)
         self.refresh_saved()
-        self.resize(self.minimumWidth(), self.heightForWidth(self.minimumWidth()) if self.hasHeightForWidth() else self.sizeHint().height())
+        available = self.screen().availableGeometry().height() if self.screen() else 800
+        self.resize(640, min(820, available - 80))
 
     def saved_key(self):
         try:
@@ -151,7 +190,7 @@ class GeminiDialog(QDialog):
         self.remove_key.setEnabled(has_saved)
         has_key = has_saved or bool(self.key.text().strip())
         self.test.setEnabled(has_key)
-        self.save.setEnabled(has_key and self.consent.isChecked())
+        self.save.setEnabled(has_key and self.consent.isChecked() and self.adult.isChecked())
 
     def scope(self):
         return 'excerpts' if self.scope_excerpts.isChecked() else 'names'
@@ -176,9 +215,10 @@ class GeminiDialog(QDialog):
             return
         try:
             self.keystore.delete()
-            self.store.save(GeminiSettings(False, self.settings.model, self.settings.scope, ''))
+            self.store.save(GeminiSettings(False, self.settings.model, self.settings.scope))
             self.settings = self.store.load()
             self.consent.setChecked(False)
+            self.adult.setChecked(False)
             self.feedback.setText('Key removed. Gemini is off.')
         except (KeyStoreUnavailable, ValueError) as exc:
             self.feedback.setText(str(exc))
@@ -194,9 +234,12 @@ class GeminiDialog(QDialog):
                 raise ValueError('Paste an API key first.')
             if not self.consent.isChecked():
                 raise ValueError('Confirm that you understand what is sent to Google.')
+            if not self.adult.isChecked():
+                raise ValueError('Confirm that you are 18 or older.')
             same_terms = self.settings.consented_at and self.settings.scope == self.scope()
             consented = self.settings.consented_at if same_terms else self.store.consent_now()
-            self.store.save(GeminiSettings(True, model, self.scope(), consented))
+            self.store.save(GeminiSettings(True, model, self.scope(), consented,
+                                           adult_confirmed=True, always=self.settings.always))
             self.key.clear()
             self.saved = True
             self.accept()

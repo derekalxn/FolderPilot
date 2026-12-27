@@ -1,6 +1,6 @@
 # FolderPilot guide
 
-Details for beta `0.1.0b1`. Start with the [README](../README.md) if you have not used the app yet.
+Details for beta `0.1.0b2`. Start with the [README](../README.md) if you have not used the app yet.
 
 ## How a plan is made
 
@@ -15,6 +15,23 @@ FolderPilot picks a destination in this order:
 
 Smart analysis also reads short excerpts from TXT, Markdown, CSV, TSV, DOCX and PDFs that contain text. PDF and DOCX files over 4 MiB are not read. There is no OCR.
 
+## File types and existing folders
+
+- **File type** limits the plan to one category, such as Images, or one extension, such as `.pdf`. Other files stay where they are and are not sent to AI.
+- With a file type chosen, FolderPilot also looks for one matching subfolder at any depth, for example `Personal/Photos` for images. If several match, it does not guess.
+- **Send to** puts all the listed files in one folder or subfolder that already exists.
+- **Change destination…** lists the existing folders and subfolders too, or you can type a new one.
+
+Only loose files in the chosen folder are moved. Files already inside subfolders stay there.
+
+## Risky moves
+
+Some files can stop working, or break something else, when they move. FolderPilot marks them **Needs your OK** and leaves them in place. Choose **Review risky moves…** to see the reason and check the ones you still want to move.
+
+It recognizes unfinished downloads, documents that look open, app databases and virtual disks, files of a software project, video or design projects and the media next to them, saved web pages with their folder, files that a link points to, and folders used by macOS or apps. It cannot recognize every case.
+
+## Reviewing the plan
+
 You can change a destination, edit a name or skip a file. Analyzing again creates a new plan and discards those edits.
 
 ## Applying and undoing
@@ -22,6 +39,8 @@ You can change a destination, edit a name or skip a file. Analyzing again create
 - If a name is already taken, you decide whether to skip the file or keep both. FolderPilot never replaces the existing file.
 - Before each move, FolderPilot checks that the file and folder are still the ones you reviewed. If something changed, it stops that move, so a plan can finish partially.
 - Every move is recorded before it happens. After an interruption, FolderPilot compares its history with the disk and leaves unclear cases for you to inspect.
+- Applying and undoing keep the creation, modification and Date Added dates of each file.
+- If you organized the same files more than once, undo the newest batch first.
 - Undo works on a whole batch. It does not overwrite files or move files you edited afterwards. It removes the empty folders that the batch created.
 - Moves between different disks are not supported.
 
@@ -41,15 +60,31 @@ You choose which copy to keep. The recommended one is only a guess, not proof of
 
 Open **Settings & advanced tools… → Personal rules…**. A rule matches an extension, some text in the file name, or a category. It then sends the file to a folder or skips it. Lower priority numbers run first, and the first match wins. Rules apply to organization, not to the duplicate finder.
 
-## Optional local AI
+## Optional AI
 
-Without AI, FolderPilot uses local heuristics. To add a model:
+Without instructions, FolderPilot uses local heuristics and sends nothing. When you type instructions, it uses Gemini unless you saved a local model.
+
+### Google Gemini with your own key
+
+You must be 18 or older. The key is yours and you use it at your own risk.
+
+1. Choose **Set up Gemini… → Open Google AI Studio…** and sign in with your Google account.
+2. Accept Google's terms if it asks. For a new account, Google creates a project and a key.
+3. On the API Keys page, copy your key. If there is none, choose **Create API key** first.
+4. Paste it in FolderPilot and choose **Test connection**. A new key can take a minute to work.
+5. Choose what to send, check both boxes and choose **Save and use Gemini**.
+
+The key is stored in your Mac Keychain. **Remove saved key** deletes it and turns Gemini off. To use Gemini for every analysis, open Settings, turn on **Use AI for every analysis** and save the choice. [PRIVACY.md](../PRIVACY.md) lists what is sent.
+
+### Local model
+
+To keep everything on your Mac:
 
 1. Install [Ollama](https://ollama.com/download) and [turn off its cloud features](https://docs.ollama.com/faq). FolderPilot cannot check that setting for you.
 2. Choose **Set up local AI…** and pick a model. Balanced is `qwen3.5:4b`; Lightweight is `qwen3.5:0.8b`; Advanced is `qwen3.5:9b`. Downloads are up to 4.0, 1.3 and 7.6 GB.
 3. Approve the download, then choose **Test and enable AI**. The test uses made-up text, not your files.
 
-With AI on, you can type instructions before analyzing, for example:
+Examples of instructions, for either engine:
 
 - `Move "budget.pdf" to "Office/2026 Bills".`
 - `Sort by extension: pdf to Office/PDF, md to Notes. Preserve filenames.`
@@ -79,13 +114,14 @@ Run these from the source folder after installing `requirements.txt`. Commands t
 python main.py demo _demo --smart --duplicates
 python main.py --db ./test.sqlite3 smart _demo
 python main.py --db ./test.sqlite3 apply _demo
+python main.py --db ./test.sqlite3 apply _demo --type .pdf --to School/Notes
 python main.py --db ./test.sqlite3 history
 python main.py --db ./test.sqlite3 undo BATCH_ID
 python main.py --db ./test.sqlite3 resolve-duplicates _demo
 python main.py --db ./test.sqlite3 rules list
 ```
 
-`smart` only shows a plan. `apply` uses the basic plan, by file type and rules, not the `smart` one. `--db` goes before the command and keeps test history separate. The normal history is in `~/.folderpilot/history.sqlite3`; keep it outside any folder you organize. Add `--help` to any command for its options.
+`smart` only shows a plan. `apply` leaves risky files in place unless you add `--allow-risky`. It uses the basic plan, by file type and rules, not the `smart` one. `--db` goes before the command and keeps test history separate. The normal history is in `~/.folderpilot/history.sqlite3`; keep it outside any folder you organize. Add `--help` to any command for its options.
 
 ## Build and test
 
@@ -96,5 +132,7 @@ QT_QPA_PLATFORM=cocoa .venv/bin/python -m unittest discover -s tests -q
 sh packaging/macos/build.sh
 .venv/bin/python packaging/macos/smoke.py PATH_TO_ZIP
 ```
+
+The build creates a ZIP and a disk image; `smoke.py` accepts either. If the logo changes, run `packaging/macos/make_icon.py` first.
 
 Builds use an ad hoc signature and are not notarized by Apple. The command line also runs on Linux. Windows is not supported.

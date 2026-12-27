@@ -10,6 +10,7 @@ FolderPilot's own code is under the [MIT License](LICENSE). The packaged macOS a
 | pypdf | 6.21.4 | BSD-3-Clause | https://github.com/py-pdf/pypdf |
 | Send2Trash | 1.8.3 | BSD-3-Clause | https://github.com/arsenetar/send2trash |
 | Python runtime and the libraries it includes, such as OpenSSL | 3.13 | PSF License and others, see `Python-and-bundled-libraries.txt` | https://www.python.org/ |
+| Inter font (Regular, Medium, SemiBold and ExtraBold) | 4.1 | SIL Open Font License 1.1 | https://github.com/rsms/inter |
 | PyInstaller bootloader | 6.22.3 | GPL-2.0 with a bootloader exception that allows distributing bundled apps under any license | https://github.com/pyinstaller/pyinstaller |
 
 ## LGPL and Qt

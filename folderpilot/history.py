@@ -40,6 +40,8 @@ class History:
             for column in ('source_parent', 'destination_parent'):
                 if column not in columns:
                     db.execute(f'ALTER TABLE operations ADD COLUMN {column} TEXT')
+            if 'added_time' not in columns:
+                db.execute('ALTER TABLE operations ADD COLUMN added_time TEXT')
             if 'moved_ctime_ns' not in columns:
                 db.execute('ALTER TABLE operations ADD COLUMN moved_ctime_ns INTEGER')
             db.execute('CREATE INDEX IF NOT EXISTS operation_state ON operations(state)')
@@ -82,12 +84,14 @@ class History:
                 (batch, str(plan.root), json.dumps(plan.identity), move.source, move.category, move.name, json.dumps(move.fingerprint), 'pending'))
             return cur.lastrowid
 
-    def prepare(self, row_id, source_parent, destination_parent, *, state='pending'):
-        """Persist both opened directory identities before attempting a rename."""
+    def prepare(self, row_id, source_parent, destination_parent, *, state='pending', added=None):
+        """Persist both opened directory identities, and the Date Added, before a rename."""
         with self.connect() as db:
-            cur = db.execute('UPDATE operations SET source_parent=?, destination_parent=? '
+            cur = db.execute('UPDATE operations SET source_parent=?, destination_parent=?, '
+                             'added_time=COALESCE(?, added_time) '
                              'WHERE id=? AND state=?',
-                             (json.dumps(source_parent), json.dumps(destination_parent), row_id, state))
+                             (json.dumps(source_parent), json.dumps(destination_parent),
+                              json.dumps(added) if added else None, row_id, state))
             if cur.rowcount != 1:
                 raise RuntimeError('History changed; operation stopped.')
 
