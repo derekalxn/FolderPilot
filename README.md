@@ -2,6 +2,8 @@
 
 **Your files. Understood.**
 
+**[Download for Mac (.dmg)](https://github.com/folderpilot/FolderPilot/releases/download/v0.1.0b2/FolderPilot-0.1.0b2-macos-arm64.dmg)** · [Website](https://folderpilot.github.io/)
+
 FolderPilot is a local-first Mac app that organizes, renames and finds duplicate files. Choose a folder, review the plan, then approve it. Nothing moves before you approve, and **History / Undo** puts moved files back with their original dates.
 
 ![FolderPilot preview with sample files, suggested destinations, and duplicate review](docs/organization-preview.png)
@@ -21,7 +23,7 @@ FolderPilot is a local-first Mac app that organizes, renames and finds duplicate
 
 You need a Mac with Apple Silicon.
 
-1. Download the disk image (`.dmg`) from this repository's **Releases** page and open it.
+1. Download the [disk image (`.dmg`)](https://github.com/folderpilot/FolderPilot/releases/download/v0.1.0b2/FolderPilot-0.1.0b2-macos-arm64.dmg) and open it.
 2. Drag **FolderPilot** to **Applications**, eject the disk image and open the app. macOS blocks it the first time because this beta is not signed by Apple.
 3. Go to **System Settings → Privacy & Security**, find the FolderPilot message and choose **Open Anyway**. You only do this once per version.
 
